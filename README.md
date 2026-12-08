@@ -1,5 +1,7 @@
 # Aptitude Notebook
 
+[![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-%E2%9D%A4-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/SKM162)
+
 A free, static study site for the aptitude sections of **GATE (General Aptitude)**, **campus placement tests** (TCS NQT, Infosys, Accenture…), **bank PO/Clerk**, **SSC CGL/CHSL** and **CAT**.
 
 60 topics across four pages, each with a formula sheet, shortcuts (in red "pen"), common traps, a diagram and worked questions:
@@ -54,3 +56,7 @@ After adding or renaming topics, refresh the home-page map:
 ```bash
 python3 tools/build_index.py
 ```
+
+## Support
+
+If these notes help you, you can [sponsor the project on GitHub](https://github.com/sponsors/SKM162). It keeps the site free and helps add new sections.
