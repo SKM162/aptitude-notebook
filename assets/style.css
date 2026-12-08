@@ -157,6 +157,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .chips button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
 
 .foot{text-align:center;color:var(--soft);font-size:14px;padding:30px 16px 50px}
+.foot .sponsor{color:var(--red);font-weight:700;text-decoration:none;white-space:nowrap}
+.foot .sponsor:hover,.foot .sponsor:focus-visible{text-decoration:underline}
 .empty{display:none;padding:20px;color:var(--soft);font-family:var(--hand);font-size:20px}
 
 @media (max-width:600px){
