@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data Interpretation · Aptitude Notebook</title>
+<meta name="claude:search" content="Data interpretation and data sufficiency notes: tables, bar graphs, line graphs, pie charts, caselets, GATE-style 2D and 3D plots and maps, with calculation shortcuts, sample charts and worked questions.">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="di">
+<header class="top"><div class="top-in">
+  <a class="brand" href="index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="2" width="22" height="22" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M7 13.5l4 4 8-9" fill="none" stroke="#c8243a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Aptitude Notebook</a>
+  <nav class="nav" aria-label="Sections"><a href="index.html">Syllabus map</a><a href="quant.html">Quantitative</a><a href="reasoning.html">Reasoning &amp; spatial</a><a href="verbal.html">Verbal</a><a href="di.html" aria-current="page">Data interpretation</a></nav>
+</div></header>
+
+<div class="wrap">
+<aside class="toc" aria-label="Topics on this page">
+  <input id="toc-search" type="search" placeholder="Search chart types or tricks" aria-label="Search this page">
+  <ol id="toc-list"></ol>
+  <div class="prog" id="toc-prog"></div>
+</aside>
+
+<main>
+<h1>Data interpretation and sufficiency</h1>
+<p class="lede">GATE's quantitative section starts with data interpretation: bar graphs, pie charts, other graphs, 2D and 3D plots, maps and tables. Bank mains has a full DI paper. The skill is reading fast and calculating only as precisely as the options demand.</p>
+<p class="empty" id="empty">Nothing on this page matches that search. Try "pie", "growth" or "sufficiency".</p>
+
+<!-- DI CORE -->
+<section class="topic" id="di-core" data-exams="GATE,Placements,Bank,SSC,CAT">
+<h2>DI calculation toolkit</h2>
+<p>Every DI question is one of five calculations. Recognise which one, then approximate.</p>
+<ul class="fs">
+  <li class="key">Percentage change \(= \dfrac{\text{new} - \text{old}}{\text{old}}\times100\) (always divide by the <b>old</b> value)</li>
+  <li>Percentage share \(= \dfrac{\text{part}}{\text{total}}\times100\)</li>
+  <li>Ratio and average: total ÷ count; ratio of two bars = their heights.</li>
+  <li class="key">CAGR over \(n\) years \(= \left(\dfrac{\text{final}}{\text{initial}}\right)^{1/n} - 1\)</li>
+  <li>Percentage point change vs percentage change: 20% → 25% is +5 points, but +25%.</li>
+  <li>Comparing fractions fast: cross-multiply \(\frac ab\) vs \(\frac cd\) → compare \(ad\) and \(bc\).</li>
+</ul>
+<p class="trick">Look at the gap between options before calculating. If options are 12%, 18%, 25%, 31%, round everything to two significant digits and you're done.</p>
+<p class="trick">\(\frac{1}{7} \approx 14.3\%\), \(\frac19 \approx 11.1\%\), \(\frac1{11}\approx 9.1\%\), \(\frac1{12}\approx 8.3\%\): convert awkward divisions into these.</p>
+</section>
+
+<!-- TABLES -->
+<section class="topic" id="tables" data-exams="GATE,Placements,Bank,SSC">
+<h2>Tables</h2>
+<p class="soft" style="font-size:14px">Sample data for practice.</p>
+<div class="scroll"><table><thead><tr><th>Dept.</th><th class="n">2024 staff</th><th class="n">2025 staff</th><th class="n">2025 avg salary (₹ lakh)</th></tr></thead><tbody>
+<tr><td>Sales</td><td class="n">120</td><td class="n">150</td><td class="n">6.5</td></tr>
+<tr><td>Engineering</td><td class="n">200</td><td class="n">230</td><td class="n">12.0</td></tr>
+<tr><td>Support</td><td class="n">80</td><td class="n">72</td><td class="n">4.5</td></tr>
+<tr><td>HR</td><td class="n">25</td><td class="n">28</td><td class="n">7.0</td></tr>
+</tbody></table></div>
+<ul class="fs">
+  <li>Read the units and the column headings before the numbers (lakh vs crore, % vs absolute).</li>
+  <li>Add a total row or column in your head only when the question needs it.</li>
+</ul>
+<details class="ex"><summary><span>Which department grew fastest in staff from 2024 to 2025?</span></summary><div class="sol"><p>Sales \(30/120 = 25\%\), Engineering \(30/200 = 15\%\), Support −10%, HR \(3/25 = 12\%\). <b>Sales</b>.</p></div></details>
+<details class="ex"><summary><span>Total 2025 salary bill of Engineering?</span></summary><div class="sol"><p>\(230\times12 = \) <b>₹2,760 lakh</b> (₹27.6 crore).</p></div></details>
+</section>
+
+<!-- BAR -->
+<section class="topic" id="bar" data-exams="GATE,Placements,Bank,SSC,CAT">
+<h2>Bar graphs</h2>
+<p class="soft" style="font-size:14px">Sample data: units produced per year, in thousands.</p>
+<figure>
+<svg viewBox="0 0 560 240" role="img" aria-label="Bar graph of production: 2021 40, 2022 55, 2023 50, 2024 70, 2025 85 thousand units">
+  <g class="sl" stroke-width="1"><line x1="50" y1="200" x2="540" y2="200"/><line x1="50" y1="160" x2="540" y2="160" stroke-dasharray="3 4"/><line x1="50" y1="120" x2="540" y2="120" stroke-dasharray="3 4"/><line x1="50" y1="80" x2="540" y2="80" stroke-dasharray="3 4"/><line x1="50" y1="40" x2="540" y2="40" stroke-dasharray="3 4"/></g>
+  <g font-size="12" text-anchor="end" class="soft"><text x="44" y="204">0</text><text x="44" y="164">20</text><text x="44" y="124">40</text><text x="44" y="84">60</text><text x="44" y="44">80</text></g>
+  <g class="fb sb" stroke-width="2"><rect x="80" y="120" width="56" height="80"/><rect x="175" y="90" width="56" height="110"/><rect x="270" y="100" width="56" height="100"/><rect x="365" y="60" width="56" height="140"/></g>
+  <rect x="460" y="30" width="56" height="170" class="fr sr" stroke-width="2"/>
+  <g font-size="14" text-anchor="middle"><text x="108" y="113">40</text><text x="203" y="83">55</text><text x="298" y="93">50</text><text x="393" y="53">70</text><text x="488" y="23" class="red" font-weight="700">85</text></g>
+  <g font-size="13" text-anchor="middle" class="soft"><text x="108" y="220">2021</text><text x="203" y="220">2022</text><text x="298" y="220">2023</text><text x="393" y="220">2024</text><text x="488" y="220">2025</text></g>
+</svg>
+</figure>
+<ul class="fs">
+  <li>Biggest absolute rise = tallest step up between neighbouring bars. Biggest % rise needs division — a step from a short bar can win.</li>
+  <li>Stacked bars: segment value = top of segment − bottom of segment, not the top reading.</li>
+</ul>
+<details class="ex"><summary><span>Percentage increase from 2024 to 2025? Average over five years?</span></summary><div class="sol"><p>\(\frac{15}{70}\approx\) <b>21.4%</b>. Average \(= \frac{40+55+50+70+85}{5} = \frac{300}{5} = \) <b>60 thousand</b>.</p></div></details>
+<details class="ex"><summary><span>Which year had the largest percentage growth over the previous year?</span></summary><div class="sol"><p>2022: \(15/40 = 37.5\%\); 2023: −9%; 2024: \(20/50 = 40\%\); 2025: 21.4%. <b>2024</b> — not the year with the tallest bar.</p></div></details>
+</section>
+
+<!-- LINE -->
+<section class="topic" id="line" data-exams="GATE,Bank,SSC,CAT">
+<h2>Line graphs</h2>
+<p class="soft" style="font-size:14px">Sample data: price index of two products.</p>
+<figure>
+<svg viewBox="0 0 560 230" role="img" aria-label="Line graph: product A rises steadily from 100 to 160; product B starts higher at 120, equals A at period 2, dips, then rises to 150 while staying below A">
+  <g class="sl"><line x1="50" y1="190" x2="540" y2="190"/><line x1="50" y1="130" x2="540" y2="130" stroke-dasharray="3 4"/><line x1="50" y1="70" x2="540" y2="70" stroke-dasharray="3 4"/></g>
+  <g font-size="12" text-anchor="end" class="soft"><text x="44" y="194">80</text><text x="44" y="134">120</text><text x="44" y="74">160</text></g>
+  <polyline points="80,160 190,145 300,130 410,100 520,70" fill="none" class="sb" stroke-width="3"/>
+  <polyline points="80,130 190,145 300,152 410,115 520,85" fill="none" class="sr" stroke-width="3" stroke-dasharray="8 4"/>
+  <g class="blue"><circle cx="80" cy="160" r="4"/><circle cx="190" cy="145" r="4"/><circle cx="300" cy="130" r="4"/><circle cx="410" cy="100" r="4"/><circle cx="520" cy="70" r="4"/></g>
+  <g class="red"><circle cx="80" cy="130" r="4"/><circle cx="190" cy="145" r="4"/><circle cx="300" cy="152" r="4"/><circle cx="410" cy="115" r="4"/><circle cx="520" cy="85" r="4"/></g>
+  <g font-size="13" text-anchor="middle" class="soft"><text x="80" y="210">P1</text><text x="190" y="210">P2</text><text x="300" y="210">P3</text><text x="410" y="210">P4</text><text x="520" y="210">P5</text></g>
+  <text x="530" y="62" text-anchor="end" font-size="14" class="blue">A</text><text x="530" y="102" text-anchor="end" font-size="14" class="red">B</text>
+  <text x="60" y="36" font-size="18" class="hand">steepest segment = biggest absolute change</text>
+</svg>
+</figure>
+<ul class="fs">
+  <li>Slope shows absolute change; % change also depends on the starting level.</li>
+  <li>Where two lines cross, the values are equal; the gap between lines is the difference.</li>
+  <li>Check whether the y-axis starts at zero — a cut axis exaggerates changes.</li>
+</ul>
+</section>
+
+<!-- PIE -->
+<section class="topic" id="pie" data-exams="GATE,Placements,Bank,SSC">
+<h2>Pie charts</h2>
+<p class="soft" style="font-size:14px">Sample data: how a company spends ₹50 crore.</p>
+<div class="grid2" style="align-items:center">
+<figure>
+<svg viewBox="0 0 42 42" style="max-width:260px" role="img" aria-label="Pie chart: salaries 35 percent, raw material 25, marketing 15, other 15, transport 10">
+  <circle cx="21" cy="21" r="15.915" fill="none" stroke="#1f4fd1" stroke-width="10" stroke-dasharray="35 65" stroke-dashoffset="25"/>
+  <circle cx="21" cy="21" r="15.915" fill="none" stroke="#86a8ff" stroke-width="10" stroke-dasharray="25 75" stroke-dashoffset="90"/>
+  <circle cx="21" cy="21" r="15.915" fill="none" stroke="#c8243a" stroke-width="10" stroke-dasharray="15 85" stroke-dashoffset="65"/>
+  <circle cx="21" cy="21" r="15.915" fill="none" stroke="#e8b400" stroke-width="10" stroke-dasharray="15 85" stroke-dashoffset="50"/>
+  <circle cx="21" cy="21" r="15.915" fill="none" stroke="#8a94a6" stroke-width="10" stroke-dasharray="10 90" stroke-dashoffset="35"/>
+</svg>
+</figure>
+<div class="scroll"><table><thead><tr><th>Head</th><th class="n">%</th><th class="n">Degrees</th><th class="n">₹ crore</th></tr></thead><tbody>
+<tr><td><span style="color:#1f4fd1">■</span> Salaries</td><td class="n">35</td><td class="n">126°</td><td class="n">17.5</td></tr>
+<tr><td><span style="color:#86a8ff">■</span> Raw material</td><td class="n">25</td><td class="n">90°</td><td class="n">12.5</td></tr>
+<tr><td><span style="color:#c8243a">■</span> Marketing</td><td class="n">15</td><td class="n">54°</td><td class="n">7.5</td></tr>
+<tr><td><span style="color:#e8b400">■</span> Other</td><td class="n">15</td><td class="n">54°</td><td class="n">7.5</td></tr>
+<tr><td><span style="color:#8a94a6">■</span> Transport</td><td class="n">10</td><td class="n">36°</td><td class="n">5.0</td></tr>
+</tbody></table></div>
+</div>
+<ul class="fs">
+  <li class="key">\(1\% = 3.6^\circ\); degrees \(= \% \times 3.6\); \(\% = \dfrac{\text{degrees}}{3.6}\)</li>
+  <li>Value of a sector \(= \dfrac{\text{sector \%}}{100}\times\text{total}\)</li>
+  <li>Two pies with different totals: compare values, not percentages — a smaller % of a bigger pie can be more.</li>
+</ul>
+<p class="trick">Ratio of two sectors = ratio of their % (or degrees). The total cancels: Salaries : Transport = 35 : 10 = 7 : 2 without touching ₹50 crore.</p>
+</section>
+
+<!-- CASELET -->
+<section class="topic" id="caselet" data-exams="Bank,CAT,Placements">
+<h2>Caselets and mixed graphs</h2>
+<p>A caselet is DI written as a paragraph. Turn it into a table before you answer anything.</p>
+<ul class="fs">
+  <li>Make rows for entities and columns for attributes; fill only the given numbers first, then derived ones.</li>
+  <li>Mixed graphs: one chart gives totals, another gives shares — multiply them to get actual values.</li>
+  <li>Missing-value DI: set the unknown as \(x\), use the one relation given (total, average or ratio).</li>
+</ul>
+<details class="ex"><summary><span>A shop sold 400 items: 40% phones, rest laptops and tablets in ratio 3:1. How many tablets?</span></summary><div class="sol"><p>Phones 160 → remaining 240 → tablets \(= \frac14\times240 = \) <b>60</b>.</p></div></details>
+</section>
+
+<!-- GATE PLOTS -->
+<section class="topic" id="plots-maps" data-exams="GATE">
+<h2>2D and 3D plots, maps (GATE)</h2>
+<p>GATE also asks you to read function graphs, contour maps and map scales. Know the shapes of basic functions on sight.</p>
+<figure>
+<svg viewBox="0 0 560 150" role="img" aria-label="Four small graphs: y equals x squared, absolute value of x, e to the x, and log x">
+  <g class="sl" stroke-width="1">
+    <line x1="10" y1="110" x2="130" y2="110"/><line x1="70" y1="20" x2="70" y2="120"/>
+    <line x1="150" y1="110" x2="270" y2="110"/><line x1="210" y1="20" x2="210" y2="120"/>
+    <line x1="290" y1="110" x2="410" y2="110"/><line x1="350" y1="20" x2="350" y2="120"/>
+    <line x1="430" y1="80" x2="550" y2="80"/><line x1="450" y1="20" x2="450" y2="120"/>
+  </g>
+  <path d="M25 25 Q70 195 115 25" fill="none" class="sb" stroke-width="3"/>
+  <path d="M160 30 L210 110 L260 30" fill="none" class="sb" stroke-width="3"/>
+  <path d="M295 106 C330 104 350 98 365 80 C375 66 382 45 388 22" fill="none" class="sb" stroke-width="3"/>
+  <path d="M454 120 C458 100 466 86 476 80 C496 68 520 60 545 55" fill="none" class="sb" stroke-width="3"/>
+  <circle cx="350" cy="96" r="3.5" class="red"/><circle cx="476" cy="80" r="3.5" class="red"/>
+  <g font-size="15" text-anchor="middle"><text x="70" y="142">y = x²</text><text x="210" y="142">y = |x|</text><text x="350" y="142">y = eˣ (0, 1)</text><text x="490" y="142">y = log x (1, 0)</text></g>
+</svg>
+</figure>
+<ul class="fs">
+  <li>Contour maps: lines join points of equal height; closely spaced lines = steep slope; concentric closed rings = hill (heights rising inward) or depression.</li>
+  <li class="key">Map scale 1 : \(n\) → 1 cm on map = \(n\) cm on ground. 1 : 50,000 → 1 cm = 0.5 km; area scales by \(n^2\).</li>
+  <li>3D plots (surface or heat map): read the third quantity from colour or height; compare along a fixed row or column.</li>
+  <li>Graph transformations: \(f(x) + c\) shifts up, \(f(x - c)\) shifts right, \(-f(x)\) flips about the x-axis, \(f(-x)\) flips about the y-axis.</li>
+</ul>
+<details class="ex"><summary><span>On a 1 : 25,000 map, two towns are 8 cm apart. Real distance?</span></summary><div class="sol"><p>\(8\times25000 = 200000\) cm \(= \) <b>2 km</b>.</p></div></details>
+</section>
+
+<!-- DATA SUFFICIENCY -->
+<section class="topic" id="data-sufficiency" data-exams="Placements,Bank,CAT">
+<h2>Data sufficiency</h2>
+<p>You don't need the answer — only whether the statements are enough to get exactly one answer.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Option</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>A</td><td>Statement I alone is enough; II alone is not</td></tr>
+<tr><td>B</td><td>Statement II alone is enough; I alone is not</td></tr>
+<tr><td>C</td><td>Either statement alone is enough</td></tr>
+<tr><td>D</td><td>Both together are needed; neither alone is enough</td></tr>
+<tr><td>E</td><td>Even both together are not enough</td></tr>
+</tbody></table></div>
+<p class="trick">Test I alone, then II alone — forget I completely while testing II. Only if both fail, combine them.</p>
+<p class="trap">For yes/no questions, a definite "No" is sufficient. "Sometimes yes, sometimes no" is what makes data insufficient.</p>
+<details class="ex"><summary><span>Is x even? I. 3x is even. II. x + 3 is odd. (x is an integer)</span></summary><div class="sol"><p>I: 3x even → x even (3 is odd) ✓. II: x + 3 odd → x even ✓. Either alone works: <b>C</b>.</p></div></details>
+</section>
+
+</main>
+</div>
+<p class="foot">Aptitude Notebook · free to fork and edit · tick topics as you revise; progress stays in this browser.</p>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aptitude Notebook</title>
+<meta name="claude:search" content="An aptitude exam preparation site covering quantitative aptitude, reasoning, spatial ability, verbal ability and data interpretation. The home page is a syllabus map of every topic against GATE, placement tests, bank, SSC and CAT, with progress ticks; topic pages hold formulas, tricks, diagrams and worked questions on a graph-paper notebook design.">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.home{max-width:1240px;margin:auto;padding:clamp(24px,4vw,56px) max(4vw,14px) 40px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end;margin-bottom:28px}
+.hero .lede{margin:0}
+.note{font-family:var(--hand);color:var(--red);font-size:21px;line-height:1.4;transform:rotate(-1.2deg);margin:0}
+@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr)}}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+.filters button{font:600 15px "Atkinson Hyperlegible",sans-serif;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.sum{color:var(--soft);font-size:15px;margin-left:4px}
+.map{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.map table{margin:0;border:0;font-size:15px}
+.map th,.map td{border:0;border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:middle}
+.map thead th{font-size:14px;text-align:center}
+.map thead th:first-child{text-align:left}
+.map td.c{text-align:center;width:9%}
+.map .grp td{background:var(--bg);font:700 17px var(--head);padding-top:16px}
+.map .grp a{text-decoration:none}
+.map .grp span{font:400 14px "Atkinson Hyperlegible",sans-serif;color:var(--soft);margin-left:8px}
+.map td a{color:var(--ink);text-decoration:none}
+.map td a:hover{color:var(--blue);text-decoration:underline}
+.dot{display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--blue)}
+.map tr.dim td{opacity:.28}
+.map tr.dim td:first-child{opacity:.5}
+.ok{color:var(--green);font-weight:700}
+@media(max-width:600px){.map th,.map td{padding:8px 4px;font-size:13px}.map thead th{font-size:11px}.dot{width:10px;height:10px}}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:10px}
+.facts div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.facts h3{margin:0 0 6px;font-size:18px}
+.facts p{margin:0;font-size:15px;color:var(--soft)}
+.order{columns:2 260px;padding-left:1.4em}
+.order li{margin-bottom:4px;break-inside:avoid}
+</style>
+</head>
+<body data-page="home">
+<header class="top"><div class="top-in">
+  <a class="brand" href="index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="2" width="22" height="22" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M7 13.5l4 4 8-9" fill="none" stroke="#c8243a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Aptitude Notebook</a>
+  <nav class="nav" aria-label="Sections"><a href="index.html" aria-current="page">Syllabus map</a><a href="quant.html">Quantitative</a><a href="reasoning.html">Reasoning &amp; spatial</a><a href="verbal.html">Verbal</a><a href="di.html">Data interpretation</a></nav>
+</div></header>
+
+<div class="home">
+<section class="hero">
+  <div>
+    <h1>The whole aptitude syllabus, on one sheet</h1>
+    <p class="lede">Formulas, shortcuts, drawn explanations and worked questions for the aptitude sections of GATE, campus placement tests, bank and SSC exams, and CAT. Pick your exam to see which topics it asks, then open a topic and tick it off once revised.</p>
+  </div>
+  <p class="note">Blue = the formula. Red = the trick or the trap. Yellow highlight = learn it by heart.</p>
+</section>
+
+<div class="filters" id="filters" role="group" aria-label="Show topics for an exam">
+  <button type="button" data-x="All" aria-pressed="true">All exams</button>
+  <button type="button" data-x="GATE" aria-pressed="false">GATE</button>
+  <button type="button" data-x="Placements" aria-pressed="false">Placements</button>
+  <button type="button" data-x="Bank" aria-pressed="false">Bank</button>
+  <button type="button" data-x="SSC" aria-pressed="false">SSC</button>
+  <button type="button" data-x="CAT" aria-pressed="false">CAT</button>
+  <span class="sum" id="sum" aria-live="polite"></span>
+</div>
+
+<div class="map"><div class="scroll"><table>
+  <thead><tr><th>Topic</th><th>GATE</th><th>Place&shy;ments</th><th>Bank</th><th>SSC</th><th>CAT</th><th>Done</th></tr></thead>
+  <tbody id="map-body"></tbody>
+</table></div></div>
+<p style="font-size:14px;color:var(--soft);margin-top:8px">Dots show where a topic regularly appears, based on each exam's published syllabus and recent papers. Patterns change: check your exam's latest official notification.</p>
+
+<h2 style="margin-top:44px">What each exam's aptitude section looks like</h2>
+<div class="facts">
+  <div><h3>GATE (General Aptitude)</h3><p>Common to every GATE paper: 10 questions for 15 marks. Four areas — verbal, quantitative, analytical and spatial aptitude. Quant leans on data interpretation, estimation, logs, P&amp;C, series, geometry, statistics and probability.</p></div>
+  <div><h3>Campus placements</h3><p>TCS NQT, Infosys, Accenture, Capgemini and similar tests have numerical ability, verbal ability and logical reasoning, often with an advanced quant/reasoning round for higher roles. Speed on arithmetic matters most.</p></div>
+  <div><h3>Bank PO and Clerk</h3><p>Prelims: English, quantitative aptitude and reasoning. Mains adds data analysis &amp; interpretation and harder puzzles. Simplification, quadratic comparisons, number series, DI and puzzles carry the weight.</p></div>
+  <div><h3>SSC CGL / CHSL</h3><p>Maths up to class 10 level: arithmetic, algebra, geometry, trigonometry, mensuration and DI, plus general intelligence (reasoning) and English.</p></div>
+  <div><h3>CAT</h3><p>Quant from class 9–10 maths: arithmetic, algebra, geometry, number systems and modern maths. Separate DILR (puzzles, sets, DI) and VARC (reading, para jumbles, summaries).</p></div>
+</div>
+
+<h2 style="margin-top:44px">A sensible order to study</h2>
+<ol class="order">
+  <li><a href="quant.html#simplification">Fast calculation</a> and <a href="quant.html#number-system">number system</a></li>
+  <li><a href="quant.html#percentages">Percentages</a> — everything else uses it</li>
+  <li><a href="quant.html#ratio">Ratio</a>, <a href="quant.html#averages">averages</a>, <a href="quant.html#mixtures">alligation</a></li>
+  <li><a href="quant.html#profit-loss">Profit &amp; loss</a>, <a href="quant.html#interest">interest</a></li>
+  <li><a href="quant.html#time-work">Time &amp; work</a>, <a href="quant.html#tsd">speed &amp; distance</a></li>
+  <li><a href="di.html#di-core">Data interpretation</a> (uses all of the above)</li>
+  <li><a href="quant.html#pnc">P&amp;C</a>, <a href="quant.html#probability">probability</a>, <a href="quant.html#statistics">statistics</a></li>
+  <li><a href="quant.html#geometry">Geometry</a>, <a href="quant.html#mensuration">mensuration</a></li>
+  <li>Reasoning, one topic a day alongside quant</li>
+  <li>Verbal: grammar rules once, then 15 minutes of reading daily</li>
+</ol>
+</div>
+<p class="foot">Aptitude Notebook · free to fork and edit · progress ticks are saved in this browser only.</p>
+
+<script id="syllabus-data" type="application/json">[{"page": "quant", "title": "Quantitative aptitude", "topics": [{"id": "number-system", "name": "Number system", "exams": ["GATE", "Placements", "Bank", "SSC", "CAT"]}, {"id": "hcf-lcm", "name": "HCF and LCM", "exams": ["Placements", "SSC", "Bank", "CAT"]}, {"id": "simplification", "name": "Simplification, squares and fast calculation", "exams": ["Bank", "SSC", "Placements"]}, {"id": "powers-logs", "name": "Indices, surds and logarithms", "exams": ["GATE", "SSC", "CAT", "Bank"]}, {"id": "percentages", "name": "Percentages", "exams": ["GATE", "Placements", "Bank", "SSC", "CAT"]}, {"id": "profit-loss", "name": "Profit, loss and discount", "exams": ["Placements", "Bank", "SSC", "CAT"]}, {"id": "interest", "name": "Simple and compound interest", "exams": ["Placements", "Bank", "SSC", "CAT"]}, {"id": "ratio", "name": "Ratio, proportion and partnership", "exams": ["GATE", "Placements", "Bank", "SSC", "CAT"]}, {"id": "averages", "name": "Averages", "exams": ["GATE", "Placements", "Bank", "SSC", "CAT"]}, {"id": "mixtures", "name": "Mixtures and alligation", "exams": ["Placements", "Bank", "SSC", "CAT"]}, {"id": "ages", "name": "Problems on ages", "exams": ["Placements", "Bank", "SSC"]}, {"id": "time-work", "name": "Time and work, pipes and cisterns", "exams": ["Placements", "Bank", "SSC", "CAT"]}, {"id": "tsd", "name": "Time, speed and distance (trains, boats, races)", "exams": ["GATE", "Placements", "Bank", "SSC", "CAT"]}, {"id": "algebra", "name": "Algebra: identities, equations, inequalities", "exams": ["Placements", "Bank", "SSC", "CAT"]}, {"id": "series", "name": "Progressions and number series", "exams": ["GATE", "Placements", "Bank", "SSC", "CAT"]}, {"id": "pnc", "name": "Permutations and combinations", "exams": ["GATE", "Placements", "Bank", "CAT"]}, {"id": "probability", "name": "Probability", "exams": ["GATE", "Placements", "Bank", "CAT"]}, {"id": "statistics", "name": "Elementary statistics", "exams": ["GATE", "Bank", "CAT"]}, {"id": "geometry", "name": "Geometry: lines, triangles, polygons, circles", "exams": ["GATE", "Placements", "SSC", "CAT"]}, {"id": "mensuration", "name": "Mensuration: 2D and 3D", "exams": ["GATE", "Placements", "Bank", "SSC", "CAT"]}, {"id": "coord-trig", "name": "Coordinate geometry and trigonometry", "exams": ["SSC", "CAT", "Placements"]}]}, {"page": "reasoning", "title": "Reasoning and spatial aptitude", "topics": [{"id": "syllogism", "name": "Syllogisms (deductive logic)", "exams": ["GATE", "Placements", "Bank", "SSC"]}, {"id": "critical", "name": "Statements, assumptions and critical reasoning (induction)", "exams": ["GATE", "Placements", "Bank", "CAT"]}, {"id": "analogy", "name": "Analogy and classification (odd one out)", "exams": ["GATE", "Placements", "SSC", "Bank"]}, {"id": "coding", "name": "Coding–decoding", "exams": ["Placements", "Bank", "SSC"]}, {"id": "letter-series", "name": "Letter and alphanumeric series", "exams": ["Placements", "Bank", "SSC"]}, {"id": "blood", "name": "Blood relations", "exams": ["Placements", "Bank", "SSC"]}, {"id": "directions", "name": "Direction sense", "exams": ["Placements", "Bank", "SSC"]}, {"id": "seating", "name": "Seating arrangement", "exams": ["Placements", "Bank", "CAT", "SSC"]}, {"id": "puzzles", "name": "Puzzles (floor, box, scheduling, grid)", "exams": ["Placements", "Bank", "CAT"]}, {"id": "ranking", "name": "Order and ranking", "exams": ["Placements", "Bank", "SSC"]}, {"id": "inequality", "name": "Coded and direct inequalities", "exams": ["Bank", "Placements"]}, {"id": "input-output", "name": "Input–output (machine coding)", "exams": ["Bank"]}, {"id": "clocks", "name": "Clocks", "exams": ["Placements", "SSC", "GATE"]}, {"id": "calendars", "name": "Calendars", "exams": ["Placements", "SSC"]}, {"id": "venn", "name": "Venn diagrams and sets", "exams": ["GATE", "Placements", "SSC", "CAT"]}, {"id": "numerical-reasoning", "name": "Numerical relations and reasoning", "exams": ["GATE", "Placements", "SSC"]}, {"id": "cubes-dice", "name": "Cubes and dice", "exams": ["GATE", "Placements", "SSC"]}, {"id": "transformations", "name": "Transformation of shapes (spatial aptitude)", "exams": ["GATE", "Placements", "SSC"]}, {"id": "paper-folding", "name": "Paper folding, cutting and patterns", "exams": ["GATE", "Placements", "SSC"]}]}, {"page": "verbal", "title": "Verbal ability", "topics": [{"id": "tenses", "name": "Tenses", "exams": ["GATE", "Placements", "Bank", "SSC"]}, {"id": "sv-agreement", "name": "Subject–verb agreement", "exams": ["GATE", "Placements", "Bank", "SSC"]}, {"id": "articles", "name": "Articles", "exams": ["GATE", "Placements", "Bank", "SSC"]}, {"id": "prepositions", "name": "Prepositions", "exams": ["GATE", "Placements", "Bank", "SSC"]}, {"id": "parts-of-speech", "name": "Adjectives, adverbs, conjunctions and pronouns", "exams": ["GATE", "Placements", "SSC", "Bank"]}, {"id": "error-spotting", "name": "Error spotting and sentence improvement", "exams": ["Placements", "Bank", "SSC"]}, {"id": "vocabulary", "name": "Vocabulary: roots, synonyms, antonyms", "exams": ["GATE", "Placements", "Bank", "SSC"]}, {"id": "idioms", "name": "Idioms and phrases", "exams": ["GATE", "Placements", "Bank", "SSC"]}, {"id": "cloze", "name": "Fill in the blanks and cloze tests", "exams": ["GATE", "Placements", "Bank", "SSC"]}, {"id": "reading", "name": "Reading comprehension", "exams": ["GATE", "Placements", "Bank", "SSC", "CAT"]}, {"id": "para-jumbles", "name": "Para jumbles (narrative sequencing)", "exams": ["GATE", "Placements", "Bank", "CAT"]}, {"id": "para-summary", "name": "Paragraph summary", "exams": ["CAT", "Placements"]}]}, {"page": "di", "title": "Data interpretation and sufficiency", "topics": [{"id": "di-core", "name": "DI calculation toolkit", "exams": ["GATE", "Placements", "Bank", "SSC", "CAT"]}, {"id": "tables", "name": "Tables", "exams": ["GATE", "Placements", "Bank", "SSC"]}, {"id": "bar", "name": "Bar graphs", "exams": ["GATE", "Placements", "Bank", "SSC", "CAT"]}, {"id": "line", "name": "Line graphs", "exams": ["GATE", "Bank", "SSC", "CAT"]}, {"id": "pie", "name": "Pie charts", "exams": ["GATE", "Placements", "Bank", "SSC"]}, {"id": "caselet", "name": "Caselets and mixed graphs", "exams": ["Bank", "CAT", "Placements"]}, {"id": "plots-maps", "name": "2D and 3D plots, maps (GATE)", "exams": ["GATE"]}, {"id": "data-sufficiency", "name": "Data sufficiency", "exams": ["Placements", "Bank", "CAT"]}]}]</script>
+<script src="assets/app.js"></script>
+<script>
+{
+  const data = JSON.parse(document.getElementById('syllabus-data').textContent);
+  const EX = ['GATE', 'Placements', 'Bank', 'SSC', 'CAT'];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const body = document.getElementById('map-body'), sum = document.getElementById('sum');
+  let ex = 'All';
+  const paint = () => {
+    const done = window.AptStore ? AptStore.load() : new Set();
+    let html = '', shown = 0, ticked = 0;
+    data.forEach(g => {
+      const n = g.topics.filter(t => done.has(g.page + '#' + t.id)).length;
+      html += '<tr class="grp"><td colspan="7"><a href="' + esc(g.page) + '.html">' + esc(g.title) + '</a><span>' + n + ' of ' + g.topics.length + ' revised</span></td></tr>';
+      g.topics.forEach(t => {
+        const on = ex === 'All' || t.exams.includes(ex), ok = done.has(g.page + '#' + t.id);
+        if (on) { shown++; if (ok) ticked++; }
+        html += '<tr class="' + (on ? '' : 'dim') + '"><td><a href="' + esc(g.page) + '.html#' + esc(t.id) + '">' + esc(t.name) + '</a></td>' +
+          EX.map(e => '<td class="c">' + (t.exams.includes(e) ? '<span class="dot" aria-label="' + e + '"></span>' : '') + '</td>').join('') +
+          '<td class="c">' + (ok ? '<span class="ok" aria-label="revised">✓</span>' : '') + '</td></tr>';
+      });
+    });
+    body.innerHTML = html;
+    sum.textContent = (ex === 'All' ? 'All exams' : ex) + ': ' + shown + ' topics, ' + ticked + ' revised';
+  };
+  document.getElementById('filters').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    ex = b.dataset.x;
+    document.querySelectorAll('#filters button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    paint();
+  });
+  paint();
+}
+</script>
+</body>
+</html>

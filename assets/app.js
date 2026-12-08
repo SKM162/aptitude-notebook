@@ -1,0 +1,240 @@
+/* Aptitude Notebook — shared page behaviour (TOC, progress, search, math, widgets) */
+{
+  const KEY = 'aptprep:done:v1';
+  const page = document.body.dataset.page || 'home';
+  const load = () => { try { return new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch (e) { return new Set(); } };
+  const save = s => { try { localStorage.setItem(KEY, JSON.stringify([...s])); } catch (e) { /* storage unavailable */ } };
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  window.AptStore = { load, save, KEY };
+
+  /* ---------- math ---------- */
+  const renderMath = () => {
+    if (window.renderMathInElement) {
+      renderMathInElement(document.body, {
+        delimiters: [{ left: '$$', right: '$$', display: true }, { left: '\\(', right: '\\)', display: false }],
+        throwOnError: false
+      });
+    }
+  };
+  if (document.readyState === 'complete') renderMath(); else window.addEventListener('load', renderMath);
+
+  /* open every worked solution when printing a cheat sheet */
+  window.addEventListener('beforeprint', () => document.querySelectorAll('details').forEach(d => d.open = true));
+
+  /* ---------- topic pages ---------- */
+  const topics = [...document.querySelectorAll('.topic')];
+  const tocList = document.getElementById('toc-list');
+  if (topics.length && tocList) {
+    let done = load();
+    topics.forEach(t => {
+      const h = t.querySelector('h2');
+      const head = document.createElement('div');
+      head.className = 'topic-head';
+      h.replaceWith(head);
+      head.appendChild(h);
+      const lab = document.createElement('label');
+      lab.className = 'done';
+      lab.innerHTML = '<input type="checkbox"> Mark as revised';
+      const cb = lab.querySelector('input');
+      cb.checked = done.has(page + '#' + t.id);
+      cb.addEventListener('change', () => {
+        done = load();
+        cb.checked ? done.add(page + '#' + t.id) : done.delete(page + '#' + t.id);
+        save(done); paintToc();
+      });
+      head.appendChild(lab);
+      if (t.dataset.exams) {
+        const ex = document.createElement('div');
+        ex.className = 'exams';
+        ex.innerHTML = t.dataset.exams.split(',').map(x => '<span>' + esc(x.trim()) + '</span>').join('');
+        head.after(ex);
+      }
+    });
+    const paintToc = () => {
+      const d = load();
+      tocList.innerHTML = topics.map(t => {
+        const ok = d.has(page + '#' + t.id);
+        return '<li><a href="#' + t.id + '" data-id="' + t.id + '"><span>' + esc(t.querySelector('h2').textContent) + '</span>' + (ok ? '<span class="tick" aria-label="revised">✓</span>' : '') + '</a></li>';
+      }).join('');
+      const n = topics.filter(t => d.has(page + '#' + t.id)).length;
+      const p = document.getElementById('toc-prog');
+      if (p) p.innerHTML = n + ' of ' + topics.length + ' topics revised<div class="bar"><i style="width:' + (100 * n / topics.length) + '%"></i></div>';
+    };
+    paintToc();
+
+    /* scroll spy */
+    const spy = new IntersectionObserver(es => {
+      es.forEach(e => {
+        if (e.isIntersecting) {
+          tocList.querySelectorAll('a').forEach(a => a.classList.toggle('on', a.dataset.id === e.target.id));
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    topics.forEach(t => spy.observe(t));
+
+    /* search */
+    const q = document.getElementById('toc-search');
+    const empty = document.getElementById('empty');
+    if (q) q.addEventListener('input', () => {
+      const v = q.value.trim().toLowerCase();
+      let shown = 0;
+      topics.forEach(t => {
+        const hit = !v || t.textContent.toLowerCase().includes(v);
+        t.hidden = !hit; if (hit) shown++;
+      });
+      tocList.querySelectorAll('li').forEach((li, i) => li.hidden = topics[i].hidden);
+      if (empty) empty.style.display = shown ? 'none' : 'block';
+    });
+  }
+
+  /* ---------- widgets ---------- */
+  const $ = id => document.getElementById(id);
+  const fmt = (x, d = 2) => Number(x).toLocaleString('en-IN', { maximumFractionDigits: d });
+
+  // Unit digit of a^b
+  if ($('w-unit')) {
+    const a = $('ud-a'), b = $('ud-b'), o = $('ud-out');
+    const run = () => {
+      const base = Math.abs(parseInt(a.value, 10) || 0) % 10, e = Math.max(0, parseInt(b.value, 10) || 0);
+      if (e === 0) { o.innerHTML = '1<small>anything (non-zero) to the power 0 is 1</small>'; return; }
+      const cyc = []; let x = base;
+      do { cyc.push(x); x = (x * base) % 10; } while (x !== cyc[0] && cyc.length < 4);
+      const r = e % cyc.length, ans = cyc[(r === 0 ? cyc.length : r) - 1];
+      o.innerHTML = ans + '<small>cycle of ' + base + ': ' + cyc.join(', ') + ' (length ' + cyc.length + ') · ' + e + ' mod ' + cyc.length + ' = ' + r + (r === 0 ? ' → take the last in cycle' : '') + '</small>';
+    };
+    [a, b].forEach(i => i.addEventListener('input', run)); run();
+  }
+
+  // SI vs CI
+  if ($('w-interest')) {
+    const P = $('in-p'), R = $('in-r'), N = $('in-n'), o = $('in-out'), s = $('in-svg');
+    const draw = () => {
+      const p = +P.value || 0, r = +R.value || 0, n = +N.value || 0;
+      $('in-rv').textContent = r + '%'; $('in-nv').textContent = n + ' yr';
+      const si = p * r * n / 100, ci = p * (Math.pow(1 + r / 100, n) - 1);
+      o.innerHTML = '<div class="wrow"><div class="out">₹' + fmt(si, 0) + '<small>simple interest</small></div><div class="out">₹' + fmt(ci, 0) + '<small>compound interest (yearly)</small></div><div class="out">₹' + fmt(ci - si, 0) + '<small>CI − SI</small></div></div>';
+      const W = s.clientWidth || 500, H = s.clientHeight || 240, pad = 34;
+      const max = p * Math.pow(1 + r / 100, n) || 1;
+      const X = t => pad + (W - pad - 10) * t / Math.max(n, 1), Y = v => H - 24 - (H - 40) * v / max;
+      let si_d = '', ci_d = '';
+      for (let t = 0; t <= n; t += Math.max(n / 40, .05)) {
+        si_d += (si_d ? 'L' : 'M') + X(t).toFixed(1) + ' ' + Y(p + p * r * t / 100).toFixed(1);
+        ci_d += (ci_d ? 'L' : 'M') + X(t).toFixed(1) + ' ' + Y(p * Math.pow(1 + r / 100, t)).toFixed(1);
+      }
+      s.innerHTML = '<line x1="' + pad + '" y1="' + (H - 24) + '" x2="' + (W - 6) + '" y2="' + (H - 24) + '" class="sl" stroke-width="1"/>' +
+        '<line x1="' + pad + '" y1="' + Y(p) + '" x2="' + (W - 6) + '" y2="' + Y(p) + '" class="sl" stroke-dasharray="4 4"/>' +
+        '<text x="' + (pad + 4) + '" y="' + (Y(p) - 6) + '" class="soft" font-size="12">principal</text>' +
+        '<path d="' + si_d + '" fill="none" class="sb" stroke-width="3"/>' +
+        '<path d="' + ci_d + '" fill="none" class="sr" stroke-width="3"/>' +
+        '<text x="' + (W - 10) + '" y="' + (Y(p + si) + 16) + '" text-anchor="end" class="blue" font-size="13">SI: straight line</text>' +
+        '<text x="' + (W - 10) + '" y="' + (Y(p + ci) - 8) + '" text-anchor="end" class="red" font-size="13">CI: curves up</text>' +
+        '<text x="' + pad + '" y="' + (H - 6) + '" class="soft" font-size="12">0</text><text x="' + (W - 8) + '" y="' + (H - 6) + '" text-anchor="end" class="soft" font-size="12">' + n + ' years</text>';
+    };
+    [P, R, N].forEach(i => i.addEventListener('input', draw));
+    const ro = new ResizeObserver(draw); ro.observe(s); draw();
+  }
+
+  // Alligation
+  if ($('w-alli')) {
+    const c = $('al-c'), d = $('al-d'), m = $('al-m'), o = $('al-out');
+    const run = () => {
+      const C = +c.value, D = +d.value, M = +m.value;
+      const lo = Math.min(C, D), hi = Math.max(C, D);
+      if (!(M > lo && M < hi)) { o.innerHTML = '—<small>the mean must lie strictly between the two values</small>'; return; }
+      const a = Math.abs(D - M), b = Math.abs(M - C);
+      const g = (x, y) => { x = Math.round(x * 1000); y = Math.round(y * 1000); while (y) [x, y] = [y, x % y]; return x / 1000; };
+      const k = g(a, b);
+      o.innerHTML = fmt(a / k, 3) + ' : ' + fmt(b / k, 3) + '<small>quantity of ' + C + ' : quantity of ' + D + ' = |' + D + ' − ' + M + '| : |' + M + ' − ' + C + '|</small>';
+    };
+    [c, d, m].forEach(i => i.addEventListener('input', run)); run();
+  }
+
+  // Two dice
+  if ($('w-dice')) {
+    const g = $('dice-grid'), chips = $('dice-chips'), o = $('dice-out');
+    let sel = 7;
+    const paint = () => {
+      let h = '<div class="h">+</div>';
+      for (let j = 1; j <= 6; j++) h += '<div class="h">' + j + '</div>';
+      for (let i = 1; i <= 6; i++) {
+        h += '<div class="h">' + i + '</div>';
+        for (let j = 1; j <= 6; j++) h += '<div class="' + (i + j === sel ? 'on' : '') + '">' + (i + j) + '</div>';
+      }
+      g.innerHTML = h;
+      const ways = 6 - Math.abs(7 - sel);
+      o.innerHTML = 'P(sum = ' + sel + ') = ' + ways + '/36' + '<small>ways for sum s = 6 − |7 − s|</small>';
+      chips.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.s === sel));
+    };
+    chips.innerHTML = Array.from({ length: 11 }, (_, i) => '<button type="button" data-s="' + (i + 2) + '">' + (i + 2) + '</button>').join('');
+    chips.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { sel = +b.dataset.s; paint(); } });
+    paint();
+  }
+
+  // Clock angle
+  if ($('w-clock')) {
+    const H = $('ck-h'), M = $('ck-m'), o = $('ck-out'), s = $('ck-svg');
+    const run = () => {
+      const h = ((+H.value % 12) + 12) % 12, m = Math.min(59, Math.max(0, +M.value || 0));
+      let ang = Math.abs(30 * h - 5.5 * m); if (ang > 180) ang = 360 - ang;
+      o.innerHTML = fmt(ang, 1) + '°<small>|30×' + h + ' − 5.5×' + m + '| = ' + fmt(Math.abs(30 * h - 5.5 * m), 1) + '° → smaller angle ' + fmt(ang, 1) + '°</small>';
+      const ha = (30 * h + 0.5 * m - 90) * Math.PI / 180, ma = (6 * m - 90) * Math.PI / 180;
+      let t = '';
+      for (let i = 1; i <= 12; i++) { const a = (i * 30 - 90) * Math.PI / 180; t += '<text x="' + (100 + 76 * Math.cos(a)).toFixed(1) + '" y="' + (105 + 76 * Math.sin(a)).toFixed(1) + '" text-anchor="middle" font-size="13" class="soft">' + i + '</text>'; }
+      s.innerHTML = '<circle cx="100" cy="100" r="92" class="fp sb" stroke-width="3"/>' + t +
+        '<line x1="100" y1="100" x2="' + (100 + 48 * Math.cos(ha)).toFixed(1) + '" y2="' + (100 + 48 * Math.sin(ha)).toFixed(1) + '" class="si" stroke-width="6" stroke-linecap="round"/>' +
+        '<line x1="100" y1="100" x2="' + (100 + 70 * Math.cos(ma)).toFixed(1) + '" y2="' + (100 + 70 * Math.sin(ma)).toFixed(1) + '" class="sr" stroke-width="3" stroke-linecap="round"/>' +
+        '<circle cx="100" cy="100" r="5" class="blue"/>';
+    };
+    [H, M].forEach(i => i.addEventListener('input', run)); run();
+  }
+
+  // Day of week via odd days
+  if ($('w-day')) {
+    const D = $('dy-d'), o = $('dy-out');
+    const names = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const run = () => {
+      const v = D.value; if (!v) return;
+      const [y, mo, d] = v.split('-').map(Number);
+      const dt = new Date(Date.UTC(y, mo - 1, d));
+      const yy = y - 1, c = Math.floor(yy / 100) * 100, rest = yy - Math.floor(yy / 400) * 400;
+      const cent = Math.floor(rest / 100), yrs = rest % 100;
+      const centOdd = [0, 5, 3, 1][cent];
+      const leaps = Math.floor(yrs / 4), yrOdd = (yrs + leaps) % 7;
+      const mdays = [31, (y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0)) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+      let md = 0; for (let i = 0; i < mo - 1; i++) md += mdays[i];
+      md += d;
+      o.innerHTML = names[dt.getUTCDay()] + '<small>odd days: ' + (cent * 100) + ' extra centuries → ' + centOdd + ', ' + yrs + ' years (' + leaps + ' leap) → ' + yrOdd + ', days into ' + y + ' = ' + md + ' → ' + (md % 7) + '. Total ' + (centOdd + yrOdd + md % 7) + ' mod 7 = ' + ((centOdd + yrOdd + md) % 7) + ' (0 = Sunday)</small>';
+    };
+    D.addEventListener('input', run); run();
+  }
+
+  // Fraction ↔ percent table
+  if ($('w-pct')) {
+    const rows = [];
+    for (let n = 2; n <= 20; n++) rows.push([n, 100 / n]);
+    $('w-pct').innerHTML = '<div class="scroll"><table><thead><tr><th>Fraction</th><th class="n">%</th><th>Fraction</th><th class="n">%</th></tr></thead><tbody>' +
+      rows.slice(0, 10).map((r, i) => {
+        const s = rows[i + 10];
+        const cell = x => x ? '<td>1/' + x[0] + '</td><td class="n">' + fmt(x[1], 2) + '%</td>' : '<td></td><td></td>';
+        return '<tr>' + cell(r) + cell(s) + '</tr>';
+      }).join('') + '</tbody></table></div>';
+  }
+
+  // Spatial: transform the letter F
+  if ($('w-shape')) {
+    const g = $('sh-g'), o = $('sh-out');
+    let ops = [];
+    const tf = { r90: 'rotate(90)', r180: 'rotate(180)', r270: 'rotate(-90)', mv: 'scale(-1,1)', mh: 'scale(1,-1)' };
+    const label = { r90: '90° clockwise', r180: '180°', r270: '90° anticlockwise', mv: 'mirror (left↔right)', mh: 'water image (top↔bottom)' };
+    const paint = () => {
+      g.setAttribute('transform', 'translate(80 80) ' + ops.slice().reverse().map(k => tf[k]).join(' '));
+      o.textContent = ops.length ? ops.map(k => label[k]).join(' → ') : 'Original shape';
+    };
+    $('sh-btns').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.k === 'reset') ops = []; else ops.push(b.dataset.k);
+      paint();
+    });
+    paint();
+  }
+}

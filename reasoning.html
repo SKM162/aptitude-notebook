@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reasoning and Spatial · Aptitude Notebook</title>
+<meta name="claude:search" content="Logical, analytical and spatial reasoning notes: syllogisms, coding-decoding, blood relations, directions, seating, puzzles, clocks, calendars, cubes and dice, paper folding and shape transformations, with rules, tricks, diagrams and interactive tools.">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="reasoning">
+<header class="top"><div class="top-in">
+  <a class="brand" href="index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="2" width="22" height="22" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M7 13.5l4 4 8-9" fill="none" stroke="#c8243a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Aptitude Notebook</a>
+  <nav class="nav" aria-label="Sections"><a href="index.html">Syllabus map</a><a href="quant.html">Quantitative</a><a href="reasoning.html" aria-current="page">Reasoning &amp; spatial</a><a href="verbal.html">Verbal</a><a href="di.html">Data interpretation</a></nav>
+</div></header>
+
+<div class="wrap">
+<aside class="toc" aria-label="Topics on this page">
+  <input id="toc-search" type="search" placeholder="Search rules or topics" aria-label="Search this page">
+  <ol id="toc-list"></ol>
+  <div class="prog" id="toc-prog"></div>
+</aside>
+
+<main>
+<h1>Logical, analytical and spatial reasoning</h1>
+<p class="lede">GATE calls this analytical aptitude (deduction, induction, analogy, numerical reasoning) and spatial aptitude (transforming shapes, paper folding). Placement, bank and SSC tests add coding, relations, directions, seating and puzzles. Every topic is here with its rules and a drawn method.</p>
+<p class="empty" id="empty">Nothing on this page matches that search. Try a shorter word, like "dice" or "clock".</p>
+
+<!-- SYLLOGISM -->
+<section class="topic" id="syllogism" data-exams="GATE,Placements,Bank,SSC">
+<h2>Syllogisms (deductive logic)</h2>
+<p>Draw the statements as circles. A conclusion follows only if it is true in <b>every</b> possible drawing.</p>
+<figure>
+<svg viewBox="0 0 560 168" role="img" aria-label="Venn diagrams: All A are B as A inside B; Some A are B as overlapping circles; No A is B as separate circles">
+  <circle cx="95" cy="75" r="60" class="fb sb" stroke-width="2"/><circle cx="95" cy="88" r="30" class="fh si" stroke-width="2"/>
+  <text x="95" y="94" text-anchor="middle" font-size="16">A</text><text x="95" y="36" text-anchor="middle" font-size="16" class="blue">B</text>
+  <circle cx="255" cy="75" r="48" class="fb sb" stroke-width="2" fill-opacity=".8"/><circle cx="315" cy="75" r="48" class="fh si" stroke-width="2" fill-opacity=".8"/>
+  <text x="230" y="80" text-anchor="middle" font-size="16">A</text><text x="340" y="80" text-anchor="middle" font-size="16">B</text>
+  <circle cx="440" cy="75" r="38" class="fb sb" stroke-width="2"/><circle cx="520" cy="75" r="30" class="fh si" stroke-width="2"/>
+  <text x="440" y="80" text-anchor="middle" font-size="16">A</text><text x="520" y="80" text-anchor="middle" font-size="16">B</text>
+  <g font-size="18" text-anchor="middle" class="hand"><text x="95" y="154">All A are B</text><text x="285" y="154">Some A are B</text><text x="480" y="154">No A is B</text></g>
+</svg>
+</figure>
+<ul class="fs">
+  <li class="key">Valid conversions: All A are B → Some B are A. Some A are B → Some B are A. No A is B → No B is A. "Some A are not B" → <b>no</b> conversion.</li>
+  <li>All A are B + All B are C → <b>All A are C</b></li>
+  <li>All A are B + No B is C → <b>No A is C</b></li>
+  <li>Some A are B + All B are C → <b>Some A are C</b></li>
+  <li>Some A are B + No B is C → <b>Some A are not C</b></li>
+  <li>No A is B + All/Some B are C → <b>Some C are not A</b></li>
+  <li>All + Some, Some + Some, No + No → <b>no definite conclusion</b> (only possibilities)</li>
+</ul>
+<p class="trick">"Possibility" conclusions ("All A being C is a possibility") are true unless a definite statement contradicts them. Check against the <b>No</b> statements first.</p>
+<p class="trap">Either–or: when two conclusions about the same pair don't follow individually but together cover every case (like "Some A are C" and "No A is C"), answer "either I or II follows".</p>
+<details class="ex"><summary><span>All pens are books. Some books are bags. Conclusions: I. Some pens are bags. II. Some bags are books.</span></summary><div class="sol"><p>All + Some gives no definite link between pens and bags, so I doesn't follow. II is the conversion of "some books are bags", so it follows. <b>Only II.</b></p></div></details>
+</section>
+
+<!-- STATEMENTS / CRITICAL REASONING -->
+<section class="topic" id="critical" data-exams="GATE,Placements,Bank,CAT">
+<h2>Statements, assumptions and critical reasoning (induction)</h2>
+<p>GATE's "induction" questions and bank critical-reasoning sets test whether you can stay strictly inside the passage.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Question type</th><th>What to look for</th></tr></thead><tbody>
+<tr><td>Conclusion / inference</td><td>Must follow from the text alone. Reject anything that needs outside facts or uses absolute words (only, always, all) the text didn't use.</td></tr>
+<tr><td>Assumption</td><td>Something the author takes for granted without stating. Negation test: negate it — if the argument collapses, it's an assumption.</td></tr>
+<tr><td>Course of action</td><td>Practical, solves or reduces the stated problem, isn't extreme (ban, shut down) unless the situation is extreme.</td></tr>
+<tr><td>Strengthen / weaken</td><td>New fact that makes the link between evidence and conclusion more or less likely.</td></tr>
+<tr><td>Cause and effect</td><td>Which event happened first and plausibly led to the other; or both are effects of a common cause.</td></tr>
+<tr><td>Argument strong / weak</td><td>Strong = relevant, directly about the issue, not based on emotion or a minor point.</td></tr>
+</tbody></table></div>
+<p class="trick">Underline the conclusion (often after "therefore", "so", "hence"). Everything else is evidence. The gap between them is where the assumption lives.</p>
+<details class="ex"><summary><span>"Use our toothpaste for whiter teeth." Assumption: I. People want whiter teeth. II. Other toothpastes don't whiten.</span></summary><div class="sol"><p>The ad only works if people want whiter teeth → I is implicit. It doesn't need others to fail → II is not. <b>Only I.</b></p></div></details>
+</section>
+
+<!-- ANALOGY & CLASSIFICATION -->
+<section class="topic" id="analogy" data-exams="GATE,Placements,SSC,Bank">
+<h2>Analogy and classification (odd one out)</h2>
+<p>Name the relationship in a short sentence, then apply the same sentence to the options.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Common relation</th><th>Example</th></tr></thead><tbody>
+<tr><td>Worker : tool</td><td>Carpenter : saw</td></tr><tr><td>Part : whole</td><td>Petal : flower</td></tr>
+<tr><td>Cause : effect</td><td>Virus : disease</td></tr><tr><td>Synonym / antonym</td><td>Brave : bold / brave : timid</td></tr>
+<tr><td>Degree</td><td>Warm : hot, drizzle : downpour</td></tr><tr><td>Young one / home</td><td>Cow : calf, bee : hive</td></tr>
+<tr><td>Number</td><td>3 : 27 :: 4 : 64 (cube)</td></tr><tr><td>Letter</td><td>ACE : BDF (each +1)</td></tr>
+</tbody></table></div>
+<p class="trick">Make your bridge sentence specific. "A saw is a tool a carpenter uses to cut" rules out more distractors than "a carpenter uses a saw".</p>
+<details class="ex"><summary><span>Odd one out: 121, 169, 225, 289, 361, 400</span></summary><div class="sol"><p>All are squares of odd numbers (11, 13, 15, 17, 19) except <b>400</b> (20²).</p></div></details>
+</section>
+
+<!-- CODING -->
+<section class="topic" id="coding" data-exams="Placements,Bank,SSC">
+<h2>Coding–decoding</h2>
+<p>Letters are shifted, reversed, or mapped to positions. Know the alphabet positions cold.</p>
+<div class="scroll"><table><tbody>
+<tr><td>A 1</td><td>B 2</td><td>C 3</td><td>D 4</td><td><b>E 5</b></td><td>F 6</td><td>G 7</td><td>H 8</td><td>I 9</td><td><b>J 10</b></td><td>K 11</td><td>L 12</td><td>M 13</td></tr>
+<tr><td>N 14</td><td><b>O 15</b></td><td>P 16</td><td>Q 17</td><td>R 18</td><td>S 19</td><td><b>T 20</b></td><td>U 21</td><td>V 22</td><td>W 23</td><td>X 24</td><td><b>Y 25</b></td><td>Z 26</td></tr>
+</tbody></table></div>
+<ul class="fs">
+  <li class="key">EJOTY = 5, 10, 15, 20, 25. Jump from the nearest anchor: R = T − 2 = 18.</li>
+  <li class="key">Opposite letter: position \(27 - n\) (A↔Z, B↔Y, M↔N). Pairs: AZ, BY, CX, DW, EV, FU, GT, HS, IR, JQ, KP, LO, MN.</li>
+  <li>Common codes: shift +k / −k, reverse word, opposite letters, sum of positions, position × something.</li>
+  <li>Sentence coding: find words that appear in two sentences; the common code is that word's code.</li>
+</ul>
+<p class="trick">Memory hooks for opposites: "<b>G</b>et <b>T</b>ea" (G–T), "<b>H</b>ot <b>S</b>oup" (H–S), "<b>L</b>ove <b>O</b>ne" (L–O), "<b>K</b>ing <b>P</b>alace" (K–P).</p>
+<details class="ex"><summary><span>If COLD is written as XLOW, how is WARM written?</span></summary><div class="sol"><p>Each letter → its opposite (C↔X, O↔L, L↔O, D↔W). W→D, A→Z, R→I, M→N: <b>DZIN</b>.</p></div></details>
+</section>
+
+<!-- LETTER SERIES -->
+<section class="topic" id="letter-series" data-exams="Placements,Bank,SSC">
+<h2>Letter and alphanumeric series</h2>
+<p>Convert letters to numbers, then it's a number series.</p>
+<ul class="fs">
+  <li>Look at gaps: +1, +2, +3… or alternating patterns.</li>
+  <li>Split into positions: in "AZ BY CX", first letters go up, second letters go down.</li>
+  <li>Alphanumeric strings: "how many consonants are immediately followed by a number?" — scan once, left to right, counting with your finger on the condition.</li>
+  <li>"Element 5th to the left of the 12th from the right" → from right: 12 + 5 = 17th from the right.</li>
+</ul>
+<details class="ex"><summary><span>Next term: B, E, I, N, ?</span></summary><div class="sol"><p>2, 5, 9, 14 → gaps +3, +4, +5 → next +6 = 20 = <b>T</b>.</p></div></details>
+</section>
+
+<!-- BLOOD RELATIONS -->
+<section class="topic" id="blood" data-exams="Placements,Bank,SSC">
+<h2>Blood relations</h2>
+<p>Never solve in your head. Draw a tree: generations on rows, + for male, − for female, = for married couple.</p>
+<figure>
+<svg viewBox="0 0 540 200" role="img" aria-label="Family tree: grandparents P plus and Q minus married on top row, their children R plus married to S minus and T minus on the middle row, R's son U plus on the bottom row">
+  <g font-size="17" text-anchor="middle">
+    <circle cx="180" cy="34" r="20" class="fb sb" stroke-width="2"/><text x="180" y="40">P+</text>
+    <circle cx="280" cy="34" r="20" class="fr sr" stroke-width="2"/><text x="280" y="40">Q−</text>
+    <line x1="200" y1="34" x2="260" y2="34" class="si" stroke-width="2"/><line x1="200" y1="29" x2="260" y2="29" class="si" stroke-width="2"/>
+    <line x1="230" y1="34" x2="230" y2="74" class="si" stroke-width="1.5"/><line x1="130" y1="74" x2="330" y2="74" class="si" stroke-width="1.5"/>
+    <line x1="130" y1="74" x2="130" y2="94" class="si" stroke-width="1.5"/><line x1="330" y1="74" x2="330" y2="94" class="si" stroke-width="1.5"/>
+    <circle cx="130" cy="114" r="20" class="fb sb" stroke-width="2"/><text x="130" y="120">R+</text>
+    <circle cx="40" cy="114" r="20" class="fr sr" stroke-width="2"/><text x="40" y="120">S−</text>
+    <line x1="60" y1="111" x2="110" y2="111" class="si" stroke-width="2"/><line x1="60" y1="117" x2="110" y2="117" class="si" stroke-width="2"/>
+    <circle cx="330" cy="114" r="20" class="fr sr" stroke-width="2"/><text x="330" y="120">T−</text>
+    <line x1="130" y1="134" x2="130" y2="158" class="si" stroke-width="1.5"/>
+    <circle cx="130" cy="176" r="20" class="fb sb" stroke-width="2"/><text x="130" y="182">U+</text>
+  </g>
+  <g class="hand" font-size="18"><text x="370" y="40">generation 1</text><text x="370" y="120">generation 2</text><text x="370" y="182">generation 3</text>
+  <text x="160" y="152" class="red">T is U's aunt (father's sister)</text></g>
+</svg>
+</figure>
+<ul class="fs">
+  <li>Same row = same generation. One row up = parent's generation (father, mother, uncle, aunt). Two rows up = grandparents.</li>
+  <li>Paternal = father's side, maternal = mother's side. Father's or mother's brother = uncle; their son/daughter = cousin.</li>
+  <li>Coded relations ("A $ B means A is B's father"): translate each symbol into an arrow on the tree before reading the question.</li>
+</ul>
+<p class="trap">Gender is often not given for the target. "A is the child of B" doesn't say son or daughter — "can't be determined" is a real option.</p>
+<details class="ex"><summary><span>Pointing to a man, a woman says, "His mother is the only daughter of my mother." How is she related to the man?</span></summary><div class="sol"><p>The only daughter of her mother is herself. So she is his mother: <b>Mother</b>.</p></div></details>
+</section>
+
+<!-- DIRECTIONS -->
+<section class="topic" id="directions" data-exams="Placements,Bank,SSC">
+<h2>Direction sense</h2>
+<figure>
+<svg viewBox="0 0 590 236" role="img" aria-label="Compass rose with N, E, S, W and diagonals NE, SE, SW, NW. A right turn is clockwise, a left turn anticlockwise">
+  <g transform="translate(125 118)">
+    <circle r="90" class="fp sl" stroke-width="2"/>
+    <g class="si" stroke-width="1.5"><line y1="-80" y2="80"/><line x1="-80" x2="80"/><line x1="-56" y1="-56" x2="56" y2="56" stroke-dasharray="4 4"/><line x1="56" y1="-56" x2="-56" y2="56" stroke-dasharray="4 4"/></g>
+    <polygon points="0,-82 8,-60 -8,-60" class="red"/>
+    <g font-size="17" text-anchor="middle" font-weight="700"><text y="-94" class="red">N</text><text x="104" y="6">E</text><text y="106">S</text><text x="-104" y="6">W</text></g>
+    <g font-size="12" text-anchor="middle" class="soft"><text x="64" y="-60">NE</text><text x="64" y="72">SE</text><text x="-64" y="72">SW</text><text x="-64" y="-60">NW</text></g>
+  </g>
+  <g class="hand" font-size="17"><text x="265" y="60">Right turn = clockwise 90°</text><text x="265" y="92">Left turn = anticlockwise 90°</text>
+  <text x="265" y="134" class="red">Morning sun in the east → shadow west</text><text x="265" y="166" class="red">Evening sun in the west → shadow east</text><text x="265" y="198">Noon: no shadow to use</text></g>
+</svg>
+</figure>
+<ul class="fs">
+  <li class="key">Shortest distance from start = \(\sqrt{(\text{net east-west})^2 + (\text{net north-south})^2}\)</li>
+  <li>Track net movement on two axes. North +, south −; east +, west −.</li>
+  <li>Facing north and turning right, right, right ends facing west (three right turns = one left turn).</li>
+</ul>
+<details class="ex"><summary><span>Ravi walks 5 km north, turns right and walks 3 km, turns right and walks 9 km. Distance and direction from start?</span></summary><div class="sol"><p>Net: 3 km east, \(5-9 = -4\) km (south). Distance \(\sqrt{9+16} = \) <b>5 km, south-east</b>.</p></div></details>
+</section>
+
+<!-- SEATING -->
+<section class="topic" id="seating" data-exams="Placements,Bank,CAT,SSC">
+<h2>Seating arrangement</h2>
+<p>Draw the seats first, place the <b>definite</b> clues, then branch into cases for the rest.</p>
+<figure>
+<svg viewBox="0 0 610 200" role="img" aria-label="Circular table: when people face the centre, their right is anticlockwise; when facing outward, right is clockwise">
+  <circle cx="110" cy="100" r="62" class="fb sb" stroke-width="2"/>
+  <circle cx="110" cy="162" r="11" class="fh si"/><path d="M110 150 V128" class="si" stroke-width="2" marker-end="url(#a2)"/>
+  <path d="M150 165 A62 62 0 0 0 170 120" fill="none" class="sr" stroke-width="3" marker-end="url(#a2r)"/>
+  <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="a2r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8243a"/></marker></defs>
+  <text x="178" y="146" font-size="16" class="hand red">right</text>
+  <g class="hand" font-size="19"><text x="250" y="60">Facing centre: right = anticlockwise</text><text x="250" y="92">Facing outside: right = clockwise</text>
+  <text x="250" y="134">Linear row facing north: right = your right</text><text x="250" y="166">Facing south: everything flips</text></g>
+</svg>
+</figure>
+<ul class="fs">
+  <li>Circular, \(n\) people: "second to the left" means skip one seat. Opposite seat exists only when \(n\) is even.</li>
+  <li>Linear: two ends are special; "sits at an extreme end" is a strong starting clue.</li>
+  <li>Uncertain direction (some face in, some out): draw an arrow for each person as you place them.</li>
+</ul>
+<p class="trick">Start with clues that fix one person absolutely ("A sits third from the left end"), then clues linked to that person. Leave "not" clues (B doesn't sit next to C) for the end — they eliminate cases.</p>
+<details class="ex"><summary><span>Five people A–E sit in a row facing north. C is in the middle, A is at the left end, B sits second to the right of C, and D is not next to B. Who sits between C and B?</span></summary><div class="sol"><p>A _ C _ B. D and E fill seats 2 and 4. D can't be in seat 4 (next to B), so D is in 2 and E in 4. <b>E</b> sits between C and B.</p></div></details>
+</section>
+
+<!-- PUZZLES -->
+<section class="topic" id="puzzles" data-exams="Placements,Bank,CAT">
+<h2>Puzzles (floor, box, scheduling, grid)</h2>
+<p>Bank prelims and CAT LR are built on these. The method: a grid with people as rows and attributes as columns, filled with ✓ and ✗.</p>
+<div class="scroll"><table><thead><tr><th>Person</th><th>Floor</th><th>Colour</th><th>Day</th></tr></thead><tbody>
+<tr><td>A</td><td>5</td><td>✗ red</td><td>Tue</td></tr><tr><td>B</td><td>1 or 3</td><td>blue</td><td>?</td></tr><tr><td>C</td><td>2</td><td>✗ blue</td><td>Mon</td></tr>
+</tbody></table></div>
+<ul class="fs">
+  <li>Floor puzzles: floor 1 is the bottom unless told otherwise. "Between A and B there are two floors" → gap of 3.</li>
+  <li>Box/stack puzzles: "above" and "immediately above" are different clues.</li>
+  <li>Scheduling (days/months): order of months matters; note 30/31-day months if dates are involved.</li>
+  <li>Count the cases you create. If more than three, you started from a weak clue.</li>
+</ul>
+<p class="trick">Write every clue as a tiny symbol before solving: "A↑B (immediately)", "C ≠ 3", "D–_–_–E". It's faster to scan symbols than re-read sentences.</p>
+</section>
+
+<!-- RANKING -->
+<section class="topic" id="ranking" data-exams="Placements,Bank,SSC">
+<h2>Order and ranking</h2>
+<ul class="fs">
+  <li class="key">Total \(=\) rank from top \(+\) rank from bottom \(- 1\)</li>
+  <li>Rank from bottom \(=\) total \(-\) rank from top \(+ 1\)</li>
+  <li>People between A and B (A at \(p\) from left, B at \(q\) from right, total \(n\), no overlap) \(= n - (p + q)\)</li>
+  <li>Interchange: A is 10th from left, B 15th from right; after swapping, A is 25th from left → A's new place is B's old place, so total \(= 25 + 15 - 1 = 39\).</li>
+</ul>
+<details class="ex"><summary><span>Riya is 14th from the top and 23rd from the bottom. How many students?</span></summary><div class="sol"><p>\(14 + 23 - 1 = \) <b>36</b>.</p></div></details>
+</section>
+
+<!-- CODED INEQUALITY -->
+<section class="topic" id="inequality" data-exams="Bank,Placements">
+<h2>Coded and direct inequalities</h2>
+<ul class="fs">
+  <li class="key">A chain gives a definite result only if signs point the same way: \(A \ge B > C\) → \(A > C\). \(A > B < C\) → no relation.</li>
+  <li>Strict wins: \(\ge\) with \(>\) gives \(>\); \(\ge\) with \(\ge\) gives \(\ge\); any \(=\) passes the other sign through.</li>
+  <li>Either–or: if \(A \ge B\) is true but you're offered "A &gt; B" and "A = B" separately, neither follows alone but one must — answer "either".</li>
+  <li>Coded form ("P @ Q means P is not greater than Q"): decode each symbol to \(\le, \ge, <, >, =\) first.</li>
+</ul>
+<details class="ex"><summary><span>\(P \ge Q = R > S \le T\). Conclusions: I. \(P > S\) II. \(R > T\)</span></summary><div class="sol"><p>P ≥ Q = R > S → P &gt; S ✓. R > S ≤ T → signs oppose, no relation ✗. <b>Only I.</b></p></div></details>
+</section>
+
+<!-- INPUT OUTPUT -->
+<section class="topic" id="input-output" data-exams="Bank">
+<h2>Input–output (machine coding)</h2>
+<p>A machine rearranges words or numbers step by step. Find what moves in step 1 and where it goes.</p>
+<ul class="fs">
+  <li>Common rules: sort words alphabetically/by length; numbers ascending/descending; one element moved per step to the left end or right end; two elements per step from opposite ends.</li>
+  <li>Count steps = number of elements that had to move (sometimes fewer if already in place).</li>
+</ul>
+<details class="ex"><summary><span>Input: 42 18 76 33. Step 1: 18 42 76 33. Step 2: 18 33 42 76. Rule?</span></summary><div class="sol"><p>Each step moves the next-smallest number to its position from the left: <b>ascending sort, one number per step</b>.</p></div></details>
+</section>
+
+<!-- CLOCKS -->
+<section class="topic" id="clocks" data-exams="Placements,SSC,GATE">
+<h2>Clocks</h2>
+<p>Minute hand: 6° per minute. Hour hand: 0.5° per minute. The minute hand gains 5.5° every minute.</p>
+<ul class="fs">
+  <li class="key">Angle between hands at H:M \(= |30H - 5.5M|\) (take \(360^\circ -\) it if over 180°)</li>
+  <li>Hands coincide every \(65\tfrac5{11}\) min. In 12 hours: coincide 11 times, at right angles 22 times, opposite 11 times (double each for a day).</li>
+  <li>Hands together between H and H+1 at \(\dfrac{60H}{11}\) minutes past H.</li>
+  <li>Mirror image (vertical mirror): \(11{:}60 - \text{time}\). Water image: \(18{:}30 - \text{time}\) (for times that fit).</li>
+  <li>A clock that gains/loses: work out how many minutes it gains per real hour, then scale.</li>
+</ul>
+<div class="widget" id="w-clock"><h3>Clock angle</h3>
+  <div class="grid2" style="align-items:center">
+    <div><div class="wrow"><label>Hour<input id="ck-h" type="number" min="0" max="12" value="3" inputmode="numeric"></label><label>Minute<input id="ck-m" type="number" min="0" max="59" value="40" inputmode="numeric"></label></div>
+    <div class="out" id="ck-out" aria-live="polite"></div></div>
+    <svg id="ck-svg" viewBox="0 0 200 200" style="max-width:220px" aria-label="Clock face"></svg>
+  </div></div>
+<details class="ex"><summary><span>A clock shows 8:20. What time does its mirror image show?</span></summary><div class="sol"><p>\(11{:}60 - 8{:}20 = \) <b>3:40</b>.</p></div></details>
+</section>
+
+<!-- CALENDARS -->
+<section class="topic" id="calendars" data-exams="Placements,SSC">
+<h2>Calendars</h2>
+<p>"Odd days" are days left over after removing complete weeks. Count them and move forward that many weekdays.</p>
+<ul class="fs">
+  <li class="key">Ordinary year = 1 odd day, leap year = 2 odd days.</li>
+  <li>Leap year: divisible by 4; century years only if divisible by 400 (2000 yes, 1900 no).</li>
+  <li class="key">100 years → 5 odd days, 200 → 3, 300 → 1, 400 → 0.</li>
+  <li>Odd days count → day: 0 Sun, 1 Mon, 2 Tue, 3 Wed, 4 Thu, 5 Fri, 6 Sat.</li>
+  <li>A calendar repeats after 28 years for a leap year; for ordinary years after 6 or 11 years (depends on position in the leap cycle).</li>
+  <li>The last day of a century is never Tuesday, Thursday or Saturday.</li>
+</ul>
+<div class="widget" id="w-day"><h3>Day of the week, worked with odd days</h3>
+  <div class="wrow"><label>Date<input id="dy-d" type="date" value="2001-08-15"></label></div>
+  <div class="out" id="dy-out" aria-live="polite"></div></div>
+<details class="ex"><summary><span>If 1 Jan 2025 is a Wednesday, what day is 1 Jan 2026?</span></summary><div class="sol"><p>2025 is ordinary → 1 odd day → <b>Thursday</b>.</p></div></details>
+</section>
+
+<!-- VENN & SETS -->
+<section class="topic" id="venn" data-exams="GATE,Placements,SSC,CAT">
+<h2>Venn diagrams and sets</h2>
+<figure>
+<svg viewBox="0 0 540 200" role="img" aria-label="Three overlapping circles A, B and C with the centre region all three">
+  <circle cx="150" cy="80" r="62" class="fb sb" stroke-width="2" fill-opacity=".7"/><circle cx="220" cy="80" r="62" class="fh si" stroke-width="2" fill-opacity=".7"/><circle cx="185" cy="138" r="62" class="fr sr" stroke-width="2" fill-opacity=".7"/>
+  <g font-size="17" text-anchor="middle"><text x="118" y="64">A</text><text x="252" y="64">B</text><text x="185" y="180">C</text><text x="185" y="110" font-weight="700">all 3</text></g>
+  <g class="hand" font-size="18"><text x="300" y="56">Fill from the centre outward:</text><text x="300" y="86">1. all three</text><text x="300" y="114">2. exactly two</text><text x="300" y="142">3. only one</text><text x="300" y="170" class="red">4. none = total − union</text></g>
+</svg>
+</figure>
+<ul class="fs">
+  <li class="key">\(n(A\cup B) = n(A) + n(B) - n(A\cap B)\)</li>
+  <li class="key">\(n(A\cup B\cup C) = n(A)+n(B)+n(C) - n(A\cap B) - n(B\cap C) - n(C\cap A) + n(A\cap B\cap C)\)</li>
+  <li>Exactly two \(= \sum n(\text{pairs}) - 3\,n(A\cap B\cap C)\)</li>
+  <li>Logical Venn questions ("doctors, women, singers"): pick the diagram where every pair's relation matches — subset, overlap or disjoint.</li>
+</ul>
+<details class="ex"><summary><span>In a class of 50, 30 like tea, 25 like coffee, 10 like both. How many like neither?</span></summary><div class="sol"><p>Union \(= 30 + 25 - 10 = 45\). Neither \(= 50 - 45 = \) <b>5</b>.</p></div></details>
+</section>
+
+<!-- NUMERICAL REASONING -->
+<section class="topic" id="numerical-reasoning" data-exams="GATE,Placements,SSC">
+<h2>Numerical relations and reasoning</h2>
+<p>GATE's "numerical relations and reasoning": short puzzles where a number property or a symbol rule does the work.</p>
+<ul class="fs">
+  <li>Symbol substitution ("+ means ×, − means ÷…"): rewrite the expression fully, then apply BODMAS.</li>
+  <li>Missing number in a figure: try row sums, products, (a × b) − c, and squares of digits in that order.</li>
+  <li>Parity: odd + odd = even, odd × anything even = even. Useful to eliminate options instantly.</li>
+  <li>Minimum/maximum puzzles: "how many socks to be sure of a pair" → worst case + 1 (pigeonhole principle).</li>
+  <li>Handshakes, matches in a knockout (\(n - 1\)) and round robin (\(^nC_2\)).</li>
+</ul>
+<p class="trick">Pigeonhole: with \(k\) colours, \(k + 1\) picks guarantee a matching pair. To guarantee \(m\) of one colour: \(k(m-1) + 1\).</p>
+<details class="ex"><summary><span>A knockout tournament has 64 players. How many matches are played?</span></summary><div class="sol"><p>Each match eliminates one player; 63 must be eliminated → <b>63 matches</b>.</p></div></details>
+</section>
+
+<!-- CUBES & DICE -->
+<section class="topic" id="cubes-dice" data-exams="GATE,Placements,SSC">
+<h2>Cubes and dice</h2>
+<figure>
+<svg viewBox="0 0 540 190" role="img" aria-label="A 3 by 3 painted cube: 8 corner cubes with 3 faces, 12 edge cubes with 2 faces, 6 face-centre cubes with 1 face, 1 hidden cube with none">
+  <g transform="translate(30 40)" stroke-width="1.5" class="si">
+    <g class="fb"><rect x="0" y="40" width="40" height="40"/><rect x="40" y="40" width="40" height="40" class="fh"/><rect x="80" y="40" width="40" height="40"/>
+    <rect x="0" y="80" width="40" height="40" class="fh"/><rect x="40" y="80" width="40" height="40" class="fr"/><rect x="80" y="80" width="40" height="40" class="fh"/>
+    <rect x="0" y="120" width="40" height="40"/><rect x="40" y="120" width="40" height="40" class="fh"/><rect x="80" y="120" width="40" height="40"/></g>
+    <polygon points="0,40 40,0 160,0 120,40" class="fp"/><polygon points="120,40 160,0 160,120 120,160" class="fp"/>
+    <line x1="40" y1="40" x2="80" y2="0"/><line x1="80" y1="40" x2="120" y2="0"/><line x1="13" y1="27" x2="133" y2="27"/><line x1="27" y1="13" x2="147" y2="13"/>
+    <line x1="120" y1="80" x2="160" y2="40"/><line x1="120" y1="120" x2="160" y2="80"/><line x1="133" y1="27" x2="133" y2="147"/><line x1="147" y1="13" x2="147" y2="133"/>
+  </g>
+  <g class="hand" font-size="18"><text x="240" y="44"><tspan class="blue">corners</tspan>: 3 faces painted → 8</text><text x="240" y="76">edges: 2 faces → 12(n − 2)</text><text x="240" y="108" class="red">face centres: 1 face → 6(n − 2)²</text><text x="240" y="140">hidden: 0 faces → (n − 2)³</text><text x="240" y="172" class="soft">n = 3: 8 + 12 + 6 + 1 = 27 ✓</text></g>
+</svg>
+</figure>
+<ul class="fs">
+  <li class="key">Painted \(n\times n\times n\) cube: 3 faces \(= 8\); 2 faces \(= 12(n-2)\); 1 face \(= 6(n-2)^2\); none \(= (n-2)^3\)</li>
+  <li>Standard die: opposite faces sum to 7 (1–6, 2–5, 3–4).</li>
+  <li class="key">Two views share one face: read the other faces clockwise from the common face in both views; faces in matching positions are opposite.</li>
+  <li>Two views share two faces: the remaining faces are opposite each other.</li>
+  <li>Unfolded net: in a straight row of three squares, the 1st and 3rd are opposite. Adjacent squares in a net can never be opposite.</li>
+</ul>
+<details class="ex"><summary><span>A 4×4×4 cube is painted and cut into unit cubes. How many have exactly one face painted?</span></summary><div class="sol"><p>\(6(4-2)^2 = \) <b>24</b>.</p></div></details>
+</section>
+
+<!-- SPATIAL TRANSFORMS -->
+<section class="topic" id="transformations" data-exams="GATE,Placements,SSC">
+<h2>Transformation of shapes (spatial aptitude)</h2>
+<p>GATE lists translation, rotation, scaling, mirroring, assembling and grouping. Track one asymmetric feature (a corner, a dot, the short arm of an F) instead of the whole shape.</p>
+<div class="widget" id="w-shape"><h3>Transform the letter F</h3>
+  <div class="chips" id="sh-btns">
+    <button type="button" data-k="r90">Rotate 90° ↻</button><button type="button" data-k="r270">Rotate 90° ↺</button><button type="button" data-k="r180">Rotate 180°</button><button type="button" data-k="mv">Mirror ↔</button><button type="button" data-k="mh">Water image ↕</button><button type="button" data-k="reset">Reset</button>
+  </div>
+  <svg viewBox="0 0 160 160" style="max-width:200px;display:block" aria-label="Transformed letter F">
+    <rect x="1" y="1" width="158" height="158" class="fp sl" stroke-dasharray="4 4"/>
+    <g id="sh-g" style="transition:transform .35s"><path d="M-30 -50 H30 V-30 H-10 V-10 H20 V10 H-10 V50 H-30 Z" class="fb sb" stroke-width="3"/><circle cx="20" cy="-40" r="5" class="red"/></g>
+  </svg>
+  <p class="out" id="sh-out" aria-live="polite" style="font-size:17px"></p></div>
+<ul class="fs">
+  <li>Translation: slide, no turning. Scaling: same shape, different size (angles unchanged).</li>
+  <li class="key">Two mirror flips = one rotation. Mirror ↔ then water ↕ = rotate 180°.</li>
+  <li>Rotation by 90° clockwise four times returns to the start; 270° clockwise = 90° anticlockwise.</li>
+  <li>Letters unchanged in a vertical mirror: A H I M O T U V W X Y. In a water image: B C D E H I K O X.</li>
+  <li>Assembling: count the total area of the pieces first — it must equal the target shape's area. Then place the piece with the most distinctive edge.</li>
+  <li>Grouping: sort figures by one rule (number of sides, enclosed regions, symmetry) — the group with one misfit is the answer.</li>
+</ul>
+<p class="trick">Rotation vs mirror test: a rotation never changes "handedness". If an F becomes a backwards F, at least one mirror was used.</p>
+</section>
+
+<!-- PAPER FOLDING -->
+<section class="topic" id="paper-folding" data-exams="GATE,Placements,SSC">
+<h2>Paper folding, cutting and patterns</h2>
+<figure>
+<svg viewBox="0 0 560 170" role="img" aria-label="A square sheet folded in half, then in half again, one hole punched; unfolding gives four holes mirrored across both fold lines">
+  <rect x="20" y="30" width="100" height="100" class="fb sb" stroke-width="2"/><line x1="70" y1="30" x2="70" y2="130" class="sr" stroke-dasharray="5 4" stroke-width="2"/>
+  <rect x="160" y="30" width="50" height="100" class="fb sb" stroke-width="2"/><line x1="160" y1="80" x2="210" y2="80" class="sr" stroke-dasharray="5 4" stroke-width="2"/>
+  <rect x="250" y="30" width="50" height="50" class="fb sb" stroke-width="2"/><circle cx="265" cy="45" r="7" class="red"/>
+  <rect x="350" y="30" width="100" height="100" class="fp sb" stroke-width="2"/>
+  <g class="sl" stroke-dasharray="4 4"><line x1="400" y1="30" x2="400" y2="130"/><line x1="350" y1="80" x2="450" y2="80"/></g>
+  <g class="red"><circle cx="365" cy="45" r="7"/><circle cx="435" cy="45" r="7"/><circle cx="365" cy="115" r="7"/><circle cx="435" cy="115" r="7"/></g>
+  <g font-size="15" text-anchor="middle" class="soft"><text x="70" y="152">fold in half</text><text x="185" y="152">fold again</text><text x="275" y="104">punch</text><text x="400" y="152">unfold: mirror across each fold</text></g>
+</svg>
+</figure>
+<ul class="fs">
+  <li class="key">Unfold in reverse order. Every hole is reflected across each fold line it was folded over. Holes = (punches) × 2^(number of folds), if each punch goes through every layer.</li>
+  <li>A cut along a fold line becomes a symmetric cut on both halves.</li>
+  <li>Embedded figures: look for the hidden shape's most unusual angle first.</li>
+  <li>Pattern completion: the missing piece continues lines and symmetry of the whole grid — check rows, columns and diagonals.</li>
+</ul>
+<h3>Counting figures</h3>
+<ul class="fs">
+  <li>Squares in an \(n\times n\) grid \(= 1^2 + 2^2 + \dots + n^2 = \dfrac{n(n+1)(2n+1)}6\) (8×8 chessboard → 204)</li>
+  <li>Rectangles (including squares) in an \(n\times n\) grid \(= \left[\dfrac{n(n+1)}2\right]^2\) (chessboard → 1296)</li>
+  <li>Triangle with \(k\) lines drawn from one vertex to the opposite side: triangles \(= \dfrac{(k+1)(k+2)}2\)</li>
+</ul>
+<details class="ex"><summary><span>A sheet is folded three times and one hole is punched through all layers. Holes after unfolding?</span></summary><div class="sol"><p>\(1\times2^3 = \) <b>8 holes</b>.</p></div></details>
+</section>
+
+</main>
+</div>
+<p class="foot">Aptitude Notebook · free to fork and edit · tick topics as you revise; progress stays in this browser.</p>
+<script src="assets/app.js"></script>
+</body>
+</html>
