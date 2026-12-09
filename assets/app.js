@@ -313,4 +313,51 @@
     };
     [C, M, D].forEach(i => i.addEventListener('input', run)); run();
   }
+
+  // Factor explorer
+  if ($('w-factors')) {
+    const N = $('fx-n'), o = $('fx-out');
+    const run = () => {
+      let n = Math.floor(+N.value);
+      if (!(n >= 2 && n <= 1e9)) { o.innerHTML = '—<small>enter a whole number from 2 to 1,000,000,000</small>'; return; }
+      const f = []; let m = n;
+      for (let p = 2; p * p <= m; p++) { let e = 0; while (m % p === 0) { m /= p; e++; } if (e) f.push([p, e]); }
+      if (m > 1) f.push([m, 1]);
+      const tot = f.reduce((a, [, e]) => a * (e + 1), 1);
+      const odd = f.filter(([p]) => p !== 2).reduce((a, [, e]) => a * (e + 1), 1);
+      const sq = f.reduce((a, [, e]) => a * (Math.floor(e / 2) + 1), 1);
+      const sum = f.reduce((a, [p, e]) => a * (Math.pow(p, e + 1) - 1) / (p - 1), 1);
+      const fac = f.map(([p, e]) => p + (e > 1 ? '<sup>' + e + '</sup>' : '')).join(' × ');
+      o.innerHTML = '<div class="out">' + fmt(n, 0) + ' = ' + fac + '<small>' + (tot === 2 ? 'prime' : 'composite') + '</small></div>' +
+        '<div class="wrow" style="margin-top:10px"><div class="out">' + tot + '<small>factors: ' + f.map(([, e]) => '(' + e + '+1)').join('') + '</small></div>' +
+        '<div class="out">' + odd + ' / ' + (tot - odd) + '<small>odd / even factors</small></div>' +
+        '<div class="out">' + sq + '<small>perfect-square factors</small></div>' +
+        '<div class="out">' + fmt(sum, 0) + '<small>sum of factors</small></div></div>';
+    };
+    N.addEventListener('input', run); run();
+  }
+
+  // Remainder of a^b mod m, with the cycle
+  if ($('w-powmod')) {
+    const A = $('pm-a'), B = $('pm-b'), M = $('pm-m'), o = $('pm-out');
+    const run = () => {
+      const a = Math.floor(+A.value), b = Math.floor(+B.value), m = Math.floor(+M.value);
+      if (!(m >= 2 && m <= 10000 && b >= 0 && b <= 1e9)) { o.innerHTML = '—<small>divisor 2–10,000, power 0–1,000,000,000</small>'; return; }
+      const base = ((a % m) + m) % m, seen = new Map(), seq = [];
+      let x = 1, k = 0, r;
+      while (k <= b) {
+        if (k > 0) { if (seen.has(x)) break; seen.set(x, k); seq.push(x); }
+        if (k === b) { r = x; break; }
+        x = (x * base) % m; k++;
+      }
+      if (r === undefined) {
+        const start = seen.get(x), len = seq.length - start + 1;
+        r = seq[start - 1 + ((b - start) % len)];
+      }
+      const shown = seq.slice(0, 12).join(', ') + (seq.length > 12 ? ', …' : '');
+      const neg = base > m / 2 ? ' (' + a + ' ≡ ' + (base - m) + ' mod ' + m + ')' : '';
+      o.innerHTML = r + '<small>' + a + '<sup>' + b + '</sup> mod ' + m + ' = ' + r + neg + ' · powers cycle: ' + shown + '</small>';
+    };
+    [A, B, M].forEach(i => i.addEventListener('input', run)); run();
+  }
 }

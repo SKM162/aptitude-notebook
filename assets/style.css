@@ -214,3 +214,25 @@ ol.steps>li::before{content:counter(s);position:absolute;left:0;top:8px;width:28
 .next a small{display:block;color:var(--soft);font-size:13px}
 .next a:hover{border-color:var(--blue)}
 .ok{color:var(--green);font-weight:700}
+
+/* formula way vs shortcut way */
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px;margin:0 0 10px}
+.way{border-radius:12px;padding:12px 16px 4px;border:2px solid var(--blue);background:var(--blue-wash)}
+.way h4{margin:0 0 6px;font:700 15px var(--head);color:var(--blue)}
+.way.s{border-color:var(--red);background:var(--red-wash)}
+.way.s h4{font:700 19px var(--hand);color:var(--red)}
+.way ol{margin:0 0 10px;padding-left:1.2em}
+.way li{margin-bottom:4px}
+.qbox{margin:0 0 22px}
+.qbox>.q{font-weight:700;margin:0 0 10px}
+.qbox>.q .tag{font:700 12px var(--head);color:var(--soft);border:1px solid var(--line);border-radius:99px;padding:1px 8px;margin-right:6px;vertical-align:2px}
+.when{font-size:15px;color:var(--soft);margin:0}
+.when b{color:var(--ink)}
+.qtypes{list-style:none;padding:0;margin:0 0 16px;display:flex;flex-wrap:wrap;gap:6px}
+.qtypes li{font-size:14px;padding:4px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--line)}
+.freq{display:inline-block;min-width:3.2em;text-align:center;font:700 12px var(--head);border-radius:99px;padding:2px 6px}
+.freq.h{background:var(--red-wash);color:var(--red)}
+.freq.m{background:var(--blue-wash);color:var(--blue)}
+.freq.l{background:var(--bg);color:var(--soft);border:1px solid var(--line)}
+.qmap td,.qmap th{vertical-align:middle}
+.qmap td.c,.qmap th.c{text-align:center}
