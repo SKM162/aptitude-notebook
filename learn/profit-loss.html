@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Profit, loss and discount: full lesson · Aptitude Notebook</title>
+<meta name="claude:search" content="A step-by-step lesson on profit, loss and discount for aptitude exams: cost and selling price, profit percent, working backwards, marked price and discounts, successive discounts, offers, false weights and same-selling-price problems, with worked examples and a graded practice set.">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="learn" data-lesson="profit-loss">
+<header class="top"><div class="top-in">
+  <a class="brand" href="../index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="2" width="22" height="22" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M7 13.5l4 4 8-9" fill="none" stroke="#c8243a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Aptitude Notebook</a>
+  <nav class="nav" aria-label="Sections"><a href="../index.html">Syllabus map</a><a href="../quant.html" aria-current="page">Quantitative</a><a href="../reasoning.html">Reasoning &amp; spatial</a><a href="../verbal.html">Verbal</a><a href="../di.html">Data interpretation</a></nav>
+</div></header>
+
+<div class="wrap">
+<aside class="toc" aria-label="Parts of this lesson">
+  <ol id="toc-list"></ol>
+  <div class="prog" id="toc-prog"></div>
+</aside>
+
+<main>
+<p class="crumb"><a href="../quant.html">Quantitative</a> › <a href="../quant.html#profit-loss">Profit &amp; loss revision sheet</a></p>
+<h1>Profit, loss and discount</h1>
+<div class="meta"><span>About 55 minutes</span><span>Needs: <a href="percentages.html">Percentages</a></span><span>Placements · Bank · SSC · CAT</span></div>
+<p class="lede">Profit and loss is percentages with a shop around it. There are only three prices to track — cost, marked and selling — and two bases: profit is measured on cost, discount on the marked price. Get those two right and every question here is a short calculation.</p>
+
+<div class="goals"><h2>By the end you will be able to</h2><ul>
+  <li>find profit or loss percent and move between cost and selling price both ways;</li>
+  <li>use marked price and discount together, and find the markup needed for a target profit;</li>
+  <li>combine successive discounts and convert "buy x get y free" offers;</li>
+  <li>solve dishonest-dealer (false weight) and same-selling-price problems;</li>
+  <li>recognise the standard exam patterns and solve each in a few lines.</li>
+</ul></div>
+
+<!-- 1 -->
+<section class="part" id="basics">
+<h2><span class="n">1</span>Cost price, selling price, profit</h2>
+<p><b>Cost price (CP)</b> is what the seller paid. <b>Selling price (SP)</b> is what the buyer pays. If SP is higher there's a profit; if lower, a loss.</p>
+<ul class="fs">
+  <li>Profit = SP − CP; &nbsp; Loss = CP − SP</li>
+  <li class="key">Profit % \(= \dfrac{\text{Profit}}{\text{CP}}\times100\), &nbsp; Loss % \(= \dfrac{\text{Loss}}{\text{CP}}\times100\)</li>
+</ul>
+<p class="idea-wrap"><span class="idea">Profit and loss percentages are always calculated on the cost price</span> — unless the question explicitly says "on selling price".</p>
+<div class="worked"><p>A trader buys a fan for ₹400 and sells it for ₹500. Profit percent?</p>
+<ol class="steps"><li>Profit = 100.</li><li>On CP: 100 ÷ 400 = <b>25%</b>. (Not 100 ÷ 500 = 20% — that would be profit on SP.)</li></ol></div>
+</section>
+
+<!-- 2 -->
+<section class="part" id="cp-sp">
+<h2><span class="n">2</span>From cost to selling price and back</h2>
+<p>This is the percentages lesson again: profit is a percentage increase on CP, loss is a percentage decrease.</p>
+<ul class="fs">
+  <li class="key">\(\text{SP} = \text{CP}\times\left(1 + \frac{\text{profit\%}}{100}\right)\) &nbsp; or &nbsp; \(\text{CP}\times\left(1 - \frac{\text{loss\%}}{100}\right)\)</li>
+  <li class="key">\(\text{CP} = \dfrac{\text{SP}}{1 + \frac{\text{profit\%}}{100}}\) &nbsp; or &nbsp; \(\dfrac{\text{SP}}{1 - \frac{\text{loss\%}}{100}}\)</li>
+</ul>
+<div class="worked"><p>An item sold for ₹690 gives a 15% profit. Find the cost price.</p>
+<ol class="steps"><li>SP = CP × 1.15.</li><li>CP = 690 ÷ 1.15 = <b>₹600</b>. (Parts: 115% = 690 → 1% = 6 → 100% = 600.)</li></ol></div>
+<div class="worked"><p>An item sold for ₹450 causes a 10% loss. Find the cost price.</p>
+<ol class="steps"><li>SP is 90% of CP.</li><li>CP = 450 ÷ 0.9 = <b>₹500</b>.</li></ol></div>
+<h3>Two selling prices, one cost price</h3>
+<p>A favourite pattern: "sold at one price, loss of a%; sold at another, gain of b%". The gap between the two selling prices is \((a + b)\%\) of CP.</p>
+<div class="worked"><p>Selling at a 10% gain instead of a 5% loss brings ₹60 more. Find the CP.</p>
+<ol class="steps"><li>From −5% to +10% is a jump of 15% of CP.</li><li>15% of CP = 60 → CP = <b>₹400</b>.</li></ol></div>
+</section>
+
+<!-- 3 -->
+<section class="part" id="discount">
+<h2><span class="n">3</span>Marked price and discount</h2>
+<p>Shops print a <b>marked price (MP)</b>, also called list price, and then give a discount on it. The discount is a percentage of the MP, not the CP.</p>
+<figure>
+<svg viewBox="0 0 560 160" role="img" aria-label="Number line: cost price, then marked price after markup, then selling price after discount">
+  <line x1="30" y1="80" x2="530" y2="80" class="si" stroke-width="2"/>
+  <circle cx="70" cy="80" r="7" class="blue"/><circle cx="470" cy="80" r="7" class="red"/><circle cx="330" cy="80" r="7" fill="#18794e"/>
+  <text x="70" y="112" text-anchor="middle" font-size="16">CP</text><text x="470" y="112" text-anchor="middle" font-size="16">MP</text><text x="330" y="112" text-anchor="middle" font-size="16">SP</text>
+  <path d="M70 66 Q270 -6 470 66" fill="none" class="sb" stroke-width="2"/><text x="270" y="26" text-anchor="middle" font-size="18" class="hand blue">markup: % of CP</text>
+  <path d="M470 94 Q400 136 330 94" fill="none" class="sr" stroke-width="2"/><text x="400" y="146" text-anchor="middle" font-size="17" class="hand red">discount: % of MP</text>
+  <text x="200" y="62" text-anchor="middle" font-size="16" class="hand">profit = SP − CP</text>
+</svg>
+</figure>
+<ul class="fs">
+  <li class="key">\(\text{SP} = \text{MP}\times\left(1 - \frac{d}{100}\right)\)</li>
+  <li class="key">Markup \(m\%\) then discount \(d\%\): profit % \(= m - d - \dfrac{md}{100}\) (successive change with \(+m\) and \(-d\))</li>
+  <li>Markup needed for a target profit \(p\%\) after a discount \(d\%\): \(\dfrac{\text{MP}}{\text{CP}} = \dfrac{1 + p/100}{1 - d/100}\)</li>
+</ul>
+<div class="worked"><p>Goods are marked 30% above cost and sold at 10% off. Profit?</p>
+<ol class="steps"><li>+30 and −10: 30 − 10 − (30 × 10)/100 = <b>17%</b>.</li><li>Check with CP = 100: MP = 130, SP = 117 ✓</li></ol></div>
+<div class="worked"><p>An item costs ₹800. The shopkeeper wants a 20% profit even after giving a 20% discount. What should the marked price be?</p>
+<ol class="steps"><li>Target SP = 800 × 1.2 = 960.</li><li>SP is 80% of MP → MP = 960 ÷ 0.8 = <b>₹1,200</b> (a 50% markup).</li></ol></div>
+<div class="widget" id="w-chain"><h3>Try it: cost → marked → selling price</h3>
+  <div class="wrow"><label>Cost price (₹)<input id="ch-cp" type="number" value="1000"></label><label>Markup <span id="ch-mv"></span><input id="ch-m" type="range" min="0" max="100" value="30"></label><label>Discount <span id="ch-dv"></span><input id="ch-d" type="range" min="0" max="60" value="10"></label></div>
+  <div id="ch-out" aria-live="polite"></div></div>
+</section>
+
+<!-- 4 -->
+<section class="part" id="successive">
+<h2><span class="n">4</span>Successive discounts and offers</h2>
+<p>A second discount applies to the already-reduced price. So 20% and then 10% off is not 30% off.</p>
+<ul class="fs"><li class="key">Single equivalent of \(d_1\%\) then \(d_2\%\) \(= d_1 + d_2 - \dfrac{d_1d_2}{100}\)</li></ul>
+<div class="worked"><p>A jacket has 20% off, then another 10% off at the till. Single equivalent discount?</p>
+<ol class="steps"><li>20 + 10 − 200/100 = <b>28%</b>.</li><li>Check: ₹100 → ₹80 → ₹72. Paid 72, so 28% off ✓</li></ol></div>
+<h3>"Buy x, get y free"</h3>
+<p>You pay for \(x\) items and take home \(x + y\). The discount is the free items as a share of everything you take.</p>
+<ul class="fs"><li class="key">Effective discount \(= \dfrac{y}{x+y}\times100\%\)</li></ul>
+<div class="worked"><p>Buy 3, get 1 free. Effective discount?</p>
+<ol class="steps"><li>You get 4 items and pay for 3: 1 of 4 is free.</li><li>\(\frac14\) = <b>25%</b>.</li></ol></div>
+</section>
+
+<!-- 5 -->
+<section class="part" id="false-weight">
+<h2><span class="n">5</span>Dishonest dealers and false weights</h2>
+<p>A shopkeeper who uses a 900 g weight but charges for 1 kg is effectively selling 900 g for the price of 1,000 g.</p>
+<figure>
+<svg viewBox="0 0 560 150" role="img" aria-label="Balance: the customer is charged for 1000 grams but receives 900 grams; the extra 100 grams is the dealer's gain on 900">
+  <line x1="150" y1="40" x2="150" y2="130" class="si" stroke-width="3"/><line x1="70" y1="50" x2="230" y2="50" class="si" stroke-width="3"/>
+  <path d="M40 90 L70 50 L100 90 Z" class="fp si"/><path d="M200 90 L230 50 L260 90 Z" class="fp si"/>
+  <rect x="45" y="70" width="50" height="20" class="fb sb"/><rect x="205" y="70" width="50" height="20" class="fr sr"/>
+  <text x="70" y="112" text-anchor="middle" font-size="14">gives 900 g</text><text x="230" y="112" text-anchor="middle" font-size="14" class="red">charges 1,000 g</text>
+  <text x="300" y="56" font-size="19" class="hand">gain = 100 g on 900 g given</text>
+  <text x="300" y="90" font-size="19" class="hand red">= 100 ÷ 900 = 11.11%</text>
+</svg>
+</figure>
+<ul class="fs">
+  <li class="key">Profit % \(= \dfrac{\text{true weight} - \text{false weight}}{\text{false weight}}\times100\)</li>
+  <li>If he also sells above cost: total multiplier \(= \left(1 + \frac{p}{100}\right)\times\dfrac{\text{true}}{\text{false}}\)</li>
+</ul>
+<div class="worked"><p>A dealer sells at 10% above cost and also uses a 900 g weight for 1 kg. Overall profit?</p>
+<ol class="steps"><li>Price multiplier 1.1. Weight multiplier 1000/900 = 10/9.</li><li>1.1 × 10/9 = 11/9 ≈ 1.2222 → <b>22.22%</b>.</li></ol></div>
+<p class="trap">Divide by the weight actually given (900), not the claimed weight (1,000). The cost was for 900 g.</p>
+</section>
+
+<!-- 6 -->
+<section class="part" id="same-sp">
+<h2><span class="n">6</span>Same selling price: one gain, one loss</h2>
+<p>Two items are sold for the same price, one at \(x\%\) profit and the other at \(x\%\) loss. It looks like it should break even. It never does.</p>
+<ul class="fs"><li class="key">Overall result: always a <b>loss</b> of \(\dfrac{x^2}{100}\%\)</li></ul>
+<div class="worked"><p>Two phones are sold at ₹9,900 each, one at 10% gain and one at 10% loss. Overall?</p>
+<ol class="steps"><li>Shortcut: loss of 10²/100 = <b>1%</b>.</li><li>In rupees: CP₁ = 9,900 ÷ 1.1 = 9,000; CP₂ = 9,900 ÷ 0.9 = 11,000. Total CP 20,000, total SP 19,800 → loss <b>₹200</b> (1% ✓).</li></ol></div>
+<p><b>Why?</b> The loss-making item had the bigger cost price, so the 10% loss is on a bigger base than the 10% gain.</p>
+<p class="trap">This works only when the two <b>selling</b> prices are equal. If the two cost prices are equal, x% gain and x% loss do cancel.</p>
+</section>
+
+<!-- 7 -->
+<section class="part" id="more-patterns">
+<h2><span class="n">7</span>More patterns</h2>
+<h3>Cost of x items = selling price of y items</h3>
+<div class="worked"><p>The CP of 15 pens equals the SP of 12 pens. Profit or loss %?</p>
+<ol class="steps"><li>Let each pen cost ₹1. 15 pens cost ₹15, which is what 12 pens sell for → SP per pen = 15/12.</li><li>Profit = \(\frac{15-12}{12}\) = <b>25%</b>.</li></ol></div>
+<ul class="fs"><li class="key">CP of \(x\) = SP of \(y\) → profit % \(= \dfrac{x - y}{y}\times100\) (negative means loss)</li></ul>
+<h3>Profit on selling price</h3>
+<div class="worked"><p>A trader makes a 20% profit on the selling price. What is his profit on cost?</p>
+<ol class="steps"><li>SP = 100, profit = 20, so CP = 80.</li><li>On cost: 20/80 = <b>25%</b>.</li></ol></div>
+<ul class="fs"><li>\(r\%\) profit on SP \(= \dfrac{r}{100 - r}\times100\%\) profit on CP</li></ul>
+</section>
+
+<!-- 8 -->
+<section class="part" id="mistakes">
+<h2><span class="n">8</span>Mistakes to stop making</h2>
+<p class="trap"><b>Wrong base.</b> Profit/loss on CP; discount on MP.</p>
+<p class="trap"><b>Adding discounts.</b> 20% + 10% off is 28%, not 30%.</p>
+<p class="trap"><b>Reversing by subtraction.</b> CP from SP at 15% profit is SP ÷ 1.15, not SP − 15% of SP.</p>
+<p class="trap"><b>False weights.</b> Divide by the weight given, not the weight claimed.</p>
+<p class="trap"><b>Same SP, x% gain and loss.</b> It's a loss of x²/100 %, not break-even.</p>
+</section>
+
+<!-- 9 -->
+<section class="part" id="practice">
+<h2><span class="n">9</span>Practice set</h2>
+<p>Try each one on paper first. Tap a question to see the solution.</p>
+<details class="ex"><summary><span><span class="lvl e">Easy</span>CP ₹250, SP ₹300. Profit %?</span></summary><div class="sol"><p>50/250 = <b>20%</b>.</p></div></details>
+<details class="ex"><summary><span><span class="lvl e">Easy</span>CP ₹640, profit 15%. SP?</span></summary><div class="sol"><p>640 × 1.15 = <b>₹736</b>.</p></div></details>
+<details class="ex"><summary><span><span class="lvl e">Easy</span>SP ₹1,020 after a 15% loss. CP?</span></summary><div class="sol"><p>85% = 1,020 → 1% = 12 → <b>₹1,200</b>.</p></div></details>
+<details class="ex"><summary><span><span class="lvl e">Easy</span>MP ₹2,500 with a 12% discount. SP?</span></summary><div class="sol"><p>2,500 × 0.88 = <b>₹2,200</b>.</p></div></details>
+<details class="ex"><summary><span><span class="lvl m">Medium</span>Single discount equal to 20% followed by 15%?</span></summary><div class="sol"><p>20 + 15 − 3 = <b>32%</b>.</p></div></details>
+<details class="ex"><summary><span><span class="lvl m">Medium</span>Marked 40% above cost, sold at 25% off. Profit or loss?</span></summary><div class="sol"><p>40 − 25 − 10 = <b>5% profit</b>.</p></div></details>
+<details class="ex"><summary><span><span class="lvl m">Medium</span>Selling at ₹1,140 gives a 5% loss. At what price would he gain 5%?</span></summary><div class="sol"><p>CP = 1,140 ÷ 0.95 = 1,200 → SP = <b>₹1,260</b>.</p></div></details>
+<details class="ex"><summary><span><span class="lvl m">Medium</span>The CP of 20 items equals the SP of 16. Profit %?</span></summary><div class="sol"><p>(20 − 16)/16 = <b>25%</b>.</p></div></details>
+<details class="ex"><summary><span><span class="lvl m">Medium</span>"Buy 4, get 1 free." Effective discount?</span></summary><div class="sol"><p>1/5 = <b>20%</b>.</p></div></details>
+<details class="ex"><summary><span><span class="lvl h">Exam</span>A dealer claims to sell at cost but uses a 950 g weight for 1 kg. Profit %?</span></summary><div class="sol"><p>50/950 = 1/19 ≈ <b>5.26%</b>.</p></div></details>
+<details class="ex"><summary><span><span class="lvl h">Exam</span>An article costs ₹1,500. To make 20% profit after a 10% discount, what should the marked price be?</span></summary><div class="sol"><p>Target SP = 1,800 → MP = 1,800 ÷ 0.9 = <b>₹2,000</b>.</p></div></details>
+<details class="ex"><summary><span><span class="lvl h">Exam</span>Two articles are sold at ₹4,950 each, one at 10% gain and one at 10% loss. Overall gain or loss in rupees?</span></summary><div class="sol"><p>CPs: 4,500 and 5,500 → total 10,000. SP total 9,900 → <b>loss of ₹100</b> (1%).</p></div></details>
+<details class="ex"><summary><span><span class="lvl h">Exam</span>A shopkeeper marks goods 25% above cost, gives a 10% discount and uses an 800 g weight for 1 kg. Overall profit?</span></summary><div class="sol"><p>Price multiplier 1.25 × 0.9 = 1.125. Weight multiplier 1000/800 = 1.25. Total 1.40625 → <b>40.625%</b>.</p></div></details>
+<details class="ex"><summary><span><span class="lvl h">Exam</span>A 20% profit on selling price equals what profit on cost price?</span></summary><div class="sol"><p>SP 100, CP 80 → 20/80 = <b>25%</b>.</p></div></details>
+</section>
+
+<!-- 10 -->
+<section class="part" id="wrap">
+<h2><span class="n">10</span>Summary and next steps</h2>
+<ul class="fs">
+  <li>Profit/loss % on CP; discount % on MP.</li>
+  <li>SP = CP × (1 ± p/100); CP = SP ÷ (1 ± p/100).</li>
+  <li>Markup m, discount d → \(m - d - \frac{md}{100}\).</li>
+  <li>Successive discounts and offers are successive changes.</li>
+  <li>False weight: gain ÷ weight given. Same SP, x% gain and loss → x²/100 % loss.</li>
+</ul>
+<label class="lesson-done"><input type="checkbox"> I've finished this lesson</label>
+<div class="next">
+  <a href="../quant.html#profit-loss"><small>Quick revision</small>Profit &amp; loss revision sheet</a>
+  <a href="ratio.html"><small>Previous lesson</small>Ratio, proportion and partnership</a>
+  <a href="../quant.html#interest"><small>Coming next</small>Simple and compound interest</a>
+</div>
+</section>
+</main>
+</div>
+<p class="foot">Aptitude Notebook · free to fork and edit · progress is saved in this browser only.</p>
+<script src="../assets/lessons.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

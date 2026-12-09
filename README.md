@@ -11,6 +11,8 @@ A free, static study site for the aptitude sections of **GATE (General Aptitude)
 | `verbal.html` | Tenses, subject-verb agreement, articles, prepositions, parts of speech, error spotting, vocabulary roots, idioms, cloze, reading comprehension, para jumbles, para summary |
 | `di.html` | DI toolkit, tables, bar, line and pie charts, caselets, GATE 2D/3D plots and maps, data sufficiency |
 
+`learn/` holds full step-by-step lessons (concept from zero, why each formula works, solved examples, common mistakes, graded practice with solutions). Done so far: Percentages, Ratio & proportion, Profit & loss. Each revision-sheet topic with a lesson shows a **Learn it step by step** button.
+
 `index.html` is a syllabus map: every topic against every exam, filterable, with "revised" ticks saved in the browser (localStorage).
 
 Interactive bits: unit-digit finder, SI vs CI chart, alligation calculator, two-dice probability grid, clock-angle tool, day-of-week (odd days) calculator, shape transformation demo.
@@ -49,7 +51,9 @@ Each topic is one block on its page:
 
 Formulas use KaTeX: `\( … \)` inline, `$$ … $$` for display. The table of contents, search, exam tags and the "Mark as revised" box are added automatically.
 
-After adding or renaming topics, refresh the home-page map:
+To add a lesson, copy `learn/percentages.html`, set `<body data-lesson="<topic-id>">` to the topic's id, and write the parts as `<section class="part" id="...">` blocks.
+
+After adding or renaming topics or lessons, refresh the home-page map and the lesson links:
 
 ```bash
 python3 tools/build_index.py
