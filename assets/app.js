@@ -7,6 +7,60 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   window.AptStore = { load, save, KEY };
 
+  /* ---------- learning path: "before this" links ---------- */
+  const PATH = (window.APT_PATH && window.APT_PATH.topics) || {};
+  const rel = document.body.dataset.page === 'learn' ? '../' : '';
+  const here = document.body.dataset.page;
+  const tlink = id => {
+    const t = PATH[id]; if (!t) return esc(id);
+    return '<a href="' + (t.page === here ? '' : rel + t.page + '.html') + '#' + id + '">' + esc(t.title) + '</a>';
+  };
+  document.querySelectorAll('section.topic').forEach(sec => {
+    const t = PATH[sec.id]; if (!t) return;
+    const p = document.createElement('p');
+    p.className = 'path-line';
+    p.innerHTML = '<a class="stage" href="' + rel + 'path.html#track-' + t.page + '">Stage ' + t.stage + ': ' + esc(t.stageTitle) + '</a>' +
+      (t.needs.length ? ' <span>Before this: ' + t.needs.map(tlink).join(', ') + '</span>' : ' <span>No prerequisites</span>') +
+      (t.next ? ' <span>Next: ' + tlink(t.next) + '</span>' : '');
+    sec.querySelector('h2').after(p);
+  });
+  if (here === 'path') {
+    const d = load();
+    document.querySelectorAll('[data-topic]').forEach(li => li.classList.toggle('done', d.has(li.dataset.topic)));
+  }
+
+  /* ---------- past-paper questions ---------- */
+  const PYQ = window.APT_PYQ || {};
+  const pyqHTML = list => list.map(q => {
+    let ans = q.ans;
+    const m = /^[A-D]$/.test(q.ans) && q.opts.find(o => o.startsWith('(' + q.ans + ')'));
+    if (m) ans = m;
+    return '<div class="pyq-q"><p class="pyq-src"><span class="ex-' + esc(q.exam.toLowerCase()) + '">' + esc(q.src) + '</span></p>' + q.q +
+      (q.fig ? '<p class="pyq-fig">The original question has a figure. ' + q.fig + ' <a href="' + esc(q.url) + '" target="_blank" rel="noopener">See it with the question</a>.</p>' : '') +
+      (q.opts.length ? '<ul class="pyq-opts">' + q.opts.map(o => '<li>' + o + '</li>').join('') + '</ul>' : '<p class="pyq-num">Type the answer (no options).</p>') +
+      '<details class="ex"><summary><span>Answer and working</span></summary><div class="sol"><p><b>Answer: ' + ans + '</b></p>' + q.sol +
+      (q.rem ? '<p class="pyq-rem">' + q.rem + '</p>' : '') +
+      '<p class="pyq-link"><a href="' + esc(q.url) + '" target="_blank" rel="noopener">Original question</a></p></div></details></div>';
+  }).join('');
+  const pyqIntro = n => '<p class="pyq-intro">' + n + ' real question' + (n > 1 ? 's' : '') + ' from past GATE (General Aptitude, CSE and DA papers) and CAT papers, newest first. Every answer was checked against the official key and worked through again.</p>';
+  document.querySelectorAll('section.topic').forEach(sec => {
+    const list = PYQ[sec.id]; if (!list || !list.length) return;
+    const d = document.createElement('details');
+    d.className = 'pyq';
+    d.innerHTML = '<summary><span>From past papers · ' + list.length + ' question' + (list.length > 1 ? 's' : '') + '</span></summary>' + pyqIntro(list.length) + pyqHTML(list);
+    sec.appendChild(d);
+  });
+  {
+    const ls = document.body.dataset.lesson, wrap = document.getElementById('wrap');
+    const list = ls && PYQ[ls];
+    if (list && list.length && wrap) {
+      const s = document.createElement('section');
+      s.className = 'part'; s.id = 'past-papers';
+      s.innerHTML = '<h2>Past-paper questions</h2>' + pyqIntro(list.length) + '<p>Try each one on paper before you open the answer.</p>' + pyqHTML(list);
+      wrap.before(s);
+    }
+  }
+
   /* ---------- math ---------- */
   const renderMath = () => {
     if (window.renderMathInElement) {

@@ -13,6 +13,10 @@ A free, static study site for the aptitude sections of **GATE (General Aptitude)
 
 `learn/` holds full step-by-step lessons (concept from zero, why each formula works, solved examples, common mistakes, graded practice with solutions). Done so far: Number system, Percentages, Ratio & proportion, Profit & loss. Lessons open with a map of the question types each exam asks, and solve each type both the formula way and the shortcut way. Each revision-sheet topic with a lesson shows a **Learn it step by step** button.
 
+`path.html` is the **learning path**: every topic in study order, grouped into stages, with what each topic needs first. Each topic only uses ideas from topics that come earlier, and the topics on every page are in that order. Each topic on the revision sheets shows its stage, what to study before it and what comes next.
+
+Each topic ends with **From past papers**: real questions from GATE General Aptitude (CSE and DA papers, 2014–2026) and CAT, with the answer from the official key, a worked solution and a link to the original question. The full lessons show the same questions as a "Past-paper questions" part.
+
 `index.html` is a syllabus map: every topic against every exam, filterable, with "revised" ticks saved in the browser (localStorage).
 
 Interactive bits: unit-digit finder, SI vs CI chart, alligation calculator, two-dice probability grid, clock-angle tool, day-of-week (odd days) calculator, shape transformation demo.
@@ -53,8 +57,12 @@ Formulas use KaTeX: `\( … \)` inline, `$$ … $$` for display. The table of co
 
 To add a lesson, copy `learn/percentages.html`, set `<body data-lesson="<topic-id>">` to the topic's id, and write the parts as `<section class="part" id="...">` blocks.
 
-After adding or renaming topics or lessons, refresh the home-page map and the lesson links:
+After adding, renaming or moving topics or lessons, rebuild:
 
 ```bash
-python3 tools/build_index.py
+python3 tools/build_path.py    # study order: edit data/path.json first; reorders the topic pages, writes path.html and assets/path.js
+python3 tools/build_pyq.py     # past-paper questions: edit data/pyq.json first; writes assets/pyq.js
+python3 tools/build_index.py   # home-page map and lesson links
 ```
+
+A new topic must be added to `data/path.json` (with its `needs`), or `build_path.py` stops with an error. To add a past-paper question, add an entry to `data/pyq.json` with the topic id; the format is described at the top of `tools/build_pyq.py`.

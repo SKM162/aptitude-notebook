@@ -13,7 +13,7 @@
 <body data-page="learn" data-lesson="number-system">
 <header class="top"><div class="top-in">
   <a class="brand" href="../index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="2" width="22" height="22" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M7 13.5l4 4 8-9" fill="none" stroke="#c8243a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Aptitude Notebook</a>
-  <nav class="nav" aria-label="Sections"><a href="../index.html">Syllabus map</a><a href="../quant.html" aria-current="page">Quantitative</a><a href="../reasoning.html">Reasoning &amp; spatial</a><a href="../verbal.html">Verbal</a><a href="../di.html">Data interpretation</a></nav>
+  <nav class="nav" aria-label="Sections"><a href="../index.html">Syllabus map</a><a href="../path.html">Learning path</a><a href="../quant.html" aria-current="page">Quantitative</a><a href="../reasoning.html">Reasoning &amp; spatial</a><a href="../verbal.html">Verbal</a><a href="../di.html">Data interpretation</a></nav>
 </div></header>
 
 <div class="wrap">
@@ -25,7 +25,7 @@
 <main>
 <p class="crumb"><a href="../quant.html">Quantitative</a> › <a href="../quant.html#number-system">Number system revision sheet</a></p>
 <h1>Number system</h1>
-<div class="meta"><span>About 2 hours — do it in two sittings</span><span>No prerequisites</span><span>GATE · Placements · Bank · SSC · CAT</span></div>
+<div class="meta"><span>About 2 hours — do it in two sittings</span><span>Needs: fast calculation (squares, \(a^2 - b^2\)) and indices (power rules)</span><span>GATE · Placements · Bank · SSC · CAT</span></div>
 <p class="lede">Number system is the topic with the most "trick" questions: remainders of huge powers, last digits, zeros at the end of 100!, the number of factors. Every one of them has a <b>formula way</b> that always works and a <b>shortcut way</b> that's faster when the numbers cooperate. This lesson starts with what gets asked, then teaches each question type both ways and tells you when to use which.</p>
 
 <div class="goals"><h2>By the end you will be able to</h2><ul>
@@ -48,12 +48,12 @@
 <tr><td><a href="#divisibility">Divisibility, missing digit</a></td><td>"Find * so that 4832*18 is divisible by 11"</td><td class="c"><span class="freq l">low</span></td><td class="c"><span class="freq h">high</span></td><td class="c"><span class="freq l">low</span></td><td class="c"><span class="freq h">high</span></td><td class="c"><span class="freq m">med</span></td></tr>
 <tr><td><a href="#primes">Primes and factorisation</a></td><td>"Is 391 prime?"</td><td class="c"><span class="freq m">med</span></td><td class="c"><span class="freq m">med</span></td><td class="c"><span class="freq l">low</span></td><td class="c"><span class="freq m">med</span></td><td class="c"><span class="freq m">med</span></td></tr>
 <tr><td><a href="#factors">Counting factors</a></td><td>"How many even factors does 720 have?"</td><td class="c"><span class="freq m">med</span></td><td class="c"><span class="freq m">med</span></td><td class="c"><span class="freq l">low</span></td><td class="c"><span class="freq m">med</span></td><td class="c"><span class="freq h">high</span></td></tr>
-<tr><td><a href="#remainders">Remainders (incl. huge powers)</a></td><td>"Remainder when 2<sup>100</sup> is divided by 7"</td><td class="c"><span class="freq m">med</span></td><td class="c"><span class="freq h">high</span></td><td class="c"><span class="freq l">low</span></td><td class="c"><span class="freq m">med</span></td><td class="c"><span class="freq h">high</span></td></tr>
-<tr><td><a href="#digits">Unit digit, last two digits</a></td><td>"Unit digit of 7<sup>95</sup> × 3<sup>58</sup>"</td><td class="c"><span class="freq m">med</span></td><td class="c"><span class="freq h">high</span></td><td class="c"><span class="freq l">low</span></td><td class="c"><span class="freq m">med</span></td><td class="c"><span class="freq m">med</span></td></tr>
-<tr><td><a href="#factorials">Factorials: zeros and powers</a></td><td>"Zeros at the end of 1000!"</td><td class="c"><span class="freq m">med</span></td><td class="c"><span class="freq h">high</span></td><td class="c"><span class="freq l">low</span></td><td class="c"><span class="freq l">low</span></td><td class="c"><span class="freq h">high</span></td></tr>
-<tr><td><a href="#counting">Counting in a range, sums, digit puzzles</a></td><td>"How many numbers from 100 to 500 are divisible by 7?"</td><td class="c"><span class="freq m">med</span></td><td class="c"><span class="freq h">high</span></td><td class="c"><span class="freq m">med</span></td><td class="c"><span class="freq h">high</span></td><td class="c"><span class="freq m">med</span></td></tr>
 <tr><td><a href="#squares">Perfect squares, odd/even</a></td><td>"Which of these cannot be a perfect square?"</td><td class="c"><span class="freq m">med</span></td><td class="c"><span class="freq m">med</span></td><td class="c"><span class="freq l">low</span></td><td class="c"><span class="freq h">high</span></td><td class="c"><span class="freq l">low</span></td></tr>
 <tr><td><a href="#bases">Number bases (binary etc.)</a></td><td>"Convert 45 to binary"</td><td class="c"><span class="freq l">low</span></td><td class="c"><span class="freq m">med</span></td><td class="c"><span class="freq l">low</span></td><td class="c"><span class="freq l">low</span></td><td class="c"><span class="freq l">low</span></td></tr>
+<tr><td><a href="#factorials">Factorials: zeros and powers</a></td><td>"Zeros at the end of 1000!"</td><td class="c"><span class="freq m">med</span></td><td class="c"><span class="freq h">high</span></td><td class="c"><span class="freq l">low</span></td><td class="c"><span class="freq l">low</span></td><td class="c"><span class="freq h">high</span></td></tr>
+<tr><td><a href="#remainders">Remainders (incl. huge powers)</a></td><td>"Remainder when 2<sup>100</sup> is divided by 7"</td><td class="c"><span class="freq m">med</span></td><td class="c"><span class="freq h">high</span></td><td class="c"><span class="freq l">low</span></td><td class="c"><span class="freq m">med</span></td><td class="c"><span class="freq h">high</span></td></tr>
+<tr><td><a href="#digits">Unit digit, last two digits</a></td><td>"Unit digit of 7<sup>95</sup> × 3<sup>58</sup>"</td><td class="c"><span class="freq m">med</span></td><td class="c"><span class="freq h">high</span></td><td class="c"><span class="freq l">low</span></td><td class="c"><span class="freq m">med</span></td><td class="c"><span class="freq m">med</span></td></tr>
+<tr><td><a href="#counting">Counting in a range, sums, digit puzzles</a></td><td>"How many numbers from 100 to 500 are divisible by 7?"</td><td class="c"><span class="freq m">med</span></td><td class="c"><span class="freq h">high</span></td><td class="c"><span class="freq m">med</span></td><td class="c"><span class="freq h">high</span></td><td class="c"><span class="freq m">med</span></td></tr>
 </tbody></table></div>
 <p class="think"><b>How to read this lesson.</b> Every question type below has a box like this: the same question solved the <b>formula way</b> (blue — always works, slower) and the <b>shortcut way</b> (red — faster, needs the numbers to fit), plus a line on when to use which. HCF and LCM have their own lesson.</p>
 </section>
@@ -75,11 +75,10 @@
 </figure>
 <ul class="fs">
   <li><b>Prime</b>: exactly two factors (1 and itself). 2 is the only even prime; 1 is neither prime nor composite. There are 25 primes below 100.</li>
-  <li><b>Co-prime</b>: HCF is 1 (8 and 15 are co-prime though neither is prime). <b>Twin primes</b>: differ by 2 (11, 13).</li>
+  <li><b>Co-prime</b>: two numbers with no common factor except 1 (8 and 15 are co-prime though neither is prime). <b>Twin primes</b>: differ by 2 (11, 13).</li>
   <li>Every prime greater than 3 is of the form \(6k \pm 1\) (but not every \(6k\pm1\) is prime: 25 = 6·4 + 1).</li>
-  <li class="key">A fraction in lowest terms gives a <b>terminating</b> decimal only if its denominator has no prime factors other than 2 and 5. Otherwise it recurs.</li>
 </ul>
-<ul class="qtypes"><li>Which is rational/irrational</li><li>Recurring decimal → fraction</li><li>Does this fraction terminate?</li><li>Sum of recurring decimals</li></ul>
+<ul class="qtypes"><li>Which is rational/irrational</li><li>Recurring decimal → fraction</li><li>Sum of recurring decimals</li></ul>
 
 <div class="qbox"><p class="q"><span class="tag">Type 1</span>Write \(0.2\overline{36}\) (that is 0.2363636…) as a fraction.</p>
 <div class="ways">
@@ -96,23 +95,21 @@
   </ol></div>
 </div>
 <p class="when"><b>Use the shortcut</b> in exams — it's one line. <b>Use the formula</b> if you forget the shortcut or the decimal has a whole-number part you want to keep separate. Pure repeats are even faster: \(0.\overline{45} = \frac{45}{99} = \frac{5}{11}\).</p></div>
-<details class="ex"><summary><span>Which of 7/80, 3/12 and 5/6 give terminating decimals?</span></summary><div class="sol"><p>80 = 2⁴ × 5 ✓; 3/12 = 1/4 ✓; 6 = 2 × 3 has a 3 ✗. <b>7/80 and 3/12.</b></p></div></details>
 </section>
 
 <!-- 2 -->
 <section class="part" id="divisibility">
 <h2><span class="n">2</span>Divisibility</h2>
-<p>You know the rules from the revision sheet. Here's <em>why</em> they work, because the "why" is what lets you invent rules for new divisors in the exam.</p>
+<p>Each rule below comes with the reason it works, because the "why" is what lets you invent rules for new divisors in the exam. "Leaves remainder 1" just means "is one more than a multiple".</p>
 <ul class="fs">
+  <li><b>5 and 10</b>: the last digit is 0 or 5 (for 5), or 0 (for 10), because 10 itself is a multiple of both.</li>
   <li><b>2, 4, 8</b>: 10 is divisible by 2, 100 by 4, 1000 by 8, so only the last 1, 2, 3 digits matter.</li>
   <li class="key"><b>3 and 9</b>: 10 leaves remainder 1 when divided by 9 (and by 3), so every digit counts once → test the digit sum.</li>
   <li class="key"><b>11</b>: 10 leaves remainder −1 when divided by 11, so digits count +, −, +, − from the right → test the alternating sum.</li>
-  <li><b>7, 11, 13 together</b>: 1001 = 7 × 11 × 13 and 1000 ≡ −1, so alternate sums of 3-digit groups work for all three.</li>
+  <li><b>7, 11, 13 together</b>: 1001 = 7 × 11 × 13, so 1000 is one less than a multiple of all three; that makes alternate sums of 3-digit groups work for all three.</li>
   <li><b>Composite divisors</b> (6, 12, 15, 18, 24, 72…): split into <b>co-prime</b> factors and test each. 72 = 8 × 9, not 6 × 12.</li>
-  <li class="key">\(a^n - b^n\) is always divisible by \(a - b\); by \(a + b\) too when \(n\) is even. \(a^n + b^n\) is divisible by \(a + b\) when \(n\) is odd.</li>
-  <li>The product of any \(n\) consecutive integers is divisible by \(n!\) (e.g. any three consecutive numbers multiply to a multiple of 6).</li>
 </ul>
-<ul class="qtypes"><li>Find the missing digit</li><li>Is N divisible by k?</li><li>Largest/smallest n-digit multiple</li><li>Divisibility of \(a^n \pm b^n\)</li><li>Always divisible by … (n³ − n)</li></ul>
+<ul class="qtypes"><li>Find the missing digit</li><li>Is N divisible by k?</li><li>Largest/smallest n-digit multiple</li></ul>
 
 <div class="qbox"><p class="q"><span class="tag">Type 2a</span>Find the digit * so that 4832*18 is divisible by 11.</p>
 <div class="ways">
@@ -129,19 +126,6 @@
 </div>
 <p class="when"><b>The formula way is the right default here</b> — the shortcut only pays off on very long numbers where the alternating sum gets error-prone. Always check with options: plug the answer back in.</p></div>
 
-<div class="qbox"><p class="q"><span class="tag">Type 2b</span>Is \(17^{200} - 1\) divisible by 18?</p>
-<div class="ways">
-  <div class="way f"><h4>Formula way: remainders</h4><ol>
-    <li>17 ≡ −1 (mod 18).</li>
-    <li>\(17^{200} \equiv (-1)^{200} = 1\).</li>
-    <li>\(17^{200} - 1 \equiv 0\) → <b>yes</b>.</li>
-  </ol></div>
-  <div class="way s"><h4>Shortcut way: the \(a^n - b^n\) rule</h4><ol>
-    <li>Write it as \(17^{200} - 1^{200}\).</li>
-    <li>\(a + b = 18\) and \(n = 200\) is even → divisible by \(a + b\). <b>Yes</b>.</li>
-  </ol></div>
-</div>
-<p class="when"><b>Use the rule</b> when the divisor is exactly \(a + b\) or \(a - b\). <b>Use remainders</b> when it's something else (e.g. "is \(17^{200} - 1\) divisible by 9?").</p></div>
 <details class="ex"><summary><span>Largest 4-digit number divisible by 88?</span></summary><div class="sol"><p>9999 ÷ 88 leaves 55. 9999 − 55 = <b>9944</b>. (Smallest 4-digit: 1000 + (88 − remainder of 1000 ÷ 88).)</p></div></details>
 </section>
 
@@ -152,8 +136,9 @@
 <ul class="fs">
   <li class="key">To test if N is prime, divide only by primes up to \(\sqrt N\). If none divides it, N is prime.</li>
   <li>Why √N? If N = a × b, one of a, b must be ≤ √N.</li>
+  <li class="key">First use of factorisation: A fraction in lowest terms gives a <b>terminating</b> decimal only if its denominator has no prime factors other than 2 and 5. Otherwise it recurs.</li>
 </ul>
-<ul class="qtypes"><li>Is N prime?</li><li>Prime factorise N</li><li>Count primes in a range</li><li>Sum/product puzzles with primes</li></ul>
+<ul class="qtypes"><li>Is N prime?</li><li>Prime factorise N</li><li>Count primes in a range</li><li>Sum/product puzzles with primes</li><li>Does this fraction terminate?</li></ul>
 
 <div class="qbox"><p class="q"><span class="tag">Type 3</span>Is 391 prime?</p>
 <div class="ways">
@@ -163,12 +148,14 @@
     <li>17: 17 × 23 = 391 ✓ → <b>not prime</b>.</li>
   </ol></div>
   <div class="way s"><h4>Shortcut way: difference of squares</h4><ol>
+    <li>Uses \(a^2 - b^2 = (a - b)(a + b)\) from the fast calculation sheet.</li>
     <li>391 is close to 400 = 20².</li>
     <li>391 = 400 − 9 = 20² − 3² = (20 − 3)(20 + 3) = 17 × 23.</li>
     <li><b>Not prime</b>, found in one step.</li>
   </ol></div>
 </div>
 <p class="when"><b>Use the shortcut</b> whenever N sits just below a perfect square (N = k² − small square). Otherwise trial division up to √N. The same trick: 667 = 26² − 3² = 23 × 29.</p></div>
+<details class="ex"><summary><span>Which of 7/80, 3/12 and 5/6 give terminating decimals?</span></summary><div class="sol"><p>80 = 2⁴ × 5 ✓; 3/12 = 1/4 ✓; 6 = 2 × 3 has a 3 ✗. <b>7/80 and 3/12.</b></p></div></details>
 </section>
 
 <!-- 4 -->
@@ -230,135 +217,60 @@
 </section>
 
 <!-- 5 -->
-<section class="part" id="remainders">
-<h2><span class="n">5</span>Remainders</h2>
-<p>Dividend = divisor × quotient + remainder, with 0 ≤ remainder &lt; divisor. Almost every remainder question uses one idea: <b>you can replace any number by its remainder before you add or multiply</b>.</p>
+<section class="part" id="squares">
+<h2><span class="n">5</span>Perfect squares, cubes and odd/even</h2>
 <ul class="fs">
-  <li class="key">\((a \times b) \bmod n = \big[(a \bmod n)(b \bmod n)\big] \bmod n\); same for + and −</li>
-  <li class="key"><b>Negative remainders are allowed</b> while working: 15 ≡ −1 (mod 8), 26 ≡ −1 (mod 9). Convert back at the end by adding the divisor.</li>
-  <li>If the second divisor is a factor of the first: N ÷ 56 leaves 29 → N ÷ 8 leaves 29 ÷ 8 → 5.</li>
-  <li><b>Fermat</b>: p prime, p doesn't divide a → \(a^{p-1} \equiv 1 \pmod p\).</li>
-  <li><b>Euler</b>: a and n co-prime → \(a^{\varphi(n)} \equiv 1 \pmod n\), where \(\varphi(n) = n\prod\left(1 - \frac1p\right)\) counts numbers below n co-prime to n.</li>
-  <li><b>Wilson</b>: p prime → \((p-1)! \equiv -1 \pmod p\). So 22! ÷ 23 leaves 22.</li>
-  <li>Remainder by 9 = remainder of the digit sum. By 11 = remainder of the alternating sum.</li>
+  <li class="key">A perfect square ends in 0, 1, 4, 5, 6 or 9 — never 2, 3, 7, 8. It ends in an even number of zeros.</li>
+  <li>The digit sum of a perfect square (repeated until one digit) is 1, 4, 7 or 9.</li>
+  <li>N is a perfect square ⇔ every exponent in its prime factorisation is even. Cube ⇔ every exponent is a multiple of 3.</li>
+  <li>Odd ± odd = even; odd × odd = odd; anything × even = even.</li>
+  <li>Smallest number to multiply 72 by to get a square: 72 = 2³ × 3² → need one more 2 → <b>2</b>.</li>
 </ul>
-<figure>
-<svg viewBox="0 0 560 190" role="img" aria-label="Cycle of remainders of powers of 2 divided by 7: 2, 4, 1, then repeating every 3 powers">
-  <circle cx="110" cy="95" r="70" fill="none" class="sl" stroke-width="2" stroke-dasharray="5 5"/>
-  <g stroke-width="2"><circle cx="110" cy="25" r="22" class="fb sb"/><circle cx="171" cy="130" r="22" class="fb sb"/><circle cx="49" cy="130" r="22" class="fr sr"/></g>
-  <g font-size="16" text-anchor="middle"><text x="110" y="31">2</text><text x="171" y="136">4</text><text x="49" y="136" class="red" font-weight="700">1</text></g>
-  <g font-size="12" text-anchor="middle" class="soft"><text x="110" y="62">2¹</text><text x="160" y="100">2²</text><text x="62" y="100">2³</text></g>
-  <text x="230" y="50" font-size="19" class="hand">Powers of 2 divided by 7:</text>
-  <text x="230" y="80" font-size="19" class="hand">2, 4, 1, 2, 4, 1, …</text>
-  <text x="230" y="116" font-size="19" class="hand red">Once you hit 1, it repeats.</text>
-  <text x="230" y="150" font-size="18" class="hand">2¹⁰⁰: 100 = 3·33 + 1 → like 2¹ → 2</text>
-</svg>
-</figure>
-<ul class="qtypes"><li>Remainder of a product or sum</li><li>Remainder of a huge power</li><li>Change of divisor</li><li>Remainder of a factorial</li><li>Remainder of a long number by 9 / 11</li><li>Find N from two remainder conditions</li></ul>
-
-<div class="qbox"><p class="q"><span class="tag">Type 5a</span>Remainder when \(125 \times 136 \times 147\) is divided by 12.</p>
+<ul class="qtypes"><li>Which cannot be a square?</li><li>Smallest multiplier for a square/cube</li><li>Square root by factorisation</li><li>Odd/even expression puzzles</li></ul>
+<div class="qbox"><p class="q"><span class="tag">Type 5</span>Is 2,48,832 a perfect square?</p>
 <div class="ways">
-  <div class="way f"><h4>Formula way: multiply out</h4><ol>
-    <li>125 × 136 × 147 = 24,99,000.</li>
-    <li>24,99,000 ÷ 12 = 2,08,250 exactly → remainder <b>0</b>.</li>
+  <div class="way f"><h4>Formula way: factorise</h4><ol>
+    <li>2,48,832 = 2¹⁰ × 3⁵.</li>
+    <li>The exponent of 3 is odd → <b>not a square</b>. (It is 12⁵.)</li>
   </ol></div>
-  <div class="way s"><h4>Shortcut way: remainders first</h4><ol>
-    <li>Remainders: 125 → 5, 136 → 4, 147 → 3.</li>
-    <li>5 × 4 × 3 = 60 → 60 ÷ 12 leaves <b>0</b>.</li>
+  <div class="way s"><h4>Shortcut way: last digit</h4><ol>
+    <li>It ends in 2.</li>
+    <li>No square ends in 2 → <b>not a square</b>.</li>
   </ol></div>
 </div>
-<p class="when"><b>Always reduce first.</b> Multiplying out is the "formula" here only in the sense of brute force — it's slow and error-prone.</p></div>
-
-<div class="qbox"><p class="q"><span class="tag">Type 5b</span>Remainder when \(3^{100}\) is divided by 7.</p>
-<div class="ways">
-  <div class="way f"><h4>Formula way: Fermat</h4><ol>
-    <li>7 is prime → \(3^6 \equiv 1 \pmod 7\).</li>
-    <li>100 = 6 × 16 + 4 → \(3^{100} \equiv 3^4 = 81\).</li>
-    <li>81 = 7 × 11 + 4 → remainder <b>4</b>.</li>
-  </ol></div>
-  <div class="way s"><h4>Shortcut way: hunt for ±1</h4><ol>
-    <li>Try small powers: 3³ = 27 = 28 − 1 ≡ −1.</li>
-    <li>\(3^{99} = (3^3)^{33} \equiv (-1)^{33} = -1\).</li>
-    <li>\(3^{100} \equiv -1 \times 3 = -3 \equiv 7 - 3 = \) <b>4</b>.</li>
-  </ol></div>
-</div>
-<p class="when"><b>Use the shortcut</b> when a small power lands on ±1 (very common). <b>Use Fermat/Euler</b> when nothing small works — they always give a cycle length. For a composite divisor use Euler: φ(10) = 4, φ(9) = 6, φ(100) = 40.</p></div>
-
-<div class="qbox"><p class="q"><span class="tag">Type 5c</span>Remainder when \(15^{23}\) is divided by 8.</p>
-<div class="ways">
-  <div class="way f"><h4>Formula way: Euler</h4><ol>
-    <li>φ(8) = 8 × ½ = 4 → \(15^4 \equiv 1\).</li>
-    <li>23 = 4 × 5 + 3 → \(15^{23} \equiv 15^3\).</li>
-    <li>15 ≡ 7, 7² = 49 ≡ 1, 7³ ≡ 7 → remainder <b>7</b>.</li>
-  </ol></div>
-  <div class="way s"><h4>Shortcut way: negative remainder</h4><ol>
-    <li>15 = 16 − 1 ≡ −1 (mod 8).</li>
-    <li>\((-1)^{23} = -1 \equiv \) <b>7</b>.</li>
-  </ol></div>
-</div>
-<p class="when"><b>Look for a base that's one away from a multiple of the divisor.</b> If you find it, the answer is ±1 immediately.</p></div>
-<div class="widget" id="w-powmod"><h3>Remainder of a power</h3>
-  <div class="wrow"><label>Base<input id="pm-a" type="number" value="3" inputmode="numeric"></label><label>Power<input id="pm-b" type="number" value="100" min="0" inputmode="numeric"></label><label>Divisor<input id="pm-m" type="number" value="7" min="2" inputmode="numeric"></label></div>
-  <div class="out" id="pm-out" aria-live="polite"></div></div>
-<details class="ex"><summary><span>A number leaves remainder 29 when divided by 56. What's the remainder when it is divided by 8?</span></summary><div class="sol"><p>N = 56q + 29, and 56 is a multiple of 8, so only 29 matters: 29 ÷ 8 leaves <b>5</b>. (If the new divisor isn't a factor of the old one, the answer can't be fixed this way.)</p></div></details>
+<p class="when"><b>Try the last-digit and digit-sum tests first</b>; they eliminate most options instantly. Factorise only when a number passes both tests.</p></div>
 </section>
 
 <!-- 6 -->
-<section class="part" id="digits">
-<h2><span class="n">6</span>Unit digit and last two digits</h2>
-<p>The unit digit of a product depends only on the unit digits being multiplied. Powers of any digit repeat in a cycle of length 1, 2 or 4.</p>
-<div class="scroll"><table><thead><tr><th>Last digit</th><th>Powers cycle</th><th class="n">Length</th></tr></thead><tbody>
-<tr><td>0, 1, 5, 6</td><td>itself</td><td class="n">1</td></tr><tr><td>4</td><td>4, 6</td><td class="n">2</td></tr><tr><td>9</td><td>9, 1</td><td class="n">2</td></tr>
-<tr><td>2</td><td>2, 4, 8, 6</td><td class="n">4</td></tr><tr><td>3</td><td>3, 9, 7, 1</td><td class="n">4</td></tr><tr><td>7</td><td>7, 9, 3, 1</td><td class="n">4</td></tr><tr><td>8</td><td>8, 4, 2, 6</td><td class="n">4</td></tr>
-</tbody></table></div>
-<ul class="fs">
-  <li class="key">Divide the power by 4; use the remainder (remainder 0 → use the 4th term). Works for every digit because 4 is a multiple of every cycle length.</li>
-  <li>For a sum, add unit digits. For a product, multiply unit digits.</li>
-</ul>
-<ul class="qtypes"><li>Unit digit of a power</li><li>Unit digit of a product of powers</li><li>Unit digit of a sum (e.g. factorials)</li><li>Last two digits (CAT, placements)</li><li>Power of a power (\(7^{7^7}\))</li></ul>
-
-<div class="qbox"><p class="q"><span class="tag">Type 6a</span>Unit digit of \(1! + 2! + 3! + \dots + 100!\)</p>
+<section class="part" id="bases">
+<h2><span class="n">6</span>Number bases</h2>
+<p>Our numbers are base 10: 345 = 3 × 10² + 4 × 10 + 5. In base 2 (binary), each place is a power of 2 instead.</p>
+<ul class="fs"><li>\((d_k \dots d_1 d_0)_b = d_k b^k + \dots + d_1 b + d_0\)</li><li>\((1101)_2 = 8 + 4 + 0 + 1 = 13\)</li></ul>
+<div class="qbox"><p class="q"><span class="tag">Type 6</span>Convert 45 to binary.</p>
 <div class="ways">
-  <div class="way f"><h4>Formula way: add unit digits</h4><ol>
-    <li>Unit digits: 1, 2, 6, 24 → 4, 120 → 0, 720 → 0, …</li>
-    <li>Sum of unit digits = 1 + 2 + 6 + 4 + 0 + 0 + … = 13 → <b>3</b>.</li>
+  <div class="way f"><h4>Formula way: repeated division</h4><ol>
+    <li>45 ÷ 2 = 22 r 1; 22 ÷ 2 = 11 r 0; 11 ÷ 2 = 5 r 1; 5 ÷ 2 = 2 r 1; 2 ÷ 2 = 1 r 0; 1 ÷ 2 = 0 r 1.</li>
+    <li>Read remainders bottom-up: <b>101101</b>.</li>
   </ol></div>
-  <div class="way s"><h4>Shortcut way: 5! kills everything</h4><ol>
-    <li>From 5! on, every factorial contains 2 × 5 = 10, so ends in 0.</li>
-    <li>Only 1 + 2 + 6 + 24 = 33 matters → <b>3</b>.</li>
+  <div class="way s"><h4>Shortcut way: powers of 2</h4><ol>
+    <li>45 = 32 + 8 + 4 + 1.</li>
+    <li>Places 32, 16, 8, 4, 2, 1 → 1, 0, 1, 1, 0, 1 = <b>101101</b>.</li>
   </ol></div>
 </div>
-<p class="when">Same calculation, but the shortcut tells you <b>why</b> you can stop at 4!. For the last <em>two</em> digits, stop at 9! (10! onwards ends in 00).</p></div>
-
-<div class="qbox"><p class="q"><span class="tag">Type 6b</span>Last two digits of \(3^{44}\).</p>
-<div class="ways">
-  <div class="way f"><h4>Formula way: Euler mod 100</h4><ol>
-    <li>φ(100) = 100 × ½ × ⅘ = 40 → \(3^{40} \equiv 1 \pmod{100}\).</li>
-    <li>\(3^{44} \equiv 3^4 = 81\) → last two digits <b>81</b>.</li>
-  </ol></div>
-  <div class="way s"><h4>Shortcut way: make it end in 1</h4><ol>
-    <li>3⁴ = 81 ends in 1. So \(3^{44} = 81^{11}\).</li>
-    <li>Rule for numbers ending in 1: last digit stays 1; tens digit = (tens digit of base × power), last digit of that.</li>
-    <li>8 × 11 = 88 → tens digit 8 → <b>81</b>.</li>
-  </ol></div>
-</div>
-<p class="when"><b>Euler</b> works when the base is co-prime to 100 and the power is near a multiple of 40. <b>The ending-in-1 rule</b> works for any power: bring 3, 7, 9 to a base ending in 1 first (3⁴ = 81, 7⁴ = 2401, 9² = 81). For even bases use \(2^{10} = 1024\): \(24^{\text{odd}}\) ends in 24, \(24^{\text{even}}\) ends in 76.</p></div>
-<div class="widget" id="w-unit"><h3>Unit digit finder</h3>
-  <div class="wrow"><label>Base<input id="ud-a" type="number" value="7" inputmode="numeric"></label><label>Power<input id="ud-b" type="number" value="95" min="0" inputmode="numeric"></label></div>
-  <div class="out" id="ud-out" aria-live="polite"></div></div>
-<details class="ex"><summary><span>Unit digit of \(7^{95}\times 3^{58}\)?</span></summary><div class="sol"><p>95 = 4·23 + 3 → 7³ → 3. 58 = 4·14 + 2 → 3² → 9. 3 × 9 = 27 → <b>7</b>.</p></div></details>
+<p class="when"><b>Powers of 2</b> for numbers below ~1,000 (you know 1, 2, 4 … 512). <b>Repeated division</b> for other bases (base 3, 5, 8) or larger numbers.</p></div>
 </section>
 
 <!-- 7 -->
 <section class="part" id="factorials">
 <h2><span class="n">7</span>Factorials: trailing zeros and prime powers</h2>
-<p>Each trailing zero is a factor of 10 = 2 × 5. In 100! there are far more 2s than 5s, so the 5s decide the number of zeros. To count 5s, count multiples of 5, then add one more for each multiple of 25 (which has two 5s), and so on.</p>
+<p><b>n!</b> ("n factorial") is \(1 \times 2 \times 3 \times \dots \times n\), so 5! = 120. <b>⌊x⌋</b> means x rounded down to a whole number: ⌊7.9⌋ = 7. Each trailing zero is a factor of 10 = 2 × 5. In 100! there are far more 2s than 5s, so the 5s decide the number of zeros. To count 5s, count multiples of 5, then add one more for each multiple of 25 (which has two 5s), and so on.</p>
 <ul class="fs">
   <li class="key">Power of prime p in n! \(= \lfloor n/p \rfloor + \lfloor n/p^2 \rfloor + \lfloor n/p^3\rfloor + \dots\)</li>
   <li>Trailing zeros of n! = power of 5 in n!.</li>
   <li>Power of a composite (like 12 = 2² × 3) in n!: find each prime's power, divide by its exponent, take the <b>smallest</b>.</li>
+  <li>The product of any \(n\) consecutive integers is divisible by \(n!\) (e.g. any three consecutive numbers multiply to a multiple of 6).</li>
 </ul>
-<ul class="qtypes"><li>Trailing zeros of n!</li><li>Highest power of a prime in n!</li><li>Highest power of a composite in n!</li><li>Zeros in a product (e.g. 5 × 10 × 15 × … × 100)</li><li>n! ends in exactly k zeros — find n</li></ul>
+<ul class="qtypes"><li>Trailing zeros of n!</li><li>Highest power of a prime in n!</li><li>Highest power of a composite in n!</li><li>Zeros in a product (e.g. 5 × 10 × 15 × … × 100)</li><li>n! ends in exactly k zeros — find n</li><li>Always divisible by … (n³ − n)</li></ul>
 
 <div class="qbox"><p class="q"><span class="tag">Type 7a</span>Number of zeros at the end of 1000!</p>
 <div class="ways">
@@ -382,7 +294,7 @@
     <li>Smaller is 22 → <b>12²²</b>.</li>
   </ol></div>
   <div class="way s"><h4>Shortcut way: quick count of 2s</h4><ol>
-    <li>Power of 2 in n! = n − (number of 1s when n is written in binary). 50 = 110010₂ has three 1s → 47 twos → 23 copies of 2².</li>
+    <li>Power of 2 in n! = n − (number of 1s when n is written in binary, from part on number bases). 50 = 110010₂ has three 1s → 47 twos → 23 copies of 2².</li>
     <li>3s by successive division: 50 → 16 → 5 → 1 → 22.</li>
     <li>Bottleneck is 3 → <b>22</b>.</li>
   </ol></div>
@@ -391,17 +303,151 @@
 </section>
 
 <!-- 8 -->
+<section class="part" id="remainders">
+<h2><span class="n">8</span>Remainders</h2>
+<p>Dividend = divisor × quotient + remainder, with 0 ≤ remainder &lt; divisor. Almost every remainder question uses one idea: <b>you can replace any number by its remainder before you add or multiply</b>.</p>
+<ul class="fs">
+  <li class="key"><b>Notation.</b> \(a \bmod n\) is the remainder when a is divided by n, and \(a \equiv r \pmod n\) (read "a is congruent to r mod n") means a and r leave the same remainder when divided by n. So 17 ≡ 2 (mod 5).</li>
+  <li class="key">\((a \times b) \bmod n = \big[(a \bmod n)(b \bmod n)\big] \bmod n\); same for + and −</li>
+  <li class="key"><b>Negative remainders are allowed</b> while working: 15 ≡ −1 (mod 8), 26 ≡ −1 (mod 9). Convert back at the end by adding the divisor.</li>
+  <li>If the second divisor is a factor of the first: N ÷ 56 leaves 29 → N ÷ 8 leaves 29 ÷ 8 → 5.</li>
+  <li><b>Fermat</b>: p prime, p doesn't divide a → \(a^{p-1} \equiv 1 \pmod p\).</li>
+  <li><b>Euler</b>: a and n co-prime → \(a^{\varphi(n)} \equiv 1 \pmod n\), where \(\varphi(n) = n\prod\left(1 - \frac1p\right)\) counts numbers below n co-prime to n.</li>
+  <li><b>Wilson</b>: p prime → \((p-1)! \equiv -1 \pmod p\). So 22! ÷ 23 leaves 22.</li>
+  <li>Remainder by 9 = remainder of the digit sum. By 11 = remainder of the alternating sum.</li>
+  <li class="key">\(a^n - b^n\) is always divisible by \(a - b\); by \(a + b\) too when \(n\) is even. \(a^n + b^n\) is divisible by \(a + b\) when \(n\) is odd.</li>
+</ul>
+<figure>
+<svg viewBox="0 0 560 190" role="img" aria-label="Cycle of remainders of powers of 2 divided by 7: 2, 4, 1, then repeating every 3 powers">
+  <circle cx="110" cy="95" r="70" fill="none" class="sl" stroke-width="2" stroke-dasharray="5 5"/>
+  <g stroke-width="2"><circle cx="110" cy="25" r="22" class="fb sb"/><circle cx="171" cy="130" r="22" class="fb sb"/><circle cx="49" cy="130" r="22" class="fr sr"/></g>
+  <g font-size="16" text-anchor="middle"><text x="110" y="31">2</text><text x="171" y="136">4</text><text x="49" y="136" class="red" font-weight="700">1</text></g>
+  <g font-size="12" text-anchor="middle" class="soft"><text x="110" y="62">2¹</text><text x="160" y="100">2²</text><text x="62" y="100">2³</text></g>
+  <text x="230" y="50" font-size="19" class="hand">Powers of 2 divided by 7:</text>
+  <text x="230" y="80" font-size="19" class="hand">2, 4, 1, 2, 4, 1, …</text>
+  <text x="230" y="116" font-size="19" class="hand red">Once you hit 1, it repeats.</text>
+  <text x="230" y="150" font-size="18" class="hand">2¹⁰⁰: 100 = 3·33 + 1 → like 2¹ → 2</text>
+</svg>
+</figure>
+<ul class="qtypes"><li>Remainder of a product or sum</li><li>Remainder of a huge power</li><li>Change of divisor</li><li>Remainder of a factorial</li><li>Remainder of a long number by 9 / 11</li><li>Find N from two remainder conditions</li><li>Divisibility of \(a^n \pm b^n\)</li></ul>
+
+<div class="qbox"><p class="q"><span class="tag">Type 8a</span>Remainder when \(125 \times 136 \times 147\) is divided by 12.</p>
+<div class="ways">
+  <div class="way f"><h4>Formula way: multiply out</h4><ol>
+    <li>125 × 136 × 147 = 24,99,000.</li>
+    <li>24,99,000 ÷ 12 = 2,08,250 exactly → remainder <b>0</b>.</li>
+  </ol></div>
+  <div class="way s"><h4>Shortcut way: remainders first</h4><ol>
+    <li>Remainders: 125 → 5, 136 → 4, 147 → 3.</li>
+    <li>5 × 4 × 3 = 60 → 60 ÷ 12 leaves <b>0</b>.</li>
+  </ol></div>
+</div>
+<p class="when"><b>Always reduce first.</b> Multiplying out is the "formula" here only in the sense of brute force — it's slow and error-prone.</p></div>
+
+<div class="qbox"><p class="q"><span class="tag">Type 8b</span>Remainder when \(3^{100}\) is divided by 7.</p>
+<div class="ways">
+  <div class="way f"><h4>Formula way: Fermat</h4><ol>
+    <li>7 is prime → \(3^6 \equiv 1 \pmod 7\).</li>
+    <li>100 = 6 × 16 + 4 → \(3^{100} \equiv 3^4 = 81\).</li>
+    <li>81 = 7 × 11 + 4 → remainder <b>4</b>.</li>
+  </ol></div>
+  <div class="way s"><h4>Shortcut way: hunt for ±1</h4><ol>
+    <li>Try small powers: 3³ = 27 = 28 − 1 ≡ −1.</li>
+    <li>\(3^{99} = (3^3)^{33} \equiv (-1)^{33} = -1\).</li>
+    <li>\(3^{100} \equiv -1 \times 3 = -3 \equiv 7 - 3 = \) <b>4</b>.</li>
+  </ol></div>
+</div>
+<p class="when"><b>Use the shortcut</b> when a small power lands on ±1 (very common). <b>Use Fermat/Euler</b> when nothing small works — they always give a cycle length. For a composite divisor use Euler: φ(10) = 4, φ(9) = 6, φ(100) = 40.</p></div>
+
+<div class="qbox"><p class="q"><span class="tag">Type 8c</span>Remainder when \(15^{23}\) is divided by 8.</p>
+<div class="ways">
+  <div class="way f"><h4>Formula way: Euler</h4><ol>
+    <li>φ(8) = 8 × ½ = 4 → \(15^4 \equiv 1\).</li>
+    <li>23 = 4 × 5 + 3 → \(15^{23} \equiv 15^3\).</li>
+    <li>15 ≡ 7, 7² = 49 ≡ 1, 7³ ≡ 7 → remainder <b>7</b>.</li>
+  </ol></div>
+  <div class="way s"><h4>Shortcut way: negative remainder</h4><ol>
+    <li>15 = 16 − 1 ≡ −1 (mod 8).</li>
+    <li>\((-1)^{23} = -1 \equiv \) <b>7</b>.</li>
+  </ol></div>
+</div>
+<p class="when"><b>Look for a base that's one away from a multiple of the divisor.</b> If you find it, the answer is ±1 immediately.</p></div>
+<div class="qbox"><p class="q"><span class="tag">Type 8d</span>Is \(17^{200} - 1\) divisible by 18?</p>
+<div class="ways">
+  <div class="way f"><h4>Formula way: remainders</h4><ol>
+    <li>17 ≡ −1 (mod 18).</li>
+    <li>\(17^{200} \equiv (-1)^{200} = 1\).</li>
+    <li>\(17^{200} - 1 \equiv 0\) → <b>yes</b>.</li>
+  </ol></div>
+  <div class="way s"><h4>Shortcut way: the \(a^n - b^n\) rule</h4><ol>
+    <li>Write it as \(17^{200} - 1^{200}\).</li>
+    <li>\(a + b = 18\) and \(n = 200\) is even → divisible by \(a + b\). <b>Yes</b>.</li>
+  </ol></div>
+</div>
+<p class="when"><b>Use the rule</b> when the divisor is exactly \(a + b\) or \(a - b\). <b>Use remainders</b> when it's something else (e.g. "is \(17^{200} - 1\) divisible by 9?").</p></div>
+<div class="widget" id="w-powmod"><h3>Remainder of a power</h3>
+  <div class="wrow"><label>Base<input id="pm-a" type="number" value="3" inputmode="numeric"></label><label>Power<input id="pm-b" type="number" value="100" min="0" inputmode="numeric"></label><label>Divisor<input id="pm-m" type="number" value="7" min="2" inputmode="numeric"></label></div>
+  <div class="out" id="pm-out" aria-live="polite"></div></div>
+<details class="ex"><summary><span>A number leaves remainder 29 when divided by 56. What's the remainder when it is divided by 8?</span></summary><div class="sol"><p>N = 56q + 29, and 56 is a multiple of 8, so only 29 matters: 29 ÷ 8 leaves <b>5</b>. (If the new divisor isn't a factor of the old one, the answer can't be fixed this way.)</p></div></details>
+</section>
+
+<!-- 9 -->
+<section class="part" id="digits">
+<h2><span class="n">9</span>Unit digit and last two digits</h2>
+<p>The unit digit of a product depends only on the unit digits being multiplied. Powers of any digit repeat in a cycle of length 1, 2 or 4.</p>
+<div class="scroll"><table><thead><tr><th>Last digit</th><th>Powers cycle</th><th class="n">Length</th></tr></thead><tbody>
+<tr><td>0, 1, 5, 6</td><td>itself</td><td class="n">1</td></tr><tr><td>4</td><td>4, 6</td><td class="n">2</td></tr><tr><td>9</td><td>9, 1</td><td class="n">2</td></tr>
+<tr><td>2</td><td>2, 4, 8, 6</td><td class="n">4</td></tr><tr><td>3</td><td>3, 9, 7, 1</td><td class="n">4</td></tr><tr><td>7</td><td>7, 9, 3, 1</td><td class="n">4</td></tr><tr><td>8</td><td>8, 4, 2, 6</td><td class="n">4</td></tr>
+</tbody></table></div>
+<ul class="fs">
+  <li class="key">Divide the power by 4; use the remainder (remainder 0 → use the 4th term). Works for every digit because 4 is a multiple of every cycle length.</li>
+  <li>For a sum, add unit digits. For a product, multiply unit digits.</li>
+</ul>
+<ul class="qtypes"><li>Unit digit of a power</li><li>Unit digit of a product of powers</li><li>Unit digit of a sum (e.g. factorials)</li><li>Last two digits (CAT, placements)</li><li>Power of a power (\(7^{7^7}\))</li></ul>
+
+<div class="qbox"><p class="q"><span class="tag">Type 9a</span>Unit digit of \(1! + 2! + 3! + \dots + 100!\)</p>
+<div class="ways">
+  <div class="way f"><h4>Formula way: add unit digits</h4><ol>
+    <li>Unit digits: 1, 2, 6, 24 → 4, 120 → 0, 720 → 0, …</li>
+    <li>Sum of unit digits = 1 + 2 + 6 + 4 + 0 + 0 + … = 13 → <b>3</b>.</li>
+  </ol></div>
+  <div class="way s"><h4>Shortcut way: 5! kills everything</h4><ol>
+    <li>From 5! on, every factorial contains 2 × 5 = 10, so ends in 0.</li>
+    <li>Only 1 + 2 + 6 + 24 = 33 matters → <b>3</b>.</li>
+  </ol></div>
+</div>
+<p class="when">Same calculation, but the shortcut tells you <b>why</b> you can stop at 4!. For the last <em>two</em> digits, stop at 9! (10! onwards ends in 00).</p></div>
+
+<div class="qbox"><p class="q"><span class="tag">Type 9b</span>Last two digits of \(3^{44}\).</p>
+<div class="ways">
+  <div class="way f"><h4>Formula way: Euler mod 100</h4><ol>
+    <li>φ(100) = 100 × ½ × ⅘ = 40 → \(3^{40} \equiv 1 \pmod{100}\).</li>
+    <li>\(3^{44} \equiv 3^4 = 81\) → last two digits <b>81</b>.</li>
+  </ol></div>
+  <div class="way s"><h4>Shortcut way: make it end in 1</h4><ol>
+    <li>3⁴ = 81 ends in 1. So \(3^{44} = 81^{11}\).</li>
+    <li>Rule for numbers ending in 1: last digit stays 1; tens digit = (tens digit of base × power), last digit of that.</li>
+    <li>8 × 11 = 88 → tens digit 8 → <b>81</b>.</li>
+  </ol></div>
+</div>
+<p class="when"><b>Euler</b> works when the base is co-prime to 100 and the power is near a multiple of 40. <b>The ending-in-1 rule</b> works for any power: bring 3, 7, 9 to a base ending in 1 first (3⁴ = 81, 7⁴ = 2401, 9² = 81). For even bases use \(2^{10} = 1024\): \(24^{\text{odd}}\) ends in 24, \(24^{\text{even}}\) ends in 76.</p></div>
+<div class="widget" id="w-unit"><h3>Unit digit finder</h3>
+  <div class="wrow"><label>Base<input id="ud-a" type="number" value="7" inputmode="numeric"></label><label>Power<input id="ud-b" type="number" value="95" min="0" inputmode="numeric"></label></div>
+  <div class="out" id="ud-out" aria-live="polite"></div></div>
+<details class="ex"><summary><span>Unit digit of \(7^{95}\times 3^{58}\)?</span></summary><div class="sol"><p>95 = 4·23 + 3 → 7³ → 3. 58 = 4·14 + 2 → 3² → 9. 3 × 9 = 27 → <b>7</b>.</p></div></details>
+</section>
+
+<!-- 10 -->
 <section class="part" id="counting">
-<h2><span class="n">8</span>Counting in a range, sums and digit puzzles</h2>
+<h2><span class="n">10</span>Counting in a range, sums and digit puzzles</h2>
 <ul class="fs">
   <li class="key">Multiples of k from a to b: \(\lfloor b/k \rfloor - \lfloor (a-1)/k \rfloor\)</li>
-  <li>Divisible by k <b>or</b> m: count(k) + count(m) − count(LCM(k, m)).</li>
-  <li>\(\sum_{1}^{n} k = \frac{n(n+1)}2\), \(\ \sum k^2 = \frac{n(n+1)(2n+1)}6\), \(\ \sum k^3 = \left[\frac{n(n+1)}2\right]^2\); first n odd numbers sum to \(n^2\).</li>
+  <li>\(1 + 2 + \dots + n = \frac{n(n+1)}2\): write the sum forwards and backwards, and each of the n columns adds to n + 1. The first n odd numbers sum to \(n^2\). (Sums of squares and cubes are in Progressions and series.)</li>
   <li>Two-digit number \(\overline{ab} = 10a + b\). Number − reverse = \(9(a - b)\). Number + reverse = \(11(a + b)\).</li>
 </ul>
-<ul class="qtypes"><li>How many multiples in a range</li><li>Divisible by k or m / neither</li><li>Sum of a set of multiples</li><li>Number and its reverse</li><li>Digits used to number pages</li></ul>
+<ul class="qtypes"><li>How many multiples in a range</li><li>Sum of a set of multiples</li><li>Number and its reverse</li><li>Digits used to number pages</li></ul>
 
-<div class="qbox"><p class="q"><span class="tag">Type 8a</span>How many numbers from 100 to 500 are divisible by 7?</p>
+<div class="qbox"><p class="q"><span class="tag">Type 10a</span>How many numbers from 100 to 500 are divisible by 7?</p>
 <div class="ways">
   <div class="way f"><h4>Formula way: floors</h4><ol>
     <li>⌊500/7⌋ = 71 (multiples up to 500).</li>
@@ -415,7 +461,7 @@
 </div>
 <p class="when"><b>Floors</b> are faster when the range starts at 1 or a round number. <b>First–last–step</b> is better when you also need the sum (sum = count × (first + last)/2).</p></div>
 
-<div class="qbox"><p class="q"><span class="tag">Type 8b</span>A two-digit number is 36 more than the number formed by reversing its digits. By how much do the digits differ?</p>
+<div class="qbox"><p class="q"><span class="tag">Type 10b</span>A two-digit number is 36 more than the number formed by reversing its digits. By how much do the digits differ?</p>
 <div class="ways">
   <div class="way f"><h4>Formula way: algebra</h4><ol>
     <li>(10a + b) − (10b + a) = 36.</li>
@@ -428,50 +474,6 @@
 </div>
 <p class="when">Once you know the 9 and 11 rules, <b>use the shortcut</b>. Derive with algebra only for three-digit versions: \(\overline{abc} - \overline{cba} = 99(a - c)\).</p></div>
 <details class="ex"><summary><span>How many digits are used to number the pages of a 300-page book?</span></summary><div class="sol"><p>1–9: 9 digits. 10–99: 90 × 2 = 180. 100–300: 201 × 3 = 603. Total <b>792</b>.</p></div></details>
-</section>
-
-<!-- 9 -->
-<section class="part" id="squares">
-<h2><span class="n">9</span>Perfect squares, cubes and odd/even</h2>
-<ul class="fs">
-  <li class="key">A perfect square ends in 0, 1, 4, 5, 6 or 9 — never 2, 3, 7, 8. It ends in an even number of zeros.</li>
-  <li>The digit sum of a perfect square (repeated until one digit) is 1, 4, 7 or 9.</li>
-  <li>N is a perfect square ⇔ every exponent in its prime factorisation is even. Cube ⇔ every exponent is a multiple of 3.</li>
-  <li>Odd ± odd = even; odd × odd = odd; anything × even = even.</li>
-  <li>Smallest number to multiply 72 by to get a square: 72 = 2³ × 3² → need one more 2 → <b>2</b>.</li>
-</ul>
-<ul class="qtypes"><li>Which cannot be a square?</li><li>Smallest multiplier for a square/cube</li><li>Square root by factorisation</li><li>Odd/even expression puzzles</li></ul>
-<div class="qbox"><p class="q"><span class="tag">Type 9</span>Is 2,48,832 a perfect square?</p>
-<div class="ways">
-  <div class="way f"><h4>Formula way: factorise</h4><ol>
-    <li>2,48,832 = 2¹⁰ × 3⁵.</li>
-    <li>The exponent of 3 is odd → <b>not a square</b>. (It is 12⁵.)</li>
-  </ol></div>
-  <div class="way s"><h4>Shortcut way: last digit</h4><ol>
-    <li>It ends in 2.</li>
-    <li>No square ends in 2 → <b>not a square</b>.</li>
-  </ol></div>
-</div>
-<p class="when"><b>Try the last-digit and digit-sum tests first</b>; they eliminate most options instantly. Factorise only when a number passes both tests.</p></div>
-</section>
-
-<!-- 10 -->
-<section class="part" id="bases">
-<h2><span class="n">10</span>Number bases</h2>
-<p>Our numbers are base 10: 345 = 3 × 10² + 4 × 10 + 5. In base 2 (binary), each place is a power of 2 instead.</p>
-<ul class="fs"><li>\((d_k \dots d_1 d_0)_b = d_k b^k + \dots + d_1 b + d_0\)</li><li>\((1101)_2 = 8 + 4 + 0 + 1 = 13\)</li></ul>
-<div class="qbox"><p class="q"><span class="tag">Type 10</span>Convert 45 to binary.</p>
-<div class="ways">
-  <div class="way f"><h4>Formula way: repeated division</h4><ol>
-    <li>45 ÷ 2 = 22 r 1; 22 ÷ 2 = 11 r 0; 11 ÷ 2 = 5 r 1; 5 ÷ 2 = 2 r 1; 2 ÷ 2 = 1 r 0; 1 ÷ 2 = 0 r 1.</li>
-    <li>Read remainders bottom-up: <b>101101</b>.</li>
-  </ol></div>
-  <div class="way s"><h4>Shortcut way: powers of 2</h4><ol>
-    <li>45 = 32 + 8 + 4 + 1.</li>
-    <li>Places 32, 16, 8, 4, 2, 1 → 1, 0, 1, 1, 0, 1 = <b>101101</b>.</li>
-  </ol></div>
-</div>
-<p class="when"><b>Powers of 2</b> for numbers below ~1,000 (you know 1, 2, 4 … 512). <b>Repeated division</b> for other bases (base 3, 5, 8) or larger numbers.</p></div>
 </section>
 
 <!-- 11 -->
@@ -519,6 +521,13 @@
 <details class="ex"><summary><span><span class="lvl m">Medium</span>Sum of the factors of 36.</span></summary><div class="sol"><p>(1 + 2 + 4)(1 + 3 + 9) = 7 × 13 = <b>91</b>.</p></div></details>
 <details class="ex"><summary><span><span class="lvl h">Exam</span>How many numbers below 100 have exactly 3 factors?</span></summary><div class="sol"><p>Squares of primes: 4, 9, 25, 49 → <b>4</b>.</p></div></details>
 <details class="ex"><summary><span><span class="lvl h">Exam</span>In how many ways can 1080 be written as a product of two natural numbers?</span></summary><div class="sol"><p>1080 = 2³ × 3³ × 5 → 4 × 4 × 2 = 32 factors, not a square → 32/2 = <b>16</b>.</p></div></details>
+<h3>Squares and bases</h3>
+<details class="ex"><summary><span><span class="lvl e">Easy</span>Can 5,32,987 be a perfect square?</span></summary><div class="sol"><p>Ends in 7 → <b>no</b>.</p></div></details>
+<details class="ex"><summary><span><span class="lvl m">Medium</span>Convert \((1101)_2\) to decimal.</span></summary><div class="sol"><p>8 + 4 + 0 + 1 = <b>13</b>.</p></div></details>
+<h3>Factorials</h3>
+<details class="ex"><summary><span><span class="lvl e">Easy</span>Trailing zeros in 250!.</span></summary><div class="sol"><p>50 + 10 + 2 = <b>62</b>.</p></div></details>
+<details class="ex"><summary><span><span class="lvl m">Medium</span>Highest power of 3 in 100!.</span></summary><div class="sol"><p>33 + 11 + 3 + 1 = <b>48</b>.</p></div></details>
+<details class="ex"><summary><span><span class="lvl h">Exam</span>Highest power of 6 that divides 50!.</span></summary><div class="sol"><p>2s: 47; 3s: 22. Bottleneck 3 → <b>6²²</b>.</p></div></details>
 <h3>Remainders</h3>
 <details class="ex"><summary><span><span class="lvl e">Easy</span>Remainder of 17 × 23 × 29 divided by 6.</span></summary><div class="sol"><p>Each leaves 5 (≡ −1). (−1)³ = −1 ≡ <b>5</b>.</p></div></details>
 <details class="ex"><summary><span><span class="lvl m">Medium</span>Remainder when \(2^{51}\) is divided by 5.</span></summary><div class="sol"><p>2⁴ = 16 ≡ 1. 51 = 48 + 3 → 2³ = 8 → <b>3</b>.</p></div></details>
@@ -528,18 +537,11 @@
 <details class="ex"><summary><span><span class="lvl e">Easy</span>Unit digit of \(3^{65}\times6^{59}\times7^{71}\).</span></summary><div class="sol"><p>3¹ → 3; 6 → 6; 71 mod 4 = 3 → 7³ → 3. 3 × 6 × 3 = 54 → <b>4</b>.</p></div></details>
 <details class="ex"><summary><span><span class="lvl m">Medium</span>Unit digit of 1! + 2! + … + 50!.</span></summary><div class="sol"><p>Only 1 + 2 + 6 + 24 = 33 matters → <b>3</b>.</p></div></details>
 <details class="ex"><summary><span><span class="lvl h">Exam</span>Last two digits of \(7^{100}\).</span></summary><div class="sol"><p>7⁴ = 2401 → ends in 01. 7¹⁰⁰ = (7⁴)²⁵ → ends in <b>01</b>.</p></div></details>
-<h3>Factorials</h3>
-<details class="ex"><summary><span><span class="lvl e">Easy</span>Trailing zeros in 250!.</span></summary><div class="sol"><p>50 + 10 + 2 = <b>62</b>.</p></div></details>
-<details class="ex"><summary><span><span class="lvl m">Medium</span>Highest power of 3 in 100!.</span></summary><div class="sol"><p>33 + 11 + 3 + 1 = <b>48</b>.</p></div></details>
-<details class="ex"><summary><span><span class="lvl h">Exam</span>Highest power of 6 that divides 50!.</span></summary><div class="sol"><p>2s: 47; 3s: 22. Bottleneck 3 → <b>6²²</b>.</p></div></details>
 <h3>Counting and digits</h3>
 <details class="ex"><summary><span><span class="lvl e">Easy</span>How many numbers from 1 to 200 are divisible by 6?</span></summary><div class="sol"><p>⌊200/6⌋ = <b>33</b>.</p></div></details>
-<details class="ex"><summary><span><span class="lvl m">Medium</span>How many numbers from 1 to 1000 are divisible by 4 or 6?</span></summary><div class="sol"><p>250 + 166 − ⌊1000/12⌋ = 250 + 166 − 83 = <b>333</b>.</p></div></details>
+<details class="ex"><summary><span><span class="lvl m">Medium</span>How many numbers from 150 to 600 are divisible by 9?</span></summary><div class="sol"><p>⌊600/9⌋ − ⌊149/9⌋ = 66 − 16 = <b>50</b>. (Numbers divisible by 4 <i>or</i> 6 come up in the HCF and LCM topic.)</p></div></details>
 <details class="ex"><summary><span><span class="lvl m">Medium</span>A two-digit number plus its reverse is 121. What is the sum of its digits?</span></summary><div class="sol"><p>11(a + b) = 121 → <b>11</b>.</p></div></details>
 <details class="ex"><summary><span><span class="lvl h">Exam</span>How many digits are needed to number the pages of a 500-page book?</span></summary><div class="sol"><p>9 + 180 + 401 × 3 = <b>1392</b>.</p></div></details>
-<h3>Squares and bases</h3>
-<details class="ex"><summary><span><span class="lvl e">Easy</span>Can 5,32,987 be a perfect square?</span></summary><div class="sol"><p>Ends in 7 → <b>no</b>.</p></div></details>
-<details class="ex"><summary><span><span class="lvl m">Medium</span>Convert \((1101)_2\) to decimal.</span></summary><div class="sol"><p>8 + 4 + 0 + 1 = <b>13</b>.</p></div></details>
 </section>
 
 <!-- 14 -->
@@ -559,10 +561,13 @@
   <a href="percentages.html"><small>Related lesson</small>Percentages</a>
 </div>
 </section>
+
 </main>
 </div>
 <p class="foot">Aptitude Notebook · free to fork and edit · progress is saved in this browser only.</p>
 <script src="../assets/lessons.js"></script>
+<script src="../assets/path.js"></script>
+<script src="../assets/pyq.js"></script>
 <script src="../assets/app.js"></script>
 </body>
 </html>
