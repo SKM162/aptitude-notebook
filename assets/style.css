@@ -236,3 +236,40 @@ ol.steps>li::before{content:counter(s);position:absolute;left:0;top:8px;width:28
 .freq.l{background:var(--bg);color:var(--soft);border:1px solid var(--line)}
 .qmap td,.qmap th{vertical-align:middle}
 .qmap td.c,.qmap th.c{text-align:center}
+
+/* ---------- learning path ---------- */
+.path-line{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--soft);margin:0 0 14px}
+.path-line .stage{font-weight:700;color:var(--blue);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:1px 10px;background:var(--blue-wash)}
+.path main{max-width:860px;margin:auto}
+.path .plan{margin:0 0 28px;padding-left:20px}
+.path .track{margin:36px 0 0}
+.path .stage{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:14px 18px;margin:14px 0}
+.path .stage h3{margin:0 0 4px;display:flex;gap:10px;align-items:baseline}
+.path .stage h3 .n{font:800 14px var(--head);color:var(--paper);background:var(--blue);border-radius:6px;padding:1px 8px}
+.path .stage > p{margin:0 0 8px;color:var(--soft)}
+.path .stage ol{margin:0;padding-left:22px}
+.path .stage li{margin:6px 0}
+.path .stage li .t{font-weight:700;margin-right:10px}
+.path .stage li .needs{display:block;font-size:14px;color:var(--soft)}
+.path .stage li.done .t::after{content:" ✓";color:var(--green)}
+.path .learn-s{font-weight:400;font-size:13px;border:1px solid var(--line);border-radius:99px;padding:0 8px;margin-left:6px;text-decoration:none}
+
+/* ---------- past-paper questions ---------- */
+details.pyq{border:1px solid var(--line);border-radius:var(--r);background:var(--paper);margin:18px 0 0}
+details.pyq > summary{cursor:pointer;padding:12px 16px;font:700 16px var(--head);color:var(--blue);min-height:44px}
+details.pyq[open] > summary{border-bottom:1px solid var(--line)}
+details.pyq > *:not(summary){margin-left:16px;margin-right:16px}
+.pyq-intro{font-size:14px;color:var(--soft)}
+.pyq-q{border-top:1px dashed var(--line);padding:12px 0 4px}
+.pyq-q:first-of-type{border-top:0}
+.pyq-src{margin:0 0 6px}
+.pyq-src span{font:700 13px var(--head);border-radius:99px;padding:2px 10px;background:var(--blue-wash);color:var(--blue)}
+.pyq-src span.ex-cat{background:var(--red-wash);color:var(--red)}
+.pyq-opts{list-style:none;padding:0;margin:6px 0 10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 16px}
+.pyq-fig{font-size:14px;color:var(--soft);border-left:3px solid var(--hl);padding-left:10px}
+.pyq-num{font-size:14px;color:var(--soft)}
+.pyq-rem{font-size:14px;color:var(--soft)}
+.pyq-link{font-size:14px}
+section.part#past-papers .pyq-q:first-of-type{border-top:1px dashed var(--line)}
+@media print{details.pyq{display:block}}
+.path{max-width:1240px;margin:auto;padding:clamp(24px,4vw,56px) max(4vw,14px) 40px}
