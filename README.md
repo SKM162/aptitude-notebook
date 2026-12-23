@@ -1,5 +1,7 @@
 # Aptitude Notebook
 
+[![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-%E2%9D%A4-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/SKM162)
+
 A free, static study site for the aptitude sections of **GATE (General Aptitude)**, **campus placement tests** (TCS NQT, Infosys, Accenture…), **bank PO/Clerk**, **SSC CGL/CHSL** and **CAT**.
 
 60 topics across four pages, each with a formula sheet, shortcuts (in red "pen"), common traps, a diagram and worked questions:
@@ -66,3 +68,11 @@ python3 tools/build_index.py   # home-page map and lesson links
 ```
 
 A new topic must be added to `data/path.json` (with its `needs`), or `build_path.py` stops with an error. To add a past-paper question, add an entry to `data/pyq.json` with the topic id; the format is described at the top of `tools/build_pyq.py`.
+
+## Feedback
+
+Every page has a **Send feedback** link in its footer. It opens a short form (something wrong, missing or unclear, an idea, what helped) that fills in a new issue on this repository, with the page and the section the reader was on. The issue opens on GitHub in a new tab, where the reader can edit it and press Submit; it needs a free GitHub account, and readers without one can copy the text instead. The site stores nothing and needs no keys. The code is at the end of `assets/app.js` (`window.AptReport` builds the issue links, `window.AptFeedback.open()` opens the form).
+
+## Support
+
+If these notes help you, you can [sponsor the project on GitHub](https://github.com/sponsors/SKM162). It keeps the site free and helps add new sections.
