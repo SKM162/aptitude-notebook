@@ -415,3 +415,113 @@
     [A, B, M].forEach(i => i.addEventListener('input', run)); run();
   }
 }
+
+/* ---------- reports to the repo (feedback, doubts) ----------
+   Reports open as a pre-filled GitHub issue in a new tab, so the site needs no server and no keys.
+   The reader sees and can edit the text on GitHub, and nothing is posted until they press Submit there.
+   Readers without a GitHub account can copy the text instead. */
+{
+  const REPO = 'SKM162/aptitude-notebook';
+  const URL_MAX = 7000;                  // GitHub refuses very long "new issue" links; stay well under
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const PAGES = { home: 'Syllabus map', path: 'Learning path', quant: 'Quantitative aptitude', reasoning: 'Reasoning and spatial aptitude', verbal: 'Verbal ability', di: 'Data interpretation' };
+  const page = document.body.dataset.page || 'home';
+  const pageTitle = () => {
+    if (PAGES[page]) return PAGES[page];
+    const h = document.querySelector('main h1');
+    return 'Lesson: ' + (h ? h.textContent.trim() : document.title);
+  };
+  const headOf = sec => {
+    const h = sec.querySelector('h2'); if (!h) return sec.id;
+    const c = h.cloneNode(true); c.querySelectorAll('.n').forEach(x => x.remove());
+    return c.textContent.trim();
+  };
+  // The topic or lesson part the reader is looking at: the last one whose top is above the middle of the screen.
+  const current = () => {
+    const secs = [...document.querySelectorAll('section.topic, section.part')];
+    let best = null;
+    for (const s of secs) { if (s.getBoundingClientRect().top <= innerHeight * 0.5) best = s; else break; }
+    return best || secs[0] || null;
+  };
+  const linkTo = sec => location.origin + location.pathname + (sec && sec.id ? '#' + sec.id : '');
+  const issueUrl = (title, body, label) => {
+    const base = 'https://github.com/' + REPO + '/issues/new?' + (label ? 'labels=' + encodeURIComponent(label) + '&' : '') + 'title=' + encodeURIComponent(title) + '&body=';
+    let b = body;
+    while (b.length > 200 && (base + encodeURIComponent(b)).length > URL_MAX) b = b.slice(0, Math.floor(b.length * 0.85));
+    if (b !== body) b = b.replace(/\s+\S*$/, '') + '\n\n…(cut to fit a GitHub link; use "Copy" on the site for the full text)';
+    return base + encodeURIComponent(b);
+  };
+  const openIssue = (title, body, label) => window.open(issueUrl(title, body, label), '_blank', 'noopener,noreferrer');
+  const copy = async text => {
+    try { await navigator.clipboard.writeText(text); return true; }
+    catch (e) {
+      const t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      let ok = false; try { ok = document.execCommand('copy'); } catch (e2) { /* not allowed */ }
+      t.remove(); return ok;
+    }
+  };
+  window.AptReport = { repo: REPO, pageTitle, headOf, current, linkTo, issueUrl, openIssue, copy, esc };
+
+  /* ---------- "Send feedback" (footer link) ---------- */
+  const KINDS = [
+    ['wrong', 'Something is wrong', 'A wrong answer, formula, link or typo'],
+    ['missing', 'Missing or unclear', 'A step, rule or question type that isn\'t covered'],
+    ['idea', 'An idea', 'Something the site could do'],
+    ['helped', 'What helped', 'What worked well for you']
+  ];
+  let dlg = null;
+  const build = () => {
+    dlg = document.createElement('dialog');
+    dlg.className = 'fb'; dlg.setAttribute('aria-labelledby', 'fb-title');
+    dlg.innerHTML =
+      '<form method="dialog" class="fb-form">' +
+      '<div class="fb-head"><h2 id="fb-title">Send feedback</h2><button type="submit" value="cancel" class="fb-x" aria-label="Close">×</button></div>' +
+      '<fieldset class="fb-kinds"><legend>What is it about?</legend>' +
+      KINDS.map(([v, t, d], i) => '<label><input type="radio" name="fb-kind" value="' + v + '"' + (i ? '' : ' checked') + '><span><b>' + esc(t) + '</b><small>' + esc(d) + '</small></span></label>').join('') +
+      '</fieldset>' +
+      '<label class="fb-l" for="fb-msg">Your feedback</label>' +
+      '<textarea id="fb-msg" rows="5" required placeholder="For example: in the percentages topic, the second worked question skips how 0.8 × 1.25 = 1 was found."></textarea>' +
+      '<label class="fb-where"><input type="checkbox" id="fb-incl" checked> <span>Include where I am: <b class="fb-place"></b></span></label>' +
+      '<div class="fb-actions"><button type="button" class="fb-gh">Open on GitHub</button><button type="button" class="fb-copy">Copy text</button></div>' +
+      '<p class="fb-note">"Open on GitHub" fills in a new public issue on this site\'s repository in a new tab. You can edit it there, and it\'s posted only when you press Submit. It needs a free GitHub account. No account? Copy the text and send it however you like.</p>' +
+      '</form>';
+    document.body.appendChild(dlg);
+    dlg.querySelector('.fb-gh').addEventListener('click', () => send('github'));
+    dlg.querySelector('.fb-copy').addEventListener('click', () => send('copy'));
+  };
+  let sec = null;
+  const report = () => {
+    const kind = KINDS.find(k => k[0] === (dlg.querySelector('input[name=fb-kind]:checked') || {}).value) || KINDS[0];
+    const msg = dlg.querySelector('#fb-msg').value.trim();
+    const incl = dlg.querySelector('#fb-incl').checked;
+    const title = '[Feedback] ' + kind[1] + ': ' + (msg.split('\n')[0].slice(0, 70) || pageTitle());
+    const body = '**Kind:** ' + kind[1] + '\n' +
+      (incl ? '**Page:** ' + pageTitle() + ' (' + linkTo(sec) + ')\n' + (sec ? '**Section:** ' + headOf(sec) + '\n' : '') : '') +
+      '\n' + msg + '\n\n---\nSent from the feedback form on the site.';
+    return { title, body, msg };
+  };
+  async function send(how) {
+    const r = report(), btn = dlg.querySelector(how === 'github' ? '.fb-gh' : '.fb-copy');
+    if (!r.msg) { dlg.querySelector('#fb-msg').focus(); dlg.querySelector('.fb-note').textContent = 'Write your feedback first.'; return; }
+    if (how === 'github') { openIssue(r.title, r.body, 'feedback'); btn.textContent = 'Opened in a new tab'; }
+    else btn.textContent = (await copy(r.title + '\n\n' + r.body)) ? 'Copied' : 'Couldn\'t copy';
+    setTimeout(() => { btn.textContent = how === 'github' ? 'Open on GitHub' : 'Copy text'; }, 2500);
+  }
+  window.AptFeedback = {
+    open(opts) {
+      if (!dlg) build();
+      opts = opts || {};
+      sec = opts.section || current();
+      dlg.querySelector('.fb-place').textContent = pageTitle() + (sec ? ', ' + headOf(sec) : '');
+      if (opts.kind) { const r = dlg.querySelector('input[name=fb-kind][value=' + opts.kind + ']'); if (r) r.checked = true; }
+      if (opts.text != null) dlg.querySelector('#fb-msg').value = opts.text;
+      if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+      dlg.querySelector('#fb-msg').focus();
+    }
+  };
+  document.querySelectorAll('a.feedback').forEach(a => a.addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;   // let "open in new tab" go straight to GitHub
+    e.preventDefault(); window.AptFeedback.open();
+  }));
+}
