@@ -17,6 +17,13 @@ A free, static study site for the aptitude sections of **GATE (General Aptitude)
 
 Each topic ends with **From past papers**: real questions from GATE General Aptitude (CSE and DA papers, 2014–2026) and CAT, with the answer from the official key, a worked solution and a link to the original question. The full lessons show the same questions as a "Past-paper questions" part.
 
+**Ask about this**: every topic and every lesson part has an *Ask about this* button. It opens a side panel with the topic, a few starter questions and a box for your own question.
+
+- In desktop Chrome 148 or newer, on a computer that can run Chrome's built-in model (Gemini Nano, through the [Prompt API](https://developer.chrome.com/docs/ai/prompt-api)), **Ask here** answers on the page. The site ships no model: Chrome downloads and manages it, once. The model is loaded only when you press Ask here, keeps the conversation for that topic, and is released after 3 idle minutes, when you switch topics or when you leave the page, so it uses no memory while you are just reading. Small models explain ideas well but can get arithmetic wrong, and the panel says so.
+- Everywhere else (and whenever you prefer), **Open in Claude** or **Open in ChatGPT** opens that site in a new window placed beside this one, with the topic, a short part of the notes and your question already filled in.
+
+The code is `assets/ask.js` (loaded after `app.js` on the four topic pages and every lesson); the settings (idle minutes, how much of the notes is sent) are at its top.
+
 `index.html` is a syllabus map: every topic against every exam, filterable, with "revised" ticks saved in the browser (localStorage).
 
 Interactive bits: unit-digit finder, SI vs CI chart, alligation calculator, two-dice probability grid, clock-angle tool, day-of-week (odd days) calculator, shape transformation demo.
