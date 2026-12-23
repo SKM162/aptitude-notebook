@@ -79,6 +79,7 @@ After adding, renaming or moving topics or lessons, rebuild:
 python3 tools/build_path.py    # study order: edit data/path.json first; reorders the topic pages, writes path.html and assets/path.js
 python3 tools/build_pyq.py     # past-paper questions: edit data/pyq.json first; writes assets/pyq.js
 python3 tools/build_index.py   # home-page map and lesson links
+python3 tools/bump_assets.py   # last: versions the CSS and JS links so browsers fetch the new files
 ```
 
 A new topic must be added to `data/path.json` (with its `needs`), or `build_path.py` stops with an error. To add a past-paper question, add an entry to `data/pyq.json` with the topic id; the format is described at the top of `tools/build_pyq.py`.
