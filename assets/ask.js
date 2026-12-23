@@ -5,7 +5,7 @@
      so it takes no memory while you're just reading.
    - Everywhere else, the question (with the topic and a short part of your notes) opens in Claude or
      ChatGPT in a new window placed beside this one.
-   Load after app.js. */
+   Load after app.js. It shares window.AptAsk, which the "Stuck?" button (doubt.js) uses. */
 (() => {
   const IDLE_MIN = 3;                     // release the on-device model after this many idle minutes
   const NOTES_ON_DEVICE = 3000;           // characters of notes given to the on-device model
@@ -62,6 +62,7 @@
     const p = document.createElement('p'); p.className = 'ask-row'; p.appendChild(makeBtn(sec)); h.after(p);
   });
   if (!document.querySelector('.ask-btn')) return;
+  const hist = {};                        // questions and answers asked on this page, per topic, for doubt reports
 
   /* ---------- panel ---------- */
   let panel, log, qbox, note, hereBtn, stopBtn, cur = null, opener = null;
@@ -84,7 +85,8 @@
       '<button type="button" class="ask-stop" hidden>Stop</button>' +
       '<button type="button" class="ask-out" data-site="claude">Open in Claude</button>' +
       '<button type="button" class="ask-out" data-site="chatgpt">Open in ChatGPT</button>' +
-      '</div><p class="ask-note"></p></div>';
+      '</div><p class="ask-note"></p>' +
+      '<p class="ask-gap" hidden><button type="button">Notes didn\'t cover this? Report what\'s missing</button></p></div>';
     document.body.appendChild(panel);
     log = panel.querySelector('.ask-log'); qbox = panel.querySelector('#ask-q'); note = panel.querySelector('.ask-note');
     hereBtn = panel.querySelector('.ask-here'); stopBtn = panel.querySelector('.ask-stop');
@@ -100,9 +102,18 @@
     hereBtn.addEventListener('click', askHere);
     stopBtn.addEventListener('click', () => { if (abort) abort.abort(); });
     panel.querySelectorAll('.ask-out').forEach(b => b.addEventListener('click', () => openSite(b.dataset.site)));
+    const gap = panel.querySelector('.ask-gap');
+    if (window.AptDoubt) {
+      gap.hidden = false;
+      gap.querySelector('button').addEventListener('click', () => {
+        const sec = cur && cur.sec, q = qbox.value.trim();
+        close(); window.AptDoubt.report(sec, { text: q });
+      });
+    }
   };
 
-  function open(sec, btn) {
+  // opts.question fills the box; opts.autoAsk asks Chrome's model straight away when it is ready to use.
+  function open(sec, btn, opts) {
     if (!panel) build();
     const key = (page || '') + '#' + sec.id;
     if (!cur || cur.key !== key) {
@@ -115,9 +126,10 @@
     opener = btn;
     panel.querySelector('#ask-title').textContent = cur.title;
     panel.querySelector('.ask-where').textContent = cur.where;
+    if (opts && opts.question) qbox.value = opts.question;
     panel.hidden = false;
     document.body.classList.add('ask-open');
-    checkModel();
+    checkModel().then(() => { if (opts && opts.autoAsk && ['available', 'loaded'].includes(state)) askHere(); });
     qbox.focus();
   }
   function close() {
@@ -263,6 +275,7 @@
       if (frame) cancelAnimationFrame(frame);
       draw();
       if (!text.trim()) ans.innerHTML = '<p class="ask-wait">No answer came back. Try asking in other words, or open Claude or ChatGPT.</p>';
+      else (hist[key] = hist[key] || []).push({ q, a: text });
       qbox.value = '';
     } catch (e) {
       const name = e && e.name;
@@ -286,4 +299,9 @@
       }
     }
   }
+
+  window.AptAsk = {
+    open, titleOf, notesOf, area, LANG, availability,
+    history: sec => (hist[(page || '') + '#' + sec.id] || []).slice()
+  };
 })();

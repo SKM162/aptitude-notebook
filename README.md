@@ -26,6 +26,13 @@ Each topic ends with **From past papers**: real questions from GATE General Apti
 
 The code is `assets/ask.js` (loaded after `app.js` on the four topic pages and every lesson); the settings (idle minutes, how much of the notes is sent) are at its top.
 
+**Stuck?**: a floating button on the four topic pages and every lesson. The reader picks the part they're stuck on, the kind of problem (a step, a rule, more examples, a missing question type, the notes don't cover it, something looks wrong) and writes what's unclear. Then:
+
+- **Explain it to me** opens the Ask panel on that part with the doubt as the question, and asks Chrome's built-in model at once when it's ready (otherwise the same Claude or ChatGPT buttons as Ask).
+- **Report what's missing** drafts a short report for this repo: the part and its link, the reader's words and the questions they asked in the Ask panel on that part. When Chrome's built-in model is ready, it adds what the notes are missing and a suggested addition (marked as drafted by the model). The reader edits it and sends it as a pre-filled GitHub issue, the same way as **Send feedback**, or copies it.
+
+The Ask panel also has a "Notes didn't cover this? Report what's missing" link that opens the same report. The code is `assets/doubt.js` (loaded after `ask.js`); it uses `window.AptAsk` from `ask.js` and `window.AptReport` from `app.js`.
+
 `index.html` is a syllabus map: every topic against every exam, filterable, with "revised" ticks saved in the browser (localStorage).
 
 Interactive bits: unit-digit finder, SI vs CI chart, alligation calculator, two-dice probability grid, clock-angle tool, day-of-week (odd days) calculator, shape transformation demo.
@@ -72,6 +79,7 @@ After adding, renaming or moving topics or lessons, rebuild:
 python3 tools/build_path.py    # study order: edit data/path.json first; reorders the topic pages, writes path.html and assets/path.js
 python3 tools/build_pyq.py     # past-paper questions: edit data/pyq.json first; writes assets/pyq.js
 python3 tools/build_index.py   # home-page map and lesson links
+python3 tools/bump_assets.py   # last: versions the CSS and JS links so browsers fetch the new files
 ```
 
 A new topic must be added to `data/path.json` (with its `needs`), or `build_path.py` stops with an error. To add a past-paper question, add an entry to `data/pyq.json` with the topic id; the format is described at the top of `tools/build_pyq.py`.

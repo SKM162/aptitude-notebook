@@ -343,3 +343,22 @@ p.ask-row{margin:-4px 0 14px}
   .ask-form{max-height:none}
 }
 @media print{.ask-btn,.ask-row,.ask-panel{display:none!important}}
+
+/* ---------- "Stuck?" button (doubt.js) ---------- */
+.doubt-fab{position:fixed;z-index:25;right:18px;bottom:18px;display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 18px 0 14px;border-radius:99px;border:2px solid var(--ink);background:var(--red);color:light-dark(#fff,#13171e);font:700 16px "Atkinson Hyperlegible",sans-serif;box-shadow:0 6px 20px rgb(0 0 0/.22);cursor:pointer}
+.doubt-fab:hover{filter:brightness(1.08)}
+.doubt-fab:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+body.ask-open .doubt-fab{display:none}
+.doubt select{width:100%;font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin-bottom:12px}
+.dbt-kinds{border:0;padding:0;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:6px}
+.dbt-kinds legend{font-size:14px;font-weight:700;color:var(--soft);margin-bottom:6px;padding:0}
+.dbt-kinds label{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 12px;border:1px solid var(--line);border-radius:99px;background:var(--bg);font-size:14.5px;cursor:pointer}
+.dbt-kinds label:has(input:checked){border-color:var(--blue);background:var(--blue-wash);color:var(--blue)}
+.dbt-kinds input{accent-color:var(--blue);margin:0}
+.dbt-status{font-size:14.5px;color:var(--soft);margin:0 0 10px}
+.doubt #dbt-out{min-height:220px;font-size:15px}
+.doubt [hidden]{display:none!important}
+.ask-gap{margin:8px 0 0}
+.ask-gap button{background:none;border:0;padding:6px 0;min-height:40px;font:700 14.5px "Atkinson Hyperlegible",sans-serif;color:var(--red);text-decoration:underline;cursor:pointer}
+@media (max-width:700px){.doubt-fab{right:12px;bottom:12px}}
+@media print{.doubt-fab,dialog.doubt{display:none!important}}
