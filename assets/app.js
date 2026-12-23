@@ -7,6 +7,60 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   window.AptStore = { load, save, KEY };
 
+  /* ---------- learning path: "before this" links ---------- */
+  const PATH = (window.APT_PATH && window.APT_PATH.topics) || {};
+  const rel = document.body.dataset.page === 'learn' ? '../' : '';
+  const here = document.body.dataset.page;
+  const tlink = id => {
+    const t = PATH[id]; if (!t) return esc(id);
+    return '<a href="' + (t.page === here ? '' : rel + t.page + '.html') + '#' + id + '">' + esc(t.title) + '</a>';
+  };
+  document.querySelectorAll('section.topic').forEach(sec => {
+    const t = PATH[sec.id]; if (!t) return;
+    const p = document.createElement('p');
+    p.className = 'path-line';
+    p.innerHTML = '<a class="stage" href="' + rel + 'path.html#track-' + t.page + '">Stage ' + t.stage + ': ' + esc(t.stageTitle) + '</a>' +
+      (t.needs.length ? ' <span>Before this: ' + t.needs.map(tlink).join(', ') + '</span>' : ' <span>No prerequisites</span>') +
+      (t.next ? ' <span>Next: ' + tlink(t.next) + '</span>' : '');
+    sec.querySelector('h2').after(p);
+  });
+  if (here === 'path') {
+    const d = load();
+    document.querySelectorAll('[data-topic]').forEach(li => li.classList.toggle('done', d.has(li.dataset.topic)));
+  }
+
+  /* ---------- past-paper questions ---------- */
+  const PYQ = window.APT_PYQ || {};
+  const pyqHTML = list => list.map(q => {
+    let ans = q.ans;
+    const m = /^[A-D]$/.test(q.ans) && q.opts.find(o => o.startsWith('(' + q.ans + ')'));
+    if (m) ans = m;
+    return '<div class="pyq-q"><p class="pyq-src"><span class="ex-' + esc(q.exam.toLowerCase()) + '">' + esc(q.src) + '</span></p>' + q.q +
+      (q.fig ? '<p class="pyq-fig">The original question has a figure. ' + q.fig + ' <a href="' + esc(q.url) + '" target="_blank" rel="noopener">See it with the question</a>.</p>' : '') +
+      (q.opts.length ? '<ul class="pyq-opts">' + q.opts.map(o => '<li>' + o + '</li>').join('') + '</ul>' : '<p class="pyq-num">Type the answer (no options).</p>') +
+      '<details class="ex"><summary><span>Answer and working</span></summary><div class="sol"><p><b>Answer: ' + ans + '</b></p>' + q.sol +
+      (q.rem ? '<p class="pyq-rem">' + q.rem + '</p>' : '') +
+      '<p class="pyq-link"><a href="' + esc(q.url) + '" target="_blank" rel="noopener">Original question</a></p></div></details></div>';
+  }).join('');
+  const pyqIntro = n => '<p class="pyq-intro">' + n + ' real question' + (n > 1 ? 's' : '') + ' from past GATE (General Aptitude, CSE and DA papers) and CAT papers, newest first. Every answer was checked against the official key and worked through again.</p>';
+  document.querySelectorAll('section.topic').forEach(sec => {
+    const list = PYQ[sec.id]; if (!list || !list.length) return;
+    const d = document.createElement('details');
+    d.className = 'pyq';
+    d.innerHTML = '<summary><span>From past papers · ' + list.length + ' question' + (list.length > 1 ? 's' : '') + '</span></summary>' + pyqIntro(list.length) + pyqHTML(list);
+    sec.appendChild(d);
+  });
+  {
+    const ls = document.body.dataset.lesson, wrap = document.getElementById('wrap');
+    const list = ls && PYQ[ls];
+    if (list && list.length && wrap) {
+      const s = document.createElement('section');
+      s.className = 'part'; s.id = 'past-papers';
+      s.innerHTML = '<h2>Past-paper questions</h2>' + pyqIntro(list.length) + '<p>Try each one on paper before you open the answer.</p>' + pyqHTML(list);
+      wrap.before(s);
+    }
+  }
+
   /* ---------- math ---------- */
   const renderMath = () => {
     if (window.renderMathInElement) {
@@ -43,6 +97,13 @@
         save(done); paintToc();
       });
       head.appendChild(lab);
+      const L = window.APT_LESSONS && window.APT_LESSONS[t.id];
+      if (L) {
+        const a = document.createElement('a');
+        a.className = 'learn'; a.href = L.href;
+        a.textContent = 'Learn it step by step';
+        head.insertBefore(a, lab);
+      }
       if (t.dataset.exams) {
         const ex = document.createElement('div');
         ex.className = 'exams';
@@ -85,6 +146,29 @@
       tocList.querySelectorAll('li').forEach((li, i) => li.hidden = topics[i].hidden);
       if (empty) empty.style.display = shown ? 'none' : 'block';
     });
+  }
+
+  /* ---------- lesson pages ---------- */
+  const parts = [...document.querySelectorAll('section.part')];
+  const lesson = document.body.dataset.lesson;
+  if (lesson && parts.length && tocList) {
+    const ptitle = p => { const h = p.querySelector('h2').cloneNode(true); h.querySelectorAll('.n').forEach(x => x.remove()); return h.textContent.trim(); };
+    tocList.innerHTML = parts.map(p => '<li><a href="#' + p.id + '" data-id="' + p.id + '"><span>' + esc(ptitle(p)) + '</span></a></li>').join('');
+    const lspy = new IntersectionObserver(es => {
+      es.forEach(e => { if (e.isIntersecting) tocList.querySelectorAll('a').forEach(a => a.classList.toggle('on', a.dataset.id === e.target.id)); });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    parts.forEach(p => lspy.observe(p));
+    const key = 'learn#' + lesson;
+    const paintL = () => {
+      const d = load(), ok = d.has(key);
+      const pr = document.getElementById('toc-prog');
+      if (pr) pr.innerHTML = ok ? '<span class="ok">✓ Lesson completed</span>' : parts.length + ' parts in this lesson';
+      document.querySelectorAll('.lesson-done input').forEach(i => i.checked = ok);
+    };
+    document.querySelectorAll('.lesson-done input').forEach(i => i.addEventListener('change', () => {
+      const d = load(); i.checked ? d.add(key) : d.delete(key); save(d); paintL();
+    }));
+    paintL();
   }
 
   /* ---------- widgets ---------- */
@@ -236,5 +320,98 @@
       paint();
     });
     paint();
+  }
+
+  // Percentage change explorer
+  if ($('w-pchange')) {
+    const A = $('pc-old'), B = $('pc-new'), o = $('pc-out');
+    const run = () => {
+      const a = +A.value, b = +B.value;
+      if (!a) { o.innerHTML = '—<small>enter a non-zero starting value</small>'; return; }
+      const ch = (b - a) / a * 100, m = b / a;
+      o.innerHTML = (ch >= 0 ? '+' : '') + fmt(ch, 2) + '%<small>change = (' + fmt(b) + ' − ' + fmt(a) + ') ÷ ' + fmt(a) + ' × 100 · multiplier ×' + fmt(m, 4) + ' · going back needs ' + (ch >= 0 ? '−' : '+') + fmt(Math.abs((a - b) / b * 100), 2) + '%</small>';
+    };
+    [A, B].forEach(i => i.addEventListener('input', run)); run();
+  }
+
+  // Successive percentage changes
+  if ($('w-succ')) {
+    const A = $('sc-a'), B = $('sc-b'), o = $('sc-out');
+    const run = () => {
+      const a = +A.value || 0, b = +B.value || 0, net = a + b + a * b / 100;
+      o.innerHTML = (net >= 0 ? '+' : '') + fmt(net, 2) + '%<small>' + a + ' + ' + b + ' + (' + a + ' × ' + b + ')/100 = ' + fmt(net, 2) + ' · multipliers ' + fmt(1 + a / 100, 4) + ' × ' + fmt(1 + b / 100, 4) + ' = ' + fmt((1 + a / 100) * (1 + b / 100), 4) + '</small>';
+    };
+    [A, B].forEach(i => i.addEventListener('input', run)); run();
+  }
+
+  // Divide an amount in a ratio
+  if ($('w-ratio')) {
+    const R = $('rt-r'), T = $('rt-t'), o = $('rt-out');
+    const run = () => {
+      const parts = R.value.split(/[:,\s]+/).map(Number).filter(x => x > 0), t = +T.value || 0;
+      if (parts.length < 2) { o.innerHTML = '—<small>type a ratio like 2:3:5</small>'; return; }
+      const sum = parts.reduce((x, y) => x + y, 0), one = t / sum;
+      o.innerHTML = parts.map(p => fmt(p * one)).join(' : ') + '<small>' + sum + ' parts in all → 1 part = ' + fmt(t) + ' ÷ ' + sum + ' = ' + fmt(one) + '</small>';
+    };
+    [R, T].forEach(i => i.addEventListener('input', run)); run();
+  }
+
+  // CP → MP → SP chain
+  if ($('w-chain')) {
+    const C = $('ch-cp'), M = $('ch-m'), D = $('ch-d'), o = $('ch-out');
+    const run = () => {
+      const cp = +C.value || 0, m = +M.value || 0, d = +D.value || 0;
+      $('ch-mv').textContent = m + '%'; $('ch-dv').textContent = d + '%';
+      const mp = cp * (1 + m / 100), sp = mp * (1 - d / 100), pr = cp ? (sp - cp) / cp * 100 : 0;
+      o.innerHTML = '<div class="wrow"><div class="out">₹' + fmt(mp) + '<small>marked price</small></div><div class="out">₹' + fmt(sp) + '<small>selling price</small></div><div class="out" style="color:' + (pr >= 0 ? 'var(--green)' : 'var(--red)') + '">' + (pr >= 0 ? '+' : '') + fmt(pr, 2) + '%<small>' + (pr >= 0 ? 'profit' : 'loss') + ' on CP = ' + m + ' − ' + d + ' − ' + m + '×' + d + '/100</small></div></div>';
+    };
+    [C, M, D].forEach(i => i.addEventListener('input', run)); run();
+  }
+
+  // Factor explorer
+  if ($('w-factors')) {
+    const N = $('fx-n'), o = $('fx-out');
+    const run = () => {
+      let n = Math.floor(+N.value);
+      if (!(n >= 2 && n <= 1e9)) { o.innerHTML = '—<small>enter a whole number from 2 to 1,000,000,000</small>'; return; }
+      const f = []; let m = n;
+      for (let p = 2; p * p <= m; p++) { let e = 0; while (m % p === 0) { m /= p; e++; } if (e) f.push([p, e]); }
+      if (m > 1) f.push([m, 1]);
+      const tot = f.reduce((a, [, e]) => a * (e + 1), 1);
+      const odd = f.filter(([p]) => p !== 2).reduce((a, [, e]) => a * (e + 1), 1);
+      const sq = f.reduce((a, [, e]) => a * (Math.floor(e / 2) + 1), 1);
+      const sum = f.reduce((a, [p, e]) => a * (Math.pow(p, e + 1) - 1) / (p - 1), 1);
+      const fac = f.map(([p, e]) => p + (e > 1 ? '<sup>' + e + '</sup>' : '')).join(' × ');
+      o.innerHTML = '<div class="out">' + fmt(n, 0) + ' = ' + fac + '<small>' + (tot === 2 ? 'prime' : 'composite') + '</small></div>' +
+        '<div class="wrow" style="margin-top:10px"><div class="out">' + tot + '<small>factors: ' + f.map(([, e]) => '(' + e + '+1)').join('') + '</small></div>' +
+        '<div class="out">' + odd + ' / ' + (tot - odd) + '<small>odd / even factors</small></div>' +
+        '<div class="out">' + sq + '<small>perfect-square factors</small></div>' +
+        '<div class="out">' + fmt(sum, 0) + '<small>sum of factors</small></div></div>';
+    };
+    N.addEventListener('input', run); run();
+  }
+
+  // Remainder of a^b mod m, with the cycle
+  if ($('w-powmod')) {
+    const A = $('pm-a'), B = $('pm-b'), M = $('pm-m'), o = $('pm-out');
+    const run = () => {
+      const a = Math.floor(+A.value), b = Math.floor(+B.value), m = Math.floor(+M.value);
+      if (!(m >= 2 && m <= 10000 && b >= 0 && b <= 1e9)) { o.innerHTML = '—<small>divisor 2–10,000, power 0–1,000,000,000</small>'; return; }
+      const base = ((a % m) + m) % m, seen = new Map(), seq = [];
+      let x = 1, k = 0, r;
+      while (k <= b) {
+        if (k > 0) { if (seen.has(x)) break; seen.set(x, k); seq.push(x); }
+        if (k === b) { r = x; break; }
+        x = (x * base) % m; k++;
+      }
+      if (r === undefined) {
+        const start = seen.get(x), len = seq.length - start + 1;
+        r = seq[start - 1 + ((b - start) % len)];
+      }
+      const shown = seq.slice(0, 12).join(', ') + (seq.length > 12 ? ', …' : '');
+      const neg = base > m / 2 ? ' (' + a + ' ≡ ' + (base - m) + ' mod ' + m + ')' : '';
+      o.innerHTML = r + '<small>' + a + '<sup>' + b + '</sup> mod ' + m + ' = ' + r + neg + ' · powers cycle: ' + shown + '</small>';
+    };
+    [A, B, M].forEach(i => i.addEventListener('input', run)); run();
   }
 }

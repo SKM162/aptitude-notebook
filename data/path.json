@@ -1,0 +1,96 @@
+{
+ "note": "Learning path. Topics are listed in study order inside each track. 'needs' lists the topics whose ideas a topic uses; every topic in 'needs' appears earlier in the path. Edit this file, then run: python3 tools/build_path.py",
+ "tracks": [
+  {"page": "quant", "title": "Quantitative aptitude", "stages": [
+   {"title": "Calculation toolkit", "why": "Order of operations, squares, the basic identities, exponent rules and solving simple equations. Every later topic uses these.", "topics": [
+    {"id": "simplification", "needs": []},
+    {"id": "powers-logs", "needs": ["simplification"]}]},
+   {"title": "Numbers", "why": "Primes, factors and remainders, then HCF and LCM, which ratio, time and work and speed questions all reuse.", "topics": [
+    {"id": "number-system", "needs": ["simplification", "powers-logs"]},
+    {"id": "hcf-lcm", "needs": ["number-system"]}]},
+   {"title": "Percentages and money", "why": "One idea, the multiplier, applied to prices and then to interest.", "topics": [
+    {"id": "percentages", "needs": ["simplification"]},
+    {"id": "profit-loss", "needs": ["percentages"]},
+    {"id": "interest", "needs": ["percentages", "powers-logs"]}]},
+   {"title": "Ratio and averages", "why": "Thinking in parts and in totals. Mixtures and ages are ratio and average questions in disguise.", "topics": [
+    {"id": "ratio", "needs": ["hcf-lcm", "simplification"]},
+    {"id": "averages", "needs": ["ratio"]},
+    {"id": "mixtures", "needs": ["averages", "ratio"]},
+    {"id": "ages", "needs": ["ratio", "simplification"]}]},
+   {"title": "Rates", "why": "Work per day and distance per hour: the LCM and ratio tools applied to time.", "topics": [
+    {"id": "time-work", "needs": ["hcf-lcm", "ratio"]},
+    {"id": "tsd", "needs": ["ratio", "averages", "hcf-lcm"]}]},
+   {"title": "Sequences and algebra", "why": "Progressions first, because the algebra sheet's AM–GM–HM inequality uses the means defined there.", "topics": [
+    {"id": "series", "needs": ["simplification"]},
+    {"id": "algebra", "needs": ["series", "simplification"]}]},
+   {"title": "Counting and chance", "why": "Counting arrangements, then probability built on those counts, then the statistics GATE asks.", "topics": [
+    {"id": "pnc", "needs": ["number-system"]},
+    {"id": "probability", "needs": ["pnc"]},
+    {"id": "statistics", "needs": ["averages", "powers-logs"]}]},
+   {"title": "Geometry", "why": "Shapes and angles, then areas and volumes, then coordinates and trigonometry.", "topics": [
+    {"id": "geometry", "needs": ["simplification"]},
+    {"id": "mensuration", "needs": ["geometry"]},
+    {"id": "coord-trig", "needs": ["geometry", "algebra"]}]}
+  ]},
+  {"page": "reasoning", "title": "Reasoning and spatial aptitude", "stages": [
+   {"title": "Words and letters", "why": "Relationships between words, then letter positions, then letter series built on those positions.", "topics": [
+    {"id": "analogy", "needs": []},
+    {"id": "coding", "needs": []},
+    {"id": "letter-series", "needs": ["coding", "series"]}]},
+   {"title": "Order and arrangement", "why": "Ranks and directions first, because seating and puzzles are built from left/right, ranks and turns.", "topics": [
+    {"id": "ranking", "needs": []},
+    {"id": "directions", "needs": []},
+    {"id": "blood", "needs": []},
+    {"id": "seating", "needs": ["ranking", "directions"]},
+    {"id": "puzzles", "needs": ["seating"]},
+    {"id": "input-output", "needs": []}]},
+   {"title": "Logic", "why": "Inequalities and sets first; syllogisms are solved by drawing the same circles as Venn diagrams.", "topics": [
+    {"id": "inequality", "needs": []},
+    {"id": "venn", "needs": []},
+    {"id": "syllogism", "needs": ["venn"]},
+    {"id": "critical", "needs": []}]},
+   {"title": "Numbers in reasoning", "why": "Short puzzles that reuse quant ideas: counting, relative speed and remainders.", "topics": [
+    {"id": "numerical-reasoning", "needs": ["pnc", "simplification"]},
+    {"id": "clocks", "needs": ["tsd"]},
+    {"id": "calendars", "needs": ["number-system"]}]},
+   {"title": "Spatial", "why": "Moving a shape, then reading a cube, then folding paper.", "topics": [
+    {"id": "transformations", "needs": []},
+    {"id": "cubes-dice", "needs": []},
+    {"id": "paper-folding", "needs": ["transformations", "series"]}]}
+  ]},
+  {"page": "verbal", "title": "Verbal ability", "stages": [
+   {"title": "Grammar", "why": "Verb forms first, then agreement, the small words, and finally spotting errors with all the rules together.", "topics": [
+    {"id": "tenses", "needs": []},
+    {"id": "sv-agreement", "needs": ["tenses"]},
+    {"id": "articles", "needs": []},
+    {"id": "prepositions", "needs": []},
+    {"id": "parts-of-speech", "needs": ["prepositions"]},
+    {"id": "error-spotting", "needs": ["tenses", "sv-agreement", "articles", "prepositions", "parts-of-speech"]}]},
+   {"title": "Words", "why": "Meanings, then fixed phrases, then choosing words in context.", "topics": [
+    {"id": "vocabulary", "needs": []},
+    {"id": "idioms", "needs": ["vocabulary"]},
+    {"id": "cloze", "needs": ["vocabulary", "error-spotting"]}]},
+   {"title": "Passages", "why": "Reading for the main point, which summaries and para jumbles both depend on.", "topics": [
+    {"id": "reading", "needs": []},
+    {"id": "para-summary", "needs": ["reading"]},
+    {"id": "para-jumbles", "needs": ["reading"]}]}
+  ]},
+  {"page": "di", "title": "Data interpretation and sufficiency", "stages": [
+   {"title": "Reading data", "why": "Start after the quant stages up to Ratio and averages: every chart question is a percentage, ratio or average.", "topics": [
+    {"id": "di-core", "needs": ["percentages", "ratio", "averages", "interest"]},
+    {"id": "tables", "needs": ["di-core"]},
+    {"id": "bar", "needs": ["di-core"]},
+    {"id": "line", "needs": ["di-core"]},
+    {"id": "pie", "needs": ["di-core"]},
+    {"id": "caselet", "needs": ["tables", "ratio"]}]},
+   {"title": "GATE extras and sufficiency", "why": "Function graphs and maps need logs and coordinates; data sufficiency needs algebra and number properties.", "topics": [
+    {"id": "plots-maps", "needs": ["powers-logs", "coord-trig"]},
+    {"id": "data-sufficiency", "needs": ["algebra", "number-system"]}]}
+  ]}
+ ],
+ "plan": [
+  "Quant: go through the stages in order. Each stage only uses earlier ones.",
+  "Reasoning and verbal: start alongside quant stage 1, one topic a day. The few reasoning topics that reuse quant (letter series, numerical reasoning, clocks, calendars, paper folding) list the quant topic they need.",
+  "Data interpretation: start once you have finished quant stage 4 (Ratio and averages)."
+ ]
+}

@@ -13,7 +13,7 @@
 <body data-page="quant">
 <header class="top"><div class="top-in">
   <a class="brand" href="index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="2" width="22" height="22" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M7 13.5l4 4 8-9" fill="none" stroke="#c8243a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Aptitude Notebook</a>
-  <nav class="nav" aria-label="Sections"><a href="index.html">Syllabus map</a><a href="quant.html" aria-current="page">Quantitative</a><a href="reasoning.html">Reasoning &amp; spatial</a><a href="verbal.html">Verbal</a><a href="di.html">Data interpretation</a></nav>
+  <nav class="nav" aria-label="Sections"><a href="index.html">Syllabus map</a><a href="path.html">Learning path</a><a href="quant.html" aria-current="page">Quantitative</a><a href="reasoning.html">Reasoning &amp; spatial</a><a href="verbal.html">Verbal</a><a href="di.html">Data interpretation</a></nav>
 </div></header>
 
 <div class="wrap">
@@ -28,71 +28,6 @@
 <p class="lede">Every arithmetic, algebra, geometry and modern-maths topic that shows up in GATE GA, campus placement tests, bank and SSC exams and CAT. Each topic has the formula sheet, the shortcuts that save time, a picture of the idea and a worked question.</p>
 <p class="empty" id="empty">Nothing on this page matches that search. Try a shorter word, like "speed" or "ratio".</p>
 
-<!-- ================= NUMBER SYSTEM ================= -->
-<section class="topic" id="number-system" data-exams="GATE,Placements,Bank,SSC,CAT">
-<h2>Number system</h2>
-<p>Classify numbers, test divisibility, count factors and find remainders and unit digits without long division.</p>
-<ul class="fs">
-  <li>Natural \(\subset\) Whole \(\subset\) Integers \(\subset\) Rationals \(\subset\) Reals. \(\sqrt2,\ \pi,\ e\) are irrational.</li>
-  <li>Primes below 100: 25 of them. 2 is the only even prime; 1 is neither prime nor composite.</li>
-  <li class="key">If \(N = p^a q^b r^c\) then number of factors \(= (a+1)(b+1)(c+1)\)</li>
-  <li>Sum of factors \(= \dfrac{p^{a+1}-1}{p-1}\cdot\dfrac{q^{b+1}-1}{q-1}\cdots\)</li>
-  <li class="key">Trailing zeros in \(n! = \lfloor n/5\rfloor + \lfloor n/25\rfloor + \lfloor n/125\rfloor + \dots\)</li>
-  <li>Highest power of prime \(p\) in \(n!\) \(= \lfloor n/p\rfloor + \lfloor n/p^2\rfloor + \dots\)</li>
-  <li>Remainder rule: \((a\times b)\bmod n = \big[(a\bmod n)(b\bmod n)\big]\bmod n\); same for \(+\) and \(-\).</li>
-  <li>Fermat: if \(p\) is prime and \(p\nmid a\), \(a^{p-1}\equiv 1 \pmod p\).</li>
-</ul>
-<h3>Divisibility rules</h3>
-<div class="scroll"><table class="stack">
-<thead><tr><th>By</th><th>Rule</th><th>Example</th></tr></thead>
-<tbody>
-<tr><td>2, 4, 8</td><td>Last 1, 2, 3 digits divisible by 2, 4, 8</td><td>7,136 → 136 ÷ 8 = 17 ✓</td></tr>
-<tr><td>3, 9</td><td>Digit sum divisible by 3 or 9</td><td>4,527 → 18 ✓ both</td></tr>
-<tr><td>5, 10</td><td>Ends in 0/5, or in 0</td><td>—</td></tr>
-<tr><td>6, 12, 15…</td><td>Split into co-prime factors and test each (6 = 2×3, 12 = 3×4)</td><td>12 needs 3 and 4, not 2 and 6</td></tr>
-<tr><td>7</td><td>Double the last digit, subtract from the rest; repeat</td><td>343 → 34 − 6 = 28 ✓</td></tr>
-<tr><td>11</td><td>(Sum of odd-place digits) − (sum of even-place digits) is 0 or a multiple of 11</td><td>9,163 → (3+1) − (6+9) = −11 ✓</td></tr>
-<tr><td>7, 11, 13</td><td>Alternate sum of 3-digit groups from the right divisible by 7/11/13 (1001 = 7×11×13)</td><td>abcabc is always divisible by all three</td></tr>
-</tbody></table></div>
-
-<h3>Unit digit — cyclicity</h3>
-<div class="scroll"><table>
-<thead><tr><th>Last digit</th><th>Pattern of powers</th><th class="n">Cycle</th></tr></thead>
-<tbody>
-<tr><td>0, 1, 5, 6</td><td>Always itself</td><td class="n">1</td></tr>
-<tr><td>4</td><td>4, 6 (odd power → 4, even → 6)</td><td class="n">2</td></tr>
-<tr><td>9</td><td>9, 1 (odd → 9, even → 1)</td><td class="n">2</td></tr>
-<tr><td>2</td><td>2, 4, 8, 6</td><td class="n">4</td></tr>
-<tr><td>3</td><td>3, 9, 7, 1</td><td class="n">4</td></tr>
-<tr><td>7</td><td>7, 9, 3, 1</td><td class="n">4</td></tr>
-<tr><td>8</td><td>8, 4, 2, 6</td><td class="n">4</td></tr>
-</tbody></table></div>
-<p class="trick">Divide the power by 4 and use the remainder. Remainder 0 means use the <b>4th</b> term of the cycle, not the first.</p>
-<div class="widget" id="w-unit"><h3>Unit digit finder</h3>
-  <div class="wrow"><label>Base \(a\)<input id="ud-a" type="number" value="7" inputmode="numeric"></label><label>Power \(b\)<input id="ud-b" type="number" value="95" min="0" inputmode="numeric"></label></div>
-  <div class="out" id="ud-out" aria-live="polite"></div></div>
-<p class="trap">Negative remainders are allowed and are often faster: \(15 \bmod 8\) can be written as \(-1\), so \(15^{51}\bmod 8 = (-1)^{51} = -1 \equiv 7\).</p>
-<details class="ex"><summary><span>Find the remainder when \(2^{100}\) is divided by 7.</span></summary><div class="sol"><p>\(2^3 = 8 \equiv 1 \pmod 7\). So \(2^{99} = (2^3)^{33} \equiv 1\), and \(2^{100} = 2^{99}\cdot 2 \equiv 2\). <b>Remainder 2.</b></p></div></details>
-<details class="ex"><summary><span>How many factors does 360 have? How many zeros end 100!?</span></summary><div class="sol"><p>\(360 = 2^3\cdot3^2\cdot5\) → \(4\times3\times2 = 24\) factors.<br>Zeros in \(100!\): \(\lfloor100/5\rfloor + \lfloor100/25\rfloor = 20 + 4 = 24\).</p></div></details>
-</section>
-
-<!-- ================= HCF LCM ================= -->
-<section class="topic" id="hcf-lcm" data-exams="Placements,SSC,Bank,CAT">
-<h2>HCF and LCM</h2>
-<p>HCF is the biggest number that divides all of them; LCM is the smallest number all of them divide. Word problems hide them as "largest tile", "bells ring together", "same remainder".</p>
-<ul class="fs">
-  <li class="key">For two numbers: \(\text{HCF}\times\text{LCM} = a\times b\)</li>
-  <li>HCF of fractions \(= \dfrac{\text{HCF of numerators}}{\text{LCM of denominators}}\), LCM of fractions \(= \dfrac{\text{LCM of numerators}}{\text{HCF of denominators}}\)</li>
-  <li>Greatest number dividing \(a, b, c\) leaving the <b>same remainder</b> \(=\) HCF\((b-a,\ c-b,\ c-a)\)</li>
-  <li>Smallest number that leaves remainder \(r\) when divided by \(x, y, z\) \(=\) LCM\((x,y,z) + r\)</li>
-  <li>Smallest number where (divisor − remainder) \(= k\) for every divisor \(=\) LCM \(- k\)</li>
-  <li>Events repeating every \(x, y, z\) minutes happen together every LCM\((x,y,z)\) minutes.</li>
-</ul>
-<p class="trick">Prime-factorise once: HCF takes the <b>lowest</b> power of each common prime, LCM takes the <b>highest</b> power of every prime.</p>
-<details class="ex"><summary><span>Find the greatest number that divides 43, 91 and 183 leaving the same remainder.</span></summary><div class="sol"><p>Differences: 48, 92, 140. HCF(48, 92, 140) = <b>4</b>.</p></div></details>
-<details class="ex"><summary><span>Least number which, divided by 6, 9, 12, leaves remainders 4, 7, 10.</span></summary><div class="sol"><p>Each divisor − remainder = 2. LCM(6, 9, 12) = 36. Answer \(36 - 2 = \) <b>34</b>.</p></div></details>
-</section>
-
 <!-- ================= SIMPLIFICATION ================= -->
 <section class="topic" id="simplification" data-exams="Bank,SSC,Placements">
 <h2>Simplification, squares and fast calculation</h2>
@@ -104,7 +39,9 @@
   <li>Near 50: \((50\pm a)^2 = (25\pm a)\,|\,a^2\) → \(53^2 = 28|09\), \(47^2 = 22|09\)</li>
   <li>Near 100 (base method): \(97\times96\): deficits −3, −4 → \(97-4 = 93\ |\ 3\times4 = 12\) → 9312</li>
   <li>Multiply a 2-digit number by 11: \(ab\times 11 = a\,|\,(a+b)\,|\,b\) → \(72\times11 = 792\) (carry if \(a+b\ge10\))</li>
-  <li>Digit-sum check: digit sum of a product = product of digit sums (mod 9). Quick way to reject wrong options.</li>
+  <li>Digit-sum check: reduce each number to a single digit by adding its digits repeatedly (47 → 11 → 2). For a product, the reduced digit of the answer equals the reduced digit of (product of the reduced digits). Quick way to reject wrong options.</li>
+  <li class="key"><b>Linear equations</b>: do the same thing to both sides until the unknown is alone. \(3x + 7 = 22\) → \(3x = 15\) → \(x = 5\). With a fraction on each side, cross-multiply: \(\frac ab = \frac cd \iff ad = bc\).</li>
+  <li class="key"><b>Two equations, two unknowns</b> (elimination): scale one or both equations so one unknown has the same coefficient, then subtract. \(x + y = 10\) and \(x - y = 4\) → add: \(2x = 14\), \(x = 7\), \(y = 3\). Ratio, ages and averages questions are usually one of these in words.</li>
 </ul>
 <figure>
 <svg viewBox="0 0 520 220" role="img" aria-label="A square of side a plus b split into a squared, two a b rectangles and b squared">
@@ -156,11 +93,79 @@
   <li class="key">\(\log(mn) = \log m + \log n\), \(\log\frac mn = \log m - \log n\), \(\log m^n = n\log m\)</li>
   <li class="key">Change of base: \(\log_a b = \dfrac{\log b}{\log a}\); hence \(\log_a b\cdot\log_b a = 1\), \(\log_{a^k} b = \tfrac1k\log_a b\)</li>
   <li>\(\log_a a = 1\), \(\log_a 1 = 0\), \(a^{\log_a x} = x\)</li>
-  <li>Digits in \(N\) \(= \lfloor\log_{10}N\rfloor + 1\). Remember \(\log 2 \approx 0.3010\), \(\log 3\approx0.4771\), \(\log 7\approx0.8451\).</li>
+  <li>Digits in \(N\) \(= \lfloor\log_{10}N\rfloor + 1\), where \(\lfloor x\rfloor\) means x rounded down. Remember \(\log 2 \approx 0.3010\), \(\log 3\approx0.4771\), \(\log 7\approx0.8451\).</li>
 </ul>
 <p class="trick">To compare powers, make the exponents equal: \(2^{300} = 8^{100}\) and \(3^{200} = 9^{100}\), so \(3^{200}\) is bigger.</p>
 <details class="ex"><summary><span>How many digits does \(2^{50}\) have?</span></summary><div class="sol"><p>\(50\times0.3010 = 15.05\) → \(15 + 1 = \) <b>16 digits</b>.</p></div></details>
 <details class="ex"><summary><span>Solve \(\log_2 x + \log_4 x = 6\).</span></summary><div class="sol"><p>\(\log_4 x = \tfrac12\log_2 x\). So \(\tfrac32\log_2 x = 6\) → \(\log_2 x = 4\) → <b>\(x = 16\)</b>.</p></div></details>
+</section>
+
+<!-- ================= NUMBER SYSTEM ================= -->
+<section class="topic" id="number-system" data-exams="GATE,Placements,Bank,SSC,CAT">
+<h2>Number system</h2>
+<p>Classify numbers, test divisibility, count factors and find remainders and unit digits without long division.</p>
+<ul class="fs">
+  <li>Natural \(\subset\) Whole \(\subset\) Integers \(\subset\) Rationals \(\subset\) Reals. \(\sqrt2,\ \pi,\ e\) are irrational.</li>
+  <li>Primes below 100: 25 of them. 2 is the only even prime; 1 is neither prime nor composite.</li>
+  <li class="key">If \(N = p^a q^b r^c\) then number of factors \(= (a+1)(b+1)(c+1)\)</li>
+  <li>Sum of factors \(= (1 + p + p^2 + \dots + p^a)(1 + q + \dots + q^b)\cdots\) — each bracket is a geometric series, which Progressions sums in one step.</li>
+  <li>\(n! = 1\times2\times\dots\times n\) ("n factorial"); \(\lfloor x\rfloor\) means x rounded down.</li>
+  <li class="key">Trailing zeros in \(n! = \lfloor n/5\rfloor + \lfloor n/25\rfloor + \lfloor n/125\rfloor + \dots\)</li>
+  <li>Highest power of prime \(p\) in \(n!\) \(= \lfloor n/p\rfloor + \lfloor n/p^2\rfloor + \dots\)</li>
+  <li>\(a \bmod n\) is the remainder when a is divided by n; \(a \equiv r \pmod n\) means a and r leave the same remainder.</li>
+  <li>Remainder rule: \((a\times b)\bmod n = \big[(a\bmod n)(b\bmod n)\big]\bmod n\); same for \(+\) and \(-\).</li>
+  <li>Fermat: if \(p\) is prime and \(p\nmid a\), \(a^{p-1}\equiv 1 \pmod p\).</li>
+</ul>
+<h3>Divisibility rules</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>By</th><th>Rule</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>2, 4, 8</td><td>Last 1, 2, 3 digits divisible by 2, 4, 8</td><td>7,136 → 136 ÷ 8 = 17 ✓</td></tr>
+<tr><td>3, 9</td><td>Digit sum divisible by 3 or 9</td><td>4,527 → 18 ✓ both</td></tr>
+<tr><td>5, 10</td><td>Ends in 0/5, or in 0</td><td>—</td></tr>
+<tr><td>6, 12, 15…</td><td>Split into co-prime factors and test each (6 = 2×3, 12 = 3×4)</td><td>12 needs 3 and 4, not 2 and 6</td></tr>
+<tr><td>7</td><td>Double the last digit, subtract from the rest; repeat</td><td>343 → 34 − 6 = 28 ✓</td></tr>
+<tr><td>11</td><td>(Sum of odd-place digits) − (sum of even-place digits) is 0 or a multiple of 11</td><td>9,163 → (3+1) − (6+9) = −11 ✓</td></tr>
+<tr><td>7, 11, 13</td><td>Alternate sum of 3-digit groups from the right divisible by 7/11/13 (1001 = 7×11×13)</td><td>abcabc is always divisible by all three</td></tr>
+</tbody></table></div>
+
+<h3>Unit digit — cyclicity</h3>
+<div class="scroll"><table>
+<thead><tr><th>Last digit</th><th>Pattern of powers</th><th class="n">Cycle</th></tr></thead>
+<tbody>
+<tr><td>0, 1, 5, 6</td><td>Always itself</td><td class="n">1</td></tr>
+<tr><td>4</td><td>4, 6 (odd power → 4, even → 6)</td><td class="n">2</td></tr>
+<tr><td>9</td><td>9, 1 (odd → 9, even → 1)</td><td class="n">2</td></tr>
+<tr><td>2</td><td>2, 4, 8, 6</td><td class="n">4</td></tr>
+<tr><td>3</td><td>3, 9, 7, 1</td><td class="n">4</td></tr>
+<tr><td>7</td><td>7, 9, 3, 1</td><td class="n">4</td></tr>
+<tr><td>8</td><td>8, 4, 2, 6</td><td class="n">4</td></tr>
+</tbody></table></div>
+<p class="trick">Divide the power by 4 and use the remainder. Remainder 0 means use the <b>4th</b> term of the cycle, not the first.</p>
+<div class="widget" id="w-unit"><h3>Unit digit finder</h3>
+  <div class="wrow"><label>Base \(a\)<input id="ud-a" type="number" value="7" inputmode="numeric"></label><label>Power \(b\)<input id="ud-b" type="number" value="95" min="0" inputmode="numeric"></label></div>
+  <div class="out" id="ud-out" aria-live="polite"></div></div>
+<p class="trap">Negative remainders are allowed and are often faster: \(15 \bmod 8\) can be written as \(-1\), so \(15^{51}\bmod 8 = (-1)^{51} = -1 \equiv 7\).</p>
+<details class="ex"><summary><span>Find the remainder when \(2^{100}\) is divided by 7.</span></summary><div class="sol"><p>\(2^3 = 8 \equiv 1 \pmod 7\). So \(2^{99} = (2^3)^{33} \equiv 1\), and \(2^{100} = 2^{99}\cdot 2 \equiv 2\). <b>Remainder 2.</b></p></div></details>
+<details class="ex"><summary><span>How many factors does 360 have? How many zeros end 100!?</span></summary><div class="sol"><p>\(360 = 2^3\cdot3^2\cdot5\) → \(4\times3\times2 = 24\) factors.<br>Zeros in \(100!\): \(\lfloor100/5\rfloor + \lfloor100/25\rfloor = 20 + 4 = 24\).</p></div></details>
+</section>
+
+<!-- ================= HCF LCM ================= -->
+<section class="topic" id="hcf-lcm" data-exams="Placements,SSC,Bank,CAT">
+<h2>HCF and LCM</h2>
+<p>HCF is the biggest number that divides all of them; LCM is the smallest number all of them divide. Word problems hide them as "largest tile", "bells ring together", "same remainder".</p>
+<ul class="fs">
+  <li class="key">For two numbers: \(\text{HCF}\times\text{LCM} = a\times b\)</li>
+  <li>HCF of fractions \(= \dfrac{\text{HCF of numerators}}{\text{LCM of denominators}}\), LCM of fractions \(= \dfrac{\text{LCM of numerators}}{\text{HCF of denominators}}\)</li>
+  <li>Greatest number dividing \(a, b, c\) leaving the <b>same remainder</b> \(=\) HCF\((b-a,\ c-b,\ c-a)\)</li>
+  <li>Smallest number that leaves remainder \(r\) when divided by \(x, y, z\) \(=\) LCM\((x,y,z) + r\)</li>
+  <li>Smallest number where (divisor − remainder) \(= k\) for every divisor \(=\) LCM \(- k\)</li>
+  <li>Numbers up to N divisible by k <b>or</b> m \(= \lfloor N/k\rfloor + \lfloor N/m\rfloor - \lfloor N/\text{LCM}(k,m)\rfloor\) (the ones divisible by both were counted twice).</li>
+  <li>Events repeating every \(x, y, z\) minutes happen together every LCM\((x,y,z)\) minutes.</li>
+</ul>
+<p class="trick">Prime-factorise once: HCF takes the <b>lowest</b> power of each common prime, LCM takes the <b>highest</b> power of every prime.</p>
+<details class="ex"><summary><span>Find the greatest number that divides 43, 91 and 183 leaving the same remainder.</span></summary><div class="sol"><p>Differences: 48, 92, 140. HCF(48, 92, 140) = <b>4</b>.</p></div></details>
+<details class="ex"><summary><span>Least number which, divided by 6, 9, 12, leaves remainders 4, 7, 10.</span></summary><div class="sol"><p>Each divisor − remainder = 2. LCM(6, 9, 12) = 36. Answer \(36 - 2 = \) <b>34</b>.</p></div></details>
 </section>
 
 <!-- ================= PERCENTAGES ================= -->
@@ -309,7 +314,6 @@
   <li>Replacing one item changes the average by \(\dfrac{\text{new} - \text{old}}{n}\)</li>
   <li>Average of consecutive (or any AP) numbers \(= \dfrac{\text{first}+\text{last}}{2}\)</li>
   <li>Weighted average \(= \dfrac{n_1\bar x_1 + n_2\bar x_2}{n_1+n_2}\)</li>
-  <li>Average speed over equal distances \(= \dfrac{2xy}{x+y}\) (never the plain average)</li>
   <li>Average of first \(n\) natural numbers \(= \frac{n+1}2\); of first \(n\) odd numbers \(= n\); first \(n\) even \(= n+1\).</li>
 </ul>
 <details class="ex"><summary><span>Average age of 30 students is 14. With the teacher, it becomes 15. Teacher's age?</span></summary><div class="sol"><p>Teacher = new average + (increase × old count) = \(15 + 30\times1 = \) <b>45</b>. Check: \(31\times15 - 30\times14 = 465 - 420 = 45\).</p></div></details>
@@ -435,38 +439,6 @@
 <details class="ex"><summary><span>Two trains start towards each other. After meeting, they take 9 h and 16 h to reach their destinations. Speed ratio?</span></summary><div class="sol"><p>\(S_1:S_2 = \sqrt{16}:\sqrt9 = \) <b>4 : 3</b>.</p></div></details>
 </section>
 
-<!-- ================= ALGEBRA ================= -->
-<section class="topic" id="algebra" data-exams="Placements,Bank,SSC,CAT">
-<h2>Algebra: identities, equations, inequalities</h2>
-<p>SSC loves identities, bank exams ask quadratic-equation comparisons, CAT goes deeper into inequalities and functions.</p>
-<ul class="fs">
-  <li>\((a+b)^3 = a^3 + b^3 + 3ab(a+b)\), \((a-b)^3 = a^3 - b^3 - 3ab(a-b)\)</li>
-  <li>\(a^3 \pm b^3 = (a\pm b)(a^2 \mp ab + b^2)\)</li>
-  <li class="key">\(a^3+b^3+c^3-3abc = (a+b+c)(a^2+b^2+c^2-ab-bc-ca)\); if \(a+b+c = 0\), then \(a^3+b^3+c^3 = 3abc\)</li>
-  <li class="key">If \(x + \frac1x = k\): \(x^2+\frac1{x^2} = k^2-2\), \(x^3+\frac1{x^3} = k^3-3k\)</li>
-  <li class="key">\(ax^2+bx+c = 0\): \(x = \dfrac{-b\pm\sqrt{b^2-4ac}}{2a}\); sum \(= -\frac ba\), product \(= \frac ca\)</li>
-  <li>Discriminant \(D = b^2-4ac\): \(D>0\) two real roots, \(D=0\) equal roots, \(D<0\) no real roots.</li>
-  <li>Two linear equations \(a_1x+b_1y=c_1,\ a_2x+b_2y=c_2\): unique if \(\frac{a_1}{a_2}\ne\frac{b_1}{b_2}\); none if \(\frac{a_1}{a_2}=\frac{b_1}{b_2}\ne\frac{c_1}{c_2}\); infinite if all equal.</li>
-  <li>AM ≥ GM ≥ HM. Minimum of \(x + \frac kx\) (for \(x>0\)) is \(2\sqrt k\).</li>
-  <li>Multiplying an inequality by a negative number flips the sign.</li>
-</ul>
-<figure>
-<svg viewBox="0 0 560 160" role="img" aria-label="Three parabolas: D greater than zero cuts the axis twice, D equals zero touches once, D less than zero misses">
-  <g class="si" stroke-width="1.2"><line x1="10" y1="100" x2="180" y2="100"/><line x1="195" y1="100" x2="365" y2="100"/><line x1="380" y1="100" x2="550" y2="100"/></g>
-  <path d="M30 20 Q95 200 160 20" fill="none" class="sb" stroke-width="3"/>
-  <path d="M215 20 Q280 180 345 20" fill="none" class="sb" stroke-width="3"/>
-  <path d="M400 10 Q465 150 530 10" fill="none" class="sb" stroke-width="3"/>
-  <circle cx="56" cy="100" r="5" class="red"/><circle cx="134" cy="100" r="5" class="red"/><circle cx="280" cy="100" r="5" class="red"/>
-  <text x="95" y="140" text-anchor="middle" font-size="18" class="hand">D &gt; 0: two roots</text>
-  <text x="280" y="140" text-anchor="middle" font-size="18" class="hand">D = 0: one root</text>
-  <text x="465" y="140" text-anchor="middle" font-size="18" class="hand">D &lt; 0: none</text>
-</svg>
-</figure>
-<p class="trick">Bank-style "compare x and y": signs of roots come from the signs of b and c. \(+b,+c\) → both roots negative; \(-b,+c\) → both positive; \(c\) negative → one of each. Often you can answer without solving.</p>
-<details class="ex"><summary><span>If \(x + \frac1x = 3\), find \(x^3 + \frac1{x^3}\).</span></summary><div class="sol"><p>\(3^3 - 3\times3 = 27 - 9 = \) <b>18</b>.</p></div></details>
-<details class="ex"><summary><span>I. \(x^2 - 7x + 12 = 0\) II. \(y^2 - 3y + 2 = 0\). Relation?</span></summary><div class="sol"><p>x = 3, 4; y = 1, 2. Every x is bigger: <b>x &gt; y</b>.</p></div></details>
-</section>
-
 <!-- ================= PROGRESSIONS & SERIES ================= -->
 <section class="topic" id="series" data-exams="GATE,Placements,Bank,SSC,CAT">
 <h2>Progressions and number series</h2>
@@ -505,6 +477,38 @@
 <details class="ex"><summary><span>Find the wrong number: 3, 8, 15, 24, 34, 48.</span></summary><div class="sol"><p>Pattern \(n^2 - 1\): 3, 8, 15, 24, <b>35</b>, 48. So 34 is wrong.</p></div></details>
 </section>
 
+<!-- ================= ALGEBRA ================= -->
+<section class="topic" id="algebra" data-exams="Placements,Bank,SSC,CAT">
+<h2>Algebra: identities, equations, inequalities</h2>
+<p>SSC loves identities, bank exams ask quadratic-equation comparisons, CAT goes deeper into inequalities and functions.</p>
+<ul class="fs">
+  <li>\((a+b)^3 = a^3 + b^3 + 3ab(a+b)\), \((a-b)^3 = a^3 - b^3 - 3ab(a-b)\)</li>
+  <li>\(a^3 \pm b^3 = (a\pm b)(a^2 \mp ab + b^2)\)</li>
+  <li class="key">\(a^3+b^3+c^3-3abc = (a+b+c)(a^2+b^2+c^2-ab-bc-ca)\); if \(a+b+c = 0\), then \(a^3+b^3+c^3 = 3abc\)</li>
+  <li class="key">If \(x + \frac1x = k\): \(x^2+\frac1{x^2} = k^2-2\), \(x^3+\frac1{x^3} = k^3-3k\)</li>
+  <li class="key">\(ax^2+bx+c = 0\): \(x = \dfrac{-b\pm\sqrt{b^2-4ac}}{2a}\); sum \(= -\frac ba\), product \(= \frac ca\)</li>
+  <li>Discriminant \(D = b^2-4ac\): \(D>0\) two real roots, \(D=0\) equal roots, \(D<0\) no real roots.</li>
+  <li>Two linear equations \(a_1x+b_1y=c_1,\ a_2x+b_2y=c_2\): unique if \(\frac{a_1}{a_2}\ne\frac{b_1}{b_2}\); none if \(\frac{a_1}{a_2}=\frac{b_1}{b_2}\ne\frac{c_1}{c_2}\); infinite if all equal.</li>
+  <li>AM ≥ GM ≥ HM. Minimum of \(x + \frac kx\) (for \(x>0\)) is \(2\sqrt k\).</li>
+  <li>Multiplying an inequality by a negative number flips the sign.</li>
+</ul>
+<figure>
+<svg viewBox="0 0 560 160" role="img" aria-label="Three parabolas: D greater than zero cuts the axis twice, D equals zero touches once, D less than zero misses">
+  <g class="si" stroke-width="1.2"><line x1="10" y1="100" x2="180" y2="100"/><line x1="195" y1="100" x2="365" y2="100"/><line x1="380" y1="100" x2="550" y2="100"/></g>
+  <path d="M30 20 Q95 200 160 20" fill="none" class="sb" stroke-width="3"/>
+  <path d="M215 20 Q280 180 345 20" fill="none" class="sb" stroke-width="3"/>
+  <path d="M400 10 Q465 150 530 10" fill="none" class="sb" stroke-width="3"/>
+  <circle cx="56" cy="100" r="5" class="red"/><circle cx="134" cy="100" r="5" class="red"/><circle cx="280" cy="100" r="5" class="red"/>
+  <text x="95" y="140" text-anchor="middle" font-size="18" class="hand">D &gt; 0: two roots</text>
+  <text x="280" y="140" text-anchor="middle" font-size="18" class="hand">D = 0: one root</text>
+  <text x="465" y="140" text-anchor="middle" font-size="18" class="hand">D &lt; 0: none</text>
+</svg>
+</figure>
+<p class="trick">Bank-style "compare x and y": signs of roots come from the signs of b and c. \(+b,+c\) → both roots negative; \(-b,+c\) → both positive; \(c\) negative → one of each. Often you can answer without solving.</p>
+<details class="ex"><summary><span>If \(x + \frac1x = 3\), find \(x^3 + \frac1{x^3}\).</span></summary><div class="sol"><p>\(3^3 - 3\times3 = 27 - 9 = \) <b>18</b>.</p></div></details>
+<details class="ex"><summary><span>I. \(x^2 - 7x + 12 = 0\) II. \(y^2 - 3y + 2 = 0\). Relation?</span></summary><div class="sol"><p>x = 3, 4; y = 1, 2. Every x is bigger: <b>x &gt; y</b>.</p></div></details>
+</section>
+
 <!-- ================= PNC ================= -->
 <section class="topic" id="pnc" data-exams="GATE,Placements,Bank,CAT">
 <h2>Permutations and combinations</h2>
@@ -520,6 +524,7 @@
 </figure>
 <ul class="fs">
   <li>Fundamental principle: AND → multiply; OR → add.</li>
+  <li>\(n! = 1\times2\times\dots\times n\), and \(0! = 1\).</li>
   <li class="key">\(^nP_r = \dfrac{n!}{(n-r)!}\), \(\ ^nC_r = \dfrac{n!}{r!\,(n-r)!}\), \(\ ^nC_r = {}^nC_{n-r}\)</li>
   <li class="key">Arrangements of \(n\) items with \(p\) alike, \(q\) alike: \(\dfrac{n!}{p!\,q!}\)</li>
   <li>Circular arrangements: \((n-1)!\); necklace/garland (flip allowed): \(\dfrac{(n-1)!}{2}\)</li>
@@ -602,7 +607,7 @@
   <li class="key">Pythagoras \(a^2 + b^2 = c^2\). Triplets: (3, 4, 5), (5, 12, 13), (8, 15, 17), (7, 24, 25), (20, 21, 29) and their multiples.</li>
   <li>Triangle inequality: any side \(<\) sum of the other two and \(>\) their difference.</li>
   <li>30-60-90 sides \(1:\sqrt3:2\); 45-45-90 sides \(1:1:\sqrt2\)</li>
-  <li class="key">Area \(= \tfrac12bh = \tfrac12ab\sin C = \sqrt{s(s-a)(s-b)(s-c)}\); equilateral \(= \dfrac{\sqrt3}{4}a^2\)</li>
+  <li class="key">Area \(= \tfrac12bh = \sqrt{s(s-a)(s-b)(s-c)}\) (Heron, with \(s\) = half the perimeter); equilateral \(= \dfrac{\sqrt3}{4}a^2\)</li>
   <li>Inradius \(r = \dfrac{\text{Area}}{s}\); circumradius \(R = \dfrac{abc}{4\,\text{Area}}\). Right triangle: \(R = \frac{\text{hyp}}{2}\), \(r = \frac{a+b-c}{2}\).</li>
   <li>Similar triangles: ratio of areas = (ratio of sides)². Angle bisector divides the opposite side in the ratio of the adjacent sides.</li>
   <li>Circle: angle in a semicircle = 90°; tangent ⟂ radius; two tangents from an outside point are equal; opposite angles of a cyclic quadrilateral sum to 180°.</li>
@@ -666,6 +671,7 @@
   <li>Area of triangle \(= \tfrac12\left|x_1(y_2-y_3) + x_2(y_3-y_1) + x_3(y_1-y_2)\right|\)</li>
   <li class="key">\(\sin^2\theta + \cos^2\theta = 1\), \(1 + \tan^2\theta = \sec^2\theta\), \(1 + \cot^2\theta = \csc^2\theta\)</li>
   <li>\(\sin(90^\circ-\theta) = \cos\theta\), \(\tan(90^\circ-\theta) = \cot\theta\)</li>
+  <li>Triangle area from two sides and the angle between them: \(\tfrac12ab\sin C\).</li>
 </ul>
 <div class="scroll"><table><thead><tr><th>θ</th><th class="n">0°</th><th class="n">30°</th><th class="n">45°</th><th class="n">60°</th><th class="n">90°</th></tr></thead><tbody>
 <tr><td>sin</td><td class="n">0</td><td class="n">1/2</td><td class="n">1/√2</td><td class="n">√3/2</td><td class="n">1</td></tr>
@@ -693,6 +699,9 @@
 </main>
 </div>
 <p class="foot">Aptitude Notebook · free to fork and edit · tick topics as you revise; progress stays in this browser · <a class="sponsor" href="https://github.com/sponsors/SKM162" target="_blank" rel="noopener">&#9829; Sponsor on GitHub</a></p>
+<script src="assets/lessons.js"></script>
+<script src="assets/path.js"></script>
+<script src="assets/pyq.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>
