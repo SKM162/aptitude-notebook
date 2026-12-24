@@ -13,7 +13,7 @@ A free, static study site for the aptitude sections of **GATE (General Aptitude)
 | `verbal.html` | Tenses, subject-verb agreement, articles, prepositions, parts of speech, error spotting, vocabulary roots, idioms, cloze, reading comprehension, para jumbles, para summary |
 | `di.html` | DI toolkit, tables, bar, line and pie charts, caselets, GATE 2D/3D plots and maps, data sufficiency |
 
-`learn/` holds full step-by-step lessons (concept from zero, why each formula works, solved examples, common mistakes, graded practice with solutions). Done so far: Number system, Percentages, Ratio & proportion, Profit & loss. Lessons open with a map of the question types each exam asks, and solve each type both the formula way and the shortcut way. Each revision-sheet topic with a lesson shows a **Learn it step by step** button.
+`learn/` holds full step-by-step lessons (concept from zero, why each formula works, solved examples, common mistakes, graded practice with solutions). Done so far: Number system, Percentages, Ratio & proportion, Profit & loss, Algebra and functions. Lessons open with a map of the question types each exam asks, and solve each type both the formula way and the shortcut way. Each revision-sheet topic with a lesson shows a **Learn it step by step** button.
 
 `path.html` is the **learning path**: every topic in study order, grouped into stages, with what each topic needs first. Each topic only uses ideas from topics that come earlier, and the topics on every page are in that order. Each topic on the revision sheets shows its stage, what to study before it and what comes next.
 
