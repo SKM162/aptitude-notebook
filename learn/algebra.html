@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Algebra and functions: full lesson · Aptitude Notebook</title>
+<meta name="claude:search" content="A step-by-step lesson on algebra and functions for aptitude exams, built around what GATE General Aptitude asks: forming equations, identities, quadratics and their roots, factor and remainder theorem, absolute value and max/min, functions and their graphs, counting roots and comparing growth, inequalities and whole-number solutions, each solved the formula way and the shortcut way.">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="learn" data-lesson="algebra">
+<header class="top"><div class="top-in">
+  <a class="brand" href="../index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="2" width="22" height="22" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M7 13.5l4 4 8-9" fill="none" stroke="#c8243a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Aptitude Notebook</a>
+  <nav class="nav" aria-label="Sections"><a href="../index.html">Syllabus map</a><a href="../path.html">Learning path</a><a href="../quant.html" aria-current="page">Quantitative</a><a href="../reasoning.html">Reasoning &amp; spatial</a><a href="../verbal.html">Verbal</a><a href="../di.html">Data interpretation</a></nav>
+</div></header>
+
+<div class="wrap">
+<aside class="toc" aria-label="Parts of this lesson">
+  <ol id="toc-list"></ol>
+  <div class="prog" id="toc-prog"></div>
+</aside>
+
+<main>
+<p class="crumb"><a href="../quant.html">Quantitative</a> › <a href="../quant.html#algebra">Algebra revision sheet</a></p>
+<h1>Algebra and functions</h1>
+<div class="meta"><span>About 2 hours — do it in two sittings</span><span>Needs: <a href="../quant.html#simplification">fast calculation</a> (identities, equations) and <a href="../quant.html#series">series</a> (the means for AM–GM)</span><span>GATE · Placements · Bank · SSC · CAT</span></div>
+<p class="lede">GATE's General Aptitude syllabus never says "algebra", yet in this site's bank of GATE papers it is the most-asked quant topic: absolute values, max and min, graphs of functions, roots of quadratics, how many solutions an equation has. Most of these questions take one idea and two lines. This lesson teaches each question type the <b>formula way</b> (always works) and the <b>shortcut way</b> (faster when the numbers fit), and says when to use which.</p>
+
+<div class="goals"><h2>By the end you will be able to</h2><ul>
+  <li>turn a word problem into one equation and solve it;</li>
+  <li>use identities and \(x + \frac1x\) tricks without expanding everything;</li>
+  <li>get sums, products and expressions of roots without solving the quadratic;</li>
+  <li>test a factor or find a remainder of a polynomial in one substitution;</li>
+  <li>work with absolute value, max and min, and draw their graphs;</li>
+  <li>read and build simple functions, and count how many solutions an equation has;</li>
+  <li>solve inequalities and find whole-number solutions of \(ax + by = c\).</li>
+</ul></div>
+
+<!-- 0 -->
+<section class="part" id="map">
+<h2><span class="n">0</span>What gets asked: the question-type map</h2>
+<p>GATE's official General Aptitude syllabus is the same in <a href="https://gate2026.iitg.ac.in/doc/GATE2026_Syllabus/GA_2026_Syllabus.pdf" target="_blank" rel="noopener">2026</a> and <a href="https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/GA_GATE2027_Syllabus.pdf" target="_blank" rel="noopener">2027</a>. Algebra questions sit under "numerical computation" and "numerical relations and reasoning". In this site's bank of GATE papers (CSE 2014–2026, DA 2024–2026), algebra has more questions than any other quant topic. The GATE column comes from that bank; the other columns are a guide from typical recent papers, not a guarantee.</p>
+<div class="scroll"><table class="qmap">
+<thead><tr><th>Question type</th><th>Typical wording</th><th class="c">GATE</th><th class="c">Place&shy;ments</th><th class="c">Bank</th><th class="c">SSC</th><th class="c">CAT</th></tr></thead>
+<tbody>
+<tr><td><a href="#words">Word problems into equations</a></td><td>"Two friends dropped out, so each paid ₹150 more. Cost of the gift?"</td><td class="c"><span class="freq m">med</span></td><td class="c"><span class="freq h">high</span></td><td class="c"><span class="freq m">med</span></td><td class="c"><span class="freq m">med</span></td><td class="c"><span class="freq h">high</span></td></tr>
+<tr><td><a href="#identities">Identities, \(x + \frac1x\)</a></td><td>"If \((z + \frac1z)^2 = 98\), find \(z^2 + \frac1{z^2}\)"</td><td class="c"><span class="freq m">med</span></td><td class="c"><span class="freq m">med</span></td><td class="c"><span class="freq l">low</span></td><td class="c"><span class="freq h">high</span></td><td class="c"><span class="freq m">med</span></td></tr>
+<tr><td><a href="#quadratics">Quadratics and their roots</a></td><td>"r is a root of \(x^2 + 2x + 6 = 0\). Find \((r+2)(r+3)(r+4)(r+5)\)"</td><td class="c"><span class="freq m">med</span></td><td class="c"><span class="freq m">med</span></td><td class="c"><span class="freq h">high</span></td><td class="c"><span class="freq m">med</span></td><td class="c"><span class="freq h">high</span></td></tr>
+<tr><td><a href="#polynomials">Factor and remainder theorem</a></td><td>"Which of these is a factor of \(2x^7 + 3x - 5\)?"</td><td class="c"><span class="freq l">low</span></td><td class="c"><span class="freq l">low</span></td><td class="c"><span class="freq l">low</span></td><td class="c"><span class="freq l">low</span></td><td class="c"><span class="freq m">med</span></td></tr>
+<tr><td><a href="#absolute">Absolute value, max and min</a></td><td>"\(\frac{(x+y) - |x-y|}{2}\) is equal to"</td><td class="c"><span class="freq h">high</span></td><td class="c"><span class="freq l">low</span></td><td class="c"><span class="freq l">low</span></td><td class="c"><span class="freq l">low</span></td><td class="c"><span class="freq h">high</span></td></tr>
+<tr><td><a href="#functions">Functions and their graphs</a></td><td>"A linear function is 29 at \(x = -2\) and 39 at \(x = 3\). Its value at \(x = 5\)?"</td><td class="c"><span class="freq h">high</span></td><td class="c"><span class="freq l">low</span></td><td class="c"><span class="freq l">low</span></td><td class="c"><span class="freq l">low</span></td><td class="c"><span class="freq h">high</span></td></tr>
+<tr><td><a href="#roots">Counting roots, comparing growth</a></td><td>"How many roots does \(e^x + 0.5x^2 - 2 = 0\) have in \([-5, 5]\)?"</td><td class="c"><span class="freq m">med</span></td><td class="c"><span class="freq l">low</span></td><td class="c"><span class="freq l">low</span></td><td class="c"><span class="freq l">low</span></td><td class="c"><span class="freq m">med</span></td></tr>
+<tr><td><a href="#inequalities">Inequalities, minimum values</a></td><td>"For which x is \(x^2 - 7x + 10 &lt; 0\)?"</td><td class="c"><span class="freq l">low</span></td><td class="c"><span class="freq l">low</span></td><td class="c"><span class="freq h">high</span></td><td class="c"><span class="freq m">med</span></td><td class="c"><span class="freq h">high</span></td></tr>
+<tr><td><a href="#whole">Whole-number solutions</a></td><td>"MCQs are worth 3 marks, essays 11. How many MCQs?"</td><td class="c"><span class="freq l">low</span></td><td class="c"><span class="freq m">med</span></td><td class="c"><span class="freq l">low</span></td><td class="c"><span class="freq l">low</span></td><td class="c"><span class="freq h">high</span></td></tr>
+</tbody></table></div>
+<p class="think"><b>How to read this lesson.</b> Each question type has a box with the same question solved the <b>formula way</b> (blue) and the <b>shortcut way</b> (red), and a line on when to use which. GATE gives some questions with no options (numerical answer type), so the shortcut that tries the options can't always be used: every box also shows a way that works without them.</p>
+</section>
+
+<!-- 1 -->
+<section class="part" id="words">
+<h2><span class="n">1</span>Word problems into equations</h2>
+<p>Most "algebra" in aptitude papers is a sentence that hides one equation. The work is translating, not solving.</p>
+<ol class="steps">
+  <li><b>Name the unknown</b> as the thing the question asks for, with its unit: "let n be the number of people".</li>
+  <li><b>Write every other amount using n</b>: "each paid \(\frac{1200}{n}\)", "after two left, each paid \(\frac{1200}{n-2}\)".</li>
+  <li><b>Find the sentence that says two things are equal</b> ("₹50 more", "total 100 marks") and write it as the equation.</li>
+  <li><b>Solve, then check</b> the answer in the original words, not in your equation.</li>
+</ol>
+<ul class="qtypes"><li>Sharing a cost</li><li>Marks with two question types</li><li>Two unknowns, two conditions</li><li>Numbers and their digits</li></ul>
+
+<div class="qbox"><p class="q"><span class="tag">Type 1</span>A group planned to split a ₹1,200 bill equally. Two people left, so each of the others paid ₹50 more. How many were in the group?</p>
+<div class="ways">
+  <div class="way f"><h4>Formula way: one equation</h4><ol>
+    <li>\(\frac{1200}{n-2} - \frac{1200}{n} = 50\).</li>
+    <li>Combine: \(\frac{1200 \times 2}{n(n-2)} = 50\), so \(n(n-2) = 48\).</li>
+    <li>\(n^2 - 2n - 48 = 0\) → \((n-8)(n+6) = 0\) → <b>n = 8</b>.</li>
+  </ol></div>
+  <div class="way s"><h4>Shortcut way: two numbers 2 apart</h4><ol>
+    <li>Once you reach \(n(n-2) = 48\), look for two numbers 2 apart that multiply to 48.</li>
+    <li>6 × 8 = 48 → <b>n = 8</b>.</li>
+    <li>Check: ₹1,200 ÷ 8 = ₹150, ₹1,200 ÷ 6 = ₹200, a gap of ₹50 ✓</li>
+  </ol></div>
+</div>
+<p class="when"><b>Always write the equation.</b> The shortcut only replaces the last step: spotting the factor pair is faster than the quadratic formula. In a multiple-choice question you can also try each option in the original words.</p></div>
+</section>
+
+<!-- 2 -->
+<section class="part" id="identities">
+<h2><span class="n">2</span>Identities and \(x + \frac1x\)</h2>
+<p>An identity is true for every value, so it lets you jump from what you know to what is asked without finding x itself.</p>
+<ul class="fs">
+  <li>\((a+b)^2 = a^2 + 2ab + b^2\), \((a-b)^2 = a^2 - 2ab + b^2\), \(a^2 - b^2 = (a+b)(a-b)\)</li>
+  <li class="key">\(\left(x + \frac1x\right)^2 = x^2 + \frac1{x^2} + 2\) and \(\left(x - \frac1x\right)^2 = x^2 + \frac1{x^2} - 2\)</li>
+  <li>If \(x + \frac1x = k\): \(x^2 + \frac1{x^2} = k^2 - 2\), \(x^3 + \frac1{x^3} = k^3 - 3k\)</li>
+  <li>\((a+b)^3 = a^3 + b^3 + 3ab(a+b)\); \(a^3 + b^3 = (a+b)(a^2 - ab + b^2)\)</li>
+  <li class="key">If \(a + b + c = 0\), then \(a^3 + b^3 + c^3 = 3abc\). Example: \((x-y)^3 + (y-z)^3 + (z-x)^3 = 3(x-y)(y-z)(z-x)\), because the three brackets add to 0.</li>
+</ul>
+<ul class="qtypes"><li>Square or cube of \(x \pm \frac1x\)</li><li>Equation that looks quadratic but isn't</li><li>\(a + b + c = 0\) cubes</li></ul>
+
+<div class="qbox"><p class="q"><span class="tag">Type 2a</span>If \(\left(z + \frac1z\right)^2 = 51\), find \(z^2 + \frac1{z^2}\).</p>
+<div class="ways">
+  <div class="way f"><h4>Formula way: expand</h4><ol>
+    <li>\(\left(z + \frac1z\right)^2 = z^2 + 2\cdot z\cdot\frac1z + \frac1{z^2} = z^2 + \frac1{z^2} + 2\).</li>
+    <li>So \(z^2 + \frac1{z^2} + 2 = 51\) → <b>49</b>.</li>
+  </ol></div>
+  <div class="way s"><h4>Shortcut way: subtract 2</h4><ol>
+    <li>The middle term of \((z + \frac1z)^2\) is always \(2 \cdot z \cdot \frac1z = 2\).</li>
+    <li>51 − 2 = <b>49</b>.</li>
+  </ol></div>
+</div>
+<p class="when"><b>Use the shortcut</b> once you've seen why the middle term is 2. For a minus sign, add 2 instead: \(\left(z - \frac1z\right)^2 = 51\) gives \(z^2 + \frac1{z^2} = 53\).</p></div>
+
+<div class="qbox"><p class="q"><span class="tag">Type 2b</span>Solve \((x+3)^2 - (x+1)^2 = 3x + 2\).</p>
+<div class="ways">
+  <div class="way f"><h4>Formula way: expand both squares</h4><ol>
+    <li>\((x^2 + 6x + 9) - (x^2 + 2x + 1) = 4x + 8\).</li>
+    <li>\(4x + 8 = 3x + 2\) → <b>x = −6</b>.</li>
+  </ol></div>
+  <div class="way s"><h4>Shortcut way: difference of squares</h4><ol>
+    <li>\(a^2 - b^2 = (a-b)(a+b)\) with \(a = x+3\), \(b = x+1\).</li>
+    <li>\((2)(2x + 4) = 4x + 8\). The \(x^2\) terms never appear.</li>
+    <li>\(4x + 8 = 3x + 2\) → <b>x = −6</b>. Check: \(9 - 25 = -16\) and \(-18 + 2 = -16\) ✓</li>
+  </ol></div>
+</div>
+<p class="when"><b>Use the shortcut</b> whenever two squares are subtracted: the answer is linear, so there is only one solution. Don't treat it as a quadratic.</p></div>
+</section>
+
+<!-- 3 -->
+<section class="part" id="quadratics">
+<h2><span class="n">3</span>Quadratics and their roots</h2>
+<p>For \(ax^2 + bx + c = 0\) with roots \(\alpha\) and \(\beta\), most questions want a combination of the roots, not the roots themselves. Vieta's formulas give that combination straight from the coefficients.</p>
+<ul class="fs">
+  <li>\(x = \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a}\); discriminant \(D = b^2 - 4ac\): two real roots if \(D &gt; 0\), one if \(D = 0\), none if \(D &lt; 0\).</li>
+  <li class="key">Sum \(\alpha + \beta = -\frac ba\); product \(\alpha\beta = \frac ca\).</li>
+  <li>\(\alpha^2 + \beta^2 = (\alpha + \beta)^2 - 2\alpha\beta\); \(\ \frac1\alpha + \frac1\beta = \frac{\alpha + \beta}{\alpha\beta}\); \(\ |\alpha - \beta| = \frac{\sqrt D}{|a|}\)</li>
+  <li class="key">\(\dfrac{\alpha^n + \beta^n}{\alpha^{-n} + \beta^{-n}} = (\alpha\beta)^n\), because \(\alpha^{-n} + \beta^{-n} = \dfrac{\alpha^n + \beta^n}{(\alpha\beta)^n}\).</li>
+  <li>If r is a root, then \(ar^2 + br + c = 0\) is a fact you can use: replace \(r^2\) by \(\frac{-br - c}{a}\), or divide by r to get \(r + \frac1r\).</li>
+  <li>Signs of the roots (a &gt; 0): b and c both positive → both roots negative; b negative, c positive → both positive; c negative → one of each.</li>
+</ul>
+<ul class="qtypes"><li>Sum, product, \(\alpha^2 + \beta^2\)</li><li>Expression in a root</li><li>\(\alpha^n\) and \(\alpha^{-n}\) together</li><li>Quadratic in \(|x|\)</li><li>Compare roots of two quadratics (bank)</li></ul>
+
+<div class="qbox"><p class="q"><span class="tag">Type 3a</span>r is a root of \(x^2 + 5x + 3 = 0\). Find \((r+1)(r+2)(r+3)(r+4)\).</p>
+<div class="ways">
+  <div class="way f"><h4>Formula way: solve and substitute</h4><ol>
+    <li>\(r = \frac{-5 \pm \sqrt{13}}{2}\).</li>
+    <li>Substitute into four brackets and multiply. It works, but the surds make it long and easy to get wrong.</li>
+  </ol></div>
+  <div class="way s"><h4>Shortcut way: pair outer and inner</h4><ol>
+    <li>Pair so each product starts \(r^2 + 5r\): \((r+1)(r+4) = r^2 + 5r + 4\), \((r+2)(r+3) = r^2 + 5r + 6\).</li>
+    <li>From the equation, \(r^2 + 5r = -3\).</li>
+    <li>\((−3 + 4)(−3 + 6) = 1 \times 3 = \) <b>3</b>.</li>
+  </ol></div>
+</div>
+<p class="when"><b>Use the shortcut</b> every time an expression in a root is asked: the answer is the same for both roots, which is the sign that the equation itself is the tool. Pair brackets whose constants add up to the same number (1 + 4 = 2 + 3).</p></div>
+
+<div class="qbox"><p class="q"><span class="tag">Type 3b</span>The roots of a quadratic have product 9. Find \(\dfrac{\alpha^2 + \beta^2}{\alpha^{-2} + \beta^{-2}}\).</p>
+<div class="ways">
+  <div class="way f"><h4>Formula way: clear the negative powers</h4><ol>
+    <li>\(\alpha^{-2} + \beta^{-2} = \frac1{\alpha^2} + \frac1{\beta^2} = \frac{\alpha^2 + \beta^2}{\alpha^2\beta^2}\).</li>
+    <li>So the fraction is \((\alpha^2 + \beta^2) \times \frac{\alpha^2\beta^2}{\alpha^2 + \beta^2} = (\alpha\beta)^2 = 81\).</li>
+  </ol></div>
+  <div class="way s"><h4>Shortcut way: the rule</h4><ol>
+    <li>\(\dfrac{\alpha^n + \beta^n}{\alpha^{-n} + \beta^{-n}} = (\alpha\beta)^n\).</li>
+    <li>\(9^2 = \) <b>81</b>. The sum of the roots isn't needed at all.</li>
+  </ol></div>
+</div>
+<p class="when"><b>Learn the rule</b>, and remember the one-line reason (formula way), in case the question changes the shape slightly.</p></div>
+
+<div class="qbox"><p class="q"><span class="tag">Type 3c</span>How many real solutions does \(x^2 - 5|x| + 6 = 0\) have?</p>
+<div class="ways">
+  <div class="way f"><h4>Formula way: two cases</h4><ol>
+    <li>\(x \ge 0\): \(x^2 - 5x + 6 = 0\) → x = 2 or 3, both allowed.</li>
+    <li>\(x &lt; 0\): \(x^2 + 5x + 6 = 0\) → x = −2 or −3, both allowed.</li>
+    <li><b>4 solutions</b>: −3, −2, 2, 3.</li>
+  </ol></div>
+  <div class="way s"><h4>Shortcut way: solve for |x|</h4><ol>
+    <li>\(x^2 = |x|^2\), so it is \(|x|^2 - 5|x| + 6 = 0\) → \(|x| = 2\) or \(3\).</li>
+    <li>Each positive value of |x| gives two values of x → <b>4 solutions</b>.</li>
+  </ol></div>
+</div>
+<p class="when"><b>Use the shortcut</b>, but keep the rule behind it: a positive root for |x| gives two solutions, zero gives one, a negative root gives none. So \(ax^2 + b|x| + c = 0\) has four real solutions exactly when \(ax^2 + bx + c = 0\) has two different positive roots.</p></div>
+</section>
+
+<!-- 4 -->
+<section class="part" id="polynomials">
+<h2><span class="n">4</span>Factor and remainder theorem</h2>
+<p>Dividing a polynomial by \(x - a\) leaves a remainder that is just a number, and that number is \(f(a)\). So one substitution replaces a long division.</p>
+<ul class="fs">
+  <li class="key">Remainder theorem: \(f(x) \div (x - a)\) leaves remainder \(f(a)\). For \(x + a\), use \(f(-a)\).</li>
+  <li class="key">Factor theorem: \(x - a\) is a factor of \(f(x)\) exactly when \(f(a) = 0\).</li>
+  <li>\(f(1)\) is the sum of the coefficients. So \(x - 1\) is a factor whenever the coefficients add up to 0.</li>
+  <li>\(f(-1)\) is the alternating sum (even powers +, odd powers −). So \(x + 1\) is a factor when that is 0.</li>
+</ul>
+<ul class="qtypes"><li>Which of these is a factor?</li><li>Remainder on division by \(x \pm a\)</li><li>Find k so that \(x - a\) is a factor</li></ul>
+
+<div class="qbox"><p class="q"><span class="tag">Type 4</span>Which of these is a factor of \(f(x) = x^5 + 2x^2 - 3\): \(x - 1\), \(x + 1\) or \(x - 3\)?</p>
+<div class="ways">
+  <div class="way f"><h4>Formula way: substitute each</h4><ol>
+    <li>\(f(1) = 1 + 2 - 3 = 0\) ✓</li>
+    <li>\(f(-1) = -1 + 2 - 3 = -2\) ✗; \(f(3) = 243 + 18 - 3 = 258\) ✗</li>
+    <li><b>\(x - 1\)</b>.</li>
+  </ol></div>
+  <div class="way s"><h4>Shortcut way: add the coefficients</h4><ol>
+    <li>Coefficients 1, 2, −3 add up to 0.</li>
+    <li>So \(f(1) = 0\) and <b>\(x - 1\)</b> is a factor, with no arithmetic on powers.</li>
+  </ol></div>
+</div>
+<p class="when"><b>Check the coefficient sum first</b>: GATE's factor questions are usually built so that it is 0. For a remainder, substitute: the remainder of \(x^{100} + 2\) divided by \(x + 1\) is \((-1)^{100} + 2 = 3\).</p></div>
+</section>
+
+<!-- 5 -->
+<section class="part" id="absolute">
+<h2><span class="n">5</span>Absolute value, max and min</h2>
+<p>\(|x|\) is the distance of x from 0, so it is never negative: \(|5| = 5\), \(|-5| = 5\). In the same way, \(|x - a|\) is the distance between x and a on the number line. Thinking "distance" solves most of these questions without cases.</p>
+<ul class="fs">
+  <li>\(|x| = x\) if \(x \ge 0\), and \(-x\) if \(x &lt; 0\). Also \(\sqrt{x^2} = |x|\) and \(|ab| = |a|\,|b|\).</li>
+  <li>\(|x - a| = b\) (with \(b \ge 0\)) → \(x = a + b\) or \(x = a - b\).</li>
+  <li>\(|x - a| &lt; b\) → \(a - b &lt; x &lt; a + b\) (within b of a). \(|x - a| &gt; b\) → x is more than b away: \(x &lt; a - b\) or \(x &gt; a + b\).</li>
+  <li class="key">\(\max(x, y) = \dfrac{x + y + |x - y|}{2}\), \(\ \min(x, y) = \dfrac{x + y - |x - y|}{2}\). (Half the sum, plus or minus half the gap.)</li>
+  <li class="key">\(|x - a| + |x - b|\) is smallest, equal to \(|a - b|\), for every x between a and b. With three or more points, the smallest total distance is at the middle point (the median).</li>
+</ul>
+<figure>
+<svg viewBox="0 0 560 175" role="img" aria-label="Three graphs: y equals absolute x is a V with its corner at the origin; y equals 1 minus absolute x is an upside-down V with its top at x equals 0, height 1; y equals max of x minus k and 0 is flat at zero until x equals k, then rises with slope 1">
+  <g class="si" stroke-width="1.2"><line x1="20" y1="130" x2="170" y2="130"/><line x1="95" y1="40" x2="95" y2="140"/><line x1="205" y1="130" x2="355" y2="130"/><line x1="280" y1="40" x2="280" y2="140"/><line x1="385" y1="130" x2="545" y2="130"/><line x1="400" y1="40" x2="400" y2="140"/></g>
+  <path d="M40 75 L95 130 L150 75" fill="none" class="sb" stroke-width="3"/>
+  <path d="M220 130 L280 70 L340 130" fill="none" class="sb" stroke-width="3"/>
+  <path d="M400 130 L460 130 L530 60" fill="none" class="sr" stroke-width="3"/>
+  <circle cx="280" cy="70" r="5" class="red"/><circle cx="460" cy="130" r="5" class="red"/>
+  <g font-size="14" class="soft"><text x="95" y="155" text-anchor="middle">0</text><text x="290" y="66">1</text><text x="460" y="150" text-anchor="middle">k</text></g>
+  <text x="95" y="30" text-anchor="middle" font-size="18" class="hand">y = |x|</text>
+  <text x="280" y="30" text-anchor="middle" font-size="18" class="hand">y = 1 − |x|: top at x = 0</text>
+  <text x="470" y="30" text-anchor="middle" font-size="18" class="hand red">y = max(x − k, 0)</text>
+</svg>
+<figcaption>A corner in a graph means an absolute value or a max/min. The third shape is the "payoff" graph that GATE has drawn and asked about.</figcaption>
+</figure>
+<ul class="qtypes"><li>Simplify an expression with \(|x - y|\)</li><li>Solve \(|ax + b| = c\)</li><li>Smallest value of a sum of distances</li><li>Maximum of \(1 - |x|\) and similar</li><li>Read a max(…, 0) graph</li></ul>
+
+<div class="qbox"><p class="q"><span class="tag">Type 5a</span>What is \(\dfrac{p + q + |p - q|}{2}\) equal to?</p>
+<div class="ways">
+  <div class="way f"><h4>Formula way: two cases</h4><ol>
+    <li>If \(p \ge q\): \(|p - q| = p - q\), so it is \(\frac{p + q + p - q}{2} = p\).</li>
+    <li>If \(p &lt; q\): \(|p - q| = q - p\), so it is \(\frac{p + q + q - p}{2} = q\).</li>
+    <li>Either way it is the larger one: <b>max(p, q)</b>.</li>
+  </ol></div>
+  <div class="way s"><h4>Shortcut way: try two numbers</h4><ol>
+    <li>p = 3, q = 5: \(\frac{3 + 5 + 2}{2} = 5\), the larger.</li>
+    <li>Swap them (p = 5, q = 3): still 5 → <b>max(p, q)</b>.</li>
+  </ol></div>
+</div>
+<p class="when"><b>Try numbers</b> for "is equal to" questions; test both orders so you don't mistake "max" for "q". With a minus sign in front of \(|p - q|\) it is the <b>min</b>.</p></div>
+
+<div class="qbox"><p class="q"><span class="tag">Type 5b</span>Find the smallest value of \(|x - 2| + |x - 8|\).</p>
+<div class="ways">
+  <div class="way f"><h4>Formula way: three ranges</h4><ol>
+    <li>\(x &lt; 2\): \((2 - x) + (8 - x) = 10 - 2x\), which is more than 6.</li>
+    <li>\(2 \le x \le 8\): \((x - 2) + (8 - x) = 6\).</li>
+    <li>\(x &gt; 8\): \(2x - 10\), more than 6. Smallest value <b>6</b>.</li>
+  </ol></div>
+  <div class="way s"><h4>Shortcut way: distances</h4><ol>
+    <li>It is the distance from x to 2 plus the distance from x to 8.</li>
+    <li>Standing anywhere between 2 and 8, the two distances add up to the gap: <b>6</b>.</li>
+  </ol></div>
+</div>
+<p class="when"><b>Use distances.</b> With three points, stand on the middle one: \(|x - 1| + |x - 4| + |x - 9|\) is smallest at x = 4, where it is 3 + 0 + 5 = 8.</p></div>
+</section>
+
+<!-- 6 -->
+<section class="part" id="functions">
+<h2><span class="n">6</span>Functions and their graphs</h2>
+<p>A function is a rule that turns each input x into one output \(f(x)\). GATE asks you to build one from two facts, to apply it to itself or another function, or to read what its graph does.</p>
+<ul class="fs">
+  <li class="key">A linear function through \((x_1, y_1)\) and \((x_2, y_2)\) has slope \(m = \dfrac{y_2 - y_1}{x_2 - x_1}\); then \(f(x) = y_1 + m(x - x_1)\).</li>
+  <li>Composition: \(f(g(x))\) means do g first, then f. Usually \(f(g(x)) \ne g(f(x))\).</li>
+  <li>Inverse: write \(y = f(x)\), swap x and y, solve for y. Example: \(f(x) = 2x + 3\) → \(f^{-1}(x) = \frac{x - 3}{2}\).</li>
+  <li>Even: \(f(-x) = f(x)\) (mirror in the y-axis, like \(x^2\), \(|x|\)). Odd: \(f(-x) = -f(x)\) (like \(x^3\)).</li>
+  <li>An equation that holds <b>for all x</b> can be tested at any x you like: put in 0, 1, −1 to get conditions on the constants.</li>
+  <li>Graph shifts (also on the DI page): \(f(x) + c\) moves up, \(f(x - c)\) moves right, \(-f(x)\) flips over the x-axis.</li>
+</ul>
+<ul class="qtypes"><li>Linear function from two values</li><li>\(f(g(x))\) and inverses</li><li>"True for all x": find the constants</li><li>Piecewise and max(…) functions</li><li>Maximum or minimum of a function on an interval</li></ul>
+
+<div class="qbox"><p class="q"><span class="tag">Type 6a</span>A linear function has \(f(1) = 10\) and \(f(4) = 19\). Find \(f(6)\).</p>
+<div class="ways">
+  <div class="way f"><h4>Formula way: slope and intercept</h4><ol>
+    <li>\(m = \frac{19 - 10}{4 - 1} = 3\).</li>
+    <li>\(f(x) = 10 + 3(x - 1) = 3x + 7\).</li>
+    <li>\(f(6) = 18 + 7 = \) <b>25</b>.</li>
+  </ol></div>
+  <div class="way s"><h4>Shortcut way: equal steps</h4><ol>
+    <li>From x = 1 to 4 (3 steps) the value rises 9, so 3 per step.</li>
+    <li>From 4 to 6 is 2 more steps: 19 + 6 = <b>25</b>.</li>
+  </ol></div>
+</div>
+<p class="when"><b>Use the steps</b>: "linear" means every step of 1 in x adds the same amount. It works just as well when a value is to the left: \(f(-1) = 10 - 2 \times 3 = 4\).</p></div>
+
+<div class="qbox"><p class="q"><span class="tag">Type 6b</span>If \(A \cdot 2^{x} = B \cdot 2^{-x}\) for all real x, what can you say about A and B?</p>
+<div class="ways">
+  <div class="way f"><h4>Formula way: rearrange</h4><ol>
+    <li>Multiply by \(2^x\): \(A \cdot 4^x = B\) for every x.</li>
+    <li>The left side changes with x unless \(A = 0\); then \(B = 0\) too.</li>
+    <li><b>A = B = 0</b>.</li>
+  </ol></div>
+  <div class="way s"><h4>Shortcut way: put in two values</h4><ol>
+    <li>x = 0: \(A = B\).</li>
+    <li>x = 1: \(2A = \frac B2\), so \(B = 4A\).</li>
+    <li>\(A = 4A\) → \(A = 0\), and so <b>A = B = 0</b>.</li>
+  </ol></div>
+</div>
+<p class="when"><b>Put in values</b> whenever a question says "for all x". The same steps answer the \(e^x\) and \(e^{-x}\) version GATE asked.</p></div>
+
+<div class="qbox"><p class="q"><span class="tag">Type 6c</span>\(g(x) = \max(x - 50, 0) - \max(x - 70, 0)\). Find g(40), g(60) and g(90), and describe the graph.</p>
+<div class="ways">
+  <div class="way f"><h4>Formula way: evaluate each piece</h4><ol>
+    <li>g(40) = max(−10, 0) − max(−30, 0) = 0 − 0 = 0.</li>
+    <li>g(60) = max(10, 0) − max(−10, 0) = 10 − 0 = 10.</li>
+    <li>g(90) = 40 − 20 = 20.</li>
+  </ol></div>
+  <div class="way s"><h4>Shortcut way: corners</h4><ol>
+    <li>Each max(x − k, 0) is flat at 0, then rises with slope 1 from x = k.</li>
+    <li>Up to 50: flat at 0. From 50 to 70: rises with slope 1. After 70 the second piece cancels the first's rise: flat at 70 − 50 = 20.</li>
+    <li>So <b>0, 10, 20</b>: flat, a ramp, flat.</li>
+  </ol></div>
+</div>
+<p class="when"><b>Find the corners first</b> (here x = 50 and 70): between corners every such function is a straight line, so two or three values draw the whole graph.</p></div>
+<div class="think"><b>Check yourself.</b> \(f(x) = 2x + 1\) and \(g(x) = x^2\). Find \(f(g(3))\) and \(g(f(3))\). <i>\(g(3) = 9\) → \(f(9) = 19\). \(f(3) = 7\) → \(g(7) = 49\). Different, as expected.</i></div>
+</section>
+
+<!-- 7 -->
+<section class="part" id="roots">
+<h2><span class="n">7</span>Counting roots and comparing growth</h2>
+<p>"How many solutions" questions rarely want you to solve. Split the equation into two simple graphs, one on each side of the = sign, and count where they cross.</p>
+<ul class="fs">
+  <li class="key">Number of real solutions of \(f(x) = g(x)\) = number of points where the graphs of f and g meet.</li>
+  <li>Rearrange so each side is a shape you know: a line, a parabola, \(2^x\) or \(e^x\) (always positive, rising, through (0, 1)), \(\log x\).</li>
+  <li>Sign change: if \(f(x) - g(x)\) is positive at one x and negative at another, there is a root between them.</li>
+  <li class="key">For large x, any \(a^x\) with \(a &gt; 1\) overtakes any power of x, and any power of x overtakes \(\log x\). A bigger coefficient only delays when it happens.</li>
+  <li>To find the crossing of \(k_1 t^2\) and \(k_2 t\) (for \(t &gt; 0\)): set them equal and divide by t: \(t = \frac{k_2}{k_1}\).</li>
+</ul>
+<figure>
+<svg viewBox="0 0 560 215" role="img" aria-label="Graphs of y equals 2 to the x, a rising curve, and the line y equals x plus 2; they cross twice, once between x equals minus 2 and minus 1, and once at x equals 2">
+  <g class="si" stroke-width="1.2"><line x1="30" y1="180" x2="530" y2="180"/><line x1="280" y1="15" x2="280" y2="205"/></g>
+  <g font-size="13" class="soft" text-anchor="middle"><text x="120" y="198">−2</text><text x="200" y="198">−1</text><text x="360" y="198">1</text><text x="440" y="198">2</text></g>
+  <path d="M40 200 L520 80" fill="none" class="sr" stroke-width="3"/>
+  <path d="M40.0 177.5 L80.0 176.5 L120.0 175.0 L160.0 172.9 L200.0 170.0 L240.0 165.9 L280.0 160.0 L320.0 151.7 L360.0 140.0 L392.0 127.2 L416.0 115.0 L440.0 100.0 L456.0 88.1 L472.0 74.4 L488.0 58.7 L504.0 40.7 L512.0 30.7" fill="none" class="sb" stroke-width="3"/>
+  <circle cx="145" cy="173.8" r="6" class="red"/><circle cx="440" cy="100" r="6" class="red"/>
+  <text x="500" y="30" font-size="18" class="hand blue" text-anchor="end">y = 2ˣ</text>
+  <text x="520" y="70" font-size="18" class="hand red" text-anchor="end">y = x + 2</text>
+  <text x="150" y="150" font-size="17" class="hand">one crossing here</text>
+  <text x="330" y="100" font-size="17" class="hand">and at x = 2</text>
+</svg>
+<figcaption>\(2^x = x + 2\) has exactly two solutions. Far to the left \(2^x\) is above the line (it stays positive while the line goes negative), at x = 0 it is below (1 &lt; 2), and to the right it overtakes the line for good.</figcaption>
+</figure>
+<ul class="qtypes"><li>How many roots in an interval</li><li>Which function is bigger, and from when</li><li>Is a statement true "for some x" or "for all x"</li></ul>
+
+<div class="qbox"><p class="q"><span class="tag">Type 7a</span>How many real solutions does \(2^x = x + 2\) have?</p>
+<div class="ways">
+  <div class="way f"><h4>Formula way: sign changes of \(h(x) = 2^x - x - 2\)</h4><ol>
+    <li>h(−2) = 0.25 &gt; 0, h(−1) = −0.5 &lt; 0 → a root between −2 and −1.</li>
+    <li>h(2) = 4 − 4 = 0 → x = 2 is a root.</li>
+    <li>h falls and then rises only once (its slope \(2^x \ln 2 - 1\) changes sign once), so it can't have a third root: <b>2 solutions</b>.</li>
+  </ol></div>
+  <div class="way s"><h4>Shortcut way: sketch both sides</h4><ol>
+    <li>\(2^x\): always positive, through (0, 1), rising fast. \(x + 2\): a line through (−2, 0) and (0, 2).</li>
+    <li>Far left the curve is above the line; at 0 it's below; far right it's above again.</li>
+    <li>Above, below, above → it crosses <b>twice</b>.</li>
+  </ol></div>
+</div>
+<p class="when"><b>Sketch</b> for "how many" questions; use sign changes to confirm a crossing when the sketch is close. Count a crossing outside the given interval only if the question allows it.</p></div>
+
+<div class="qbox"><p class="q"><span class="tag">Type 7b</span>\(f(t) = 0.02t^2\) and \(g(t) = 6t\) for \(t &gt; 0\). Is (i) "g(t) &gt; f(t) for some t" true? Is (ii) "there is a T with f(t) &gt; g(t) for all t &gt; T" true?</p>
+<div class="ways">
+  <div class="way f"><h4>Formula way: solve the inequality</h4><ol>
+    <li>\(0.02t^2 &gt; 6t\) → divide by t (positive): \(t &gt; 300\).</li>
+    <li>So g is bigger for \(0 &lt; t &lt; 300\) and f is bigger for \(t &gt; 300\).</li>
+    <li><b>Both are true</b> (take T = 300).</li>
+  </ol></div>
+  <div class="way s"><h4>Shortcut way: growth order</h4><ol>
+    <li>Near 0, \(t^2\) is tiny next to t, so g starts ahead: (i) true.</li>
+    <li>A square always overtakes a line, whatever the coefficients: (ii) true.</li>
+    <li>The crossing is at \(t = \frac{6}{0.02} = 300\).</li>
+  </ol></div>
+</div>
+<p class="when"><b>Use the growth order</b> to answer "eventually" questions in seconds; solve the inequality when you need the exact point where they swap.</p></div>
+</section>
+
+<!-- 8 -->
+<section class="part" id="inequalities">
+<h2><span class="n">8</span>Inequalities and minimum values</h2>
+<ul class="fs">
+  <li>Adding or subtracting the same number keeps the sign. Multiplying or dividing by a <b>positive</b> number keeps it; by a <b>negative</b> number flips it.</li>
+  <li>Taking reciprocals of two positive numbers flips the sign: \(2 &lt; 5\) but \(\frac12 &gt; \frac15\).</li>
+  <li>Never multiply both sides by an expression whose sign you don't know (like x); move everything to one side instead.</li>
+  <li class="key">For \(a &gt; 0\): \((x - p)(x - q) &lt; 0\) means x is <b>between</b> p and q; \((x - p)(x - q) &gt; 0\) means x is <b>outside</b> them.</li>
+  <li class="key">AM–GM: for positive numbers, \(\frac{a + b}{2} \ge \sqrt{ab}\). So for \(x &gt; 0\), \(ax + \frac bx \ge 2\sqrt{ab}\), with equality when \(ax = \frac bx\).</li>
+</ul>
+<ul class="qtypes"><li>Range of x for a quadratic inequality</li><li>Smallest value of \(ax + \frac bx\)</li><li>Compare x and y (bank)</li><li>Which statement must be true</li></ul>
+
+<div class="qbox"><p class="q"><span class="tag">Type 8a</span>For which x is \(x^2 - 7x + 10 &lt; 0\)?</p>
+<div class="ways">
+  <div class="way f"><h4>Formula way: sign chart</h4><ol>
+    <li>Factor: \((x - 2)(x - 5) &lt; 0\).</li>
+    <li>Signs: x &lt; 2 → (−)(−) = +; 2 &lt; x &lt; 5 → (+)(−) = −; x &gt; 5 → +.</li>
+    <li>Negative only in the middle: <b>2 &lt; x &lt; 5</b>.</li>
+  </ol></div>
+  <div class="way s"><h4>Shortcut way: between the roots</h4><ol>
+    <li>Roots 2 and 5; the parabola opens upwards (\(a &gt; 0\)), so it dips below 0 only between them.</li>
+    <li>"Less than 0" → between: <b>2 &lt; x &lt; 5</b>.</li>
+  </ol></div>
+</div>
+<p class="when"><b>Use the shortcut</b> for any quadratic with \(a &gt; 0\). If a is negative, multiply through by −1 first and flip the sign.</p></div>
+
+<div class="qbox"><p class="q"><span class="tag">Type 8b</span>Find the smallest value of \(4x + \frac9x\) for \(x &gt; 0\).</p>
+<div class="ways">
+  <div class="way f"><h4>Formula way: make it a square</h4><ol>
+    <li>\(4x + \frac9x - 12 = \left(2\sqrt x - \frac3{\sqrt x}\right)^2 \ge 0\).</li>
+    <li>So \(4x + \frac9x \ge 12\), equal when \(2\sqrt x = \frac3{\sqrt x}\), that is \(x = \frac32\).</li>
+  </ol></div>
+  <div class="way s"><h4>Shortcut way: AM–GM</h4><ol>
+    <li>\(4x + \frac9x \ge 2\sqrt{4x \cdot \frac9x} = 2\sqrt{36} = \) <b>12</b>.</li>
+    <li>Check at \(x = 1.5\): 6 + 6 = 12 ✓</li>
+  </ol></div>
+</div>
+<p class="when"><b>Use AM–GM</b> whenever the product of the two terms doesn't depend on x. If it does, AM–GM gives no fixed minimum.</p></div>
+</section>
+
+<!-- 9 -->
+<section class="part" id="whole">
+<h2><span class="n">9</span>Whole-number solutions of \(ax + by = c\)</h2>
+<p>One equation with two unknowns usually has endless solutions. When the unknowns must be whole numbers (questions, coins, people), only a few survive, and often only one.</p>
+<ul class="fs">
+  <li>Whole-number solutions exist only if the HCF of a and b divides c.</li>
+  <li class="key">Find one solution, then step: x goes up by \(\frac{b}{g}\) while y goes down by \(\frac{a}{g}\) (g = HCF of a and b). Stop when either would go below the limit.</li>
+  <li>Use last digits or remainders to find which values can work: in \(5x + 8y = 100\), 5x ends in 0 or 5, so 8y must end in 0.</li>
+</ul>
+<ul class="qtypes"><li>Two prices, exact total</li><li>Two question types, total marks</li><li>How many solutions</li></ul>
+
+<div class="qbox"><p class="q"><span class="tag">Type 9</span>Pens cost ₹7 and notebooks ₹11. Someone spends exactly ₹100 and buys at least one of each. How many notebooks?</p>
+<div class="ways">
+  <div class="way f"><h4>Formula way: try each value</h4><ol>
+    <li>\(7x + 11y = 100\), with \(y \ge 1\) and \(11y &lt; 100\), so y is 1 to 9.</li>
+    <li>Need \(100 - 11y\) divisible by 7: y = 1 → 89 ✗, 2 → 78 ✗, 3 → 67 ✗, 4 → 56 ✓ (x = 8), 5 to 9 → 45, 34, 23, 12, 1 ✗.</li>
+    <li><b>4 notebooks</b> (and 8 pens).</li>
+  </ol></div>
+  <div class="way s"><h4>Shortcut way: remainders by 7</h4><ol>
+    <li>100 leaves 2 when divided by 7, and 11 leaves 4. So 4y must leave 2: y = 4 (16 leaves 2).</li>
+    <li>The next y that works is 4 + 7 = 11, which costs too much. So <b>4 notebooks</b> is the only answer.</li>
+  </ol></div>
+</div>
+<p class="when"><b>Try values</b> when the range is short (under about 10). Use remainders when it's long, or when the question asks how many solutions there are: for \(5x + 8y = 100\) the solutions are y = 0, 5, 10, so 3 of them.</p></div>
+</section>
+
+<!-- 10 -->
+<section class="part" id="mistakes">
+<h2><span class="n">10</span>Mistakes to stop making</h2>
+<p class="trap"><b>Writing \(|x| = x\).</b> That's only true for \(x \ge 0\). For negative x, \(|x| = -x\).</p>
+<p class="trap"><b>Answering "q" instead of "max(p, q)".</b> When you test with numbers, test both orders.</p>
+<p class="trap"><b>Solving a quadratic when an expression of the roots is asked.</b> Use the sum, the product or the equation itself.</p>
+<p class="trap"><b>Forgetting \(\pm\) in \(|x - a| = b\).</b> There are two answers, \(a + b\) and \(a - b\).</p>
+<p class="trap"><b>Multiplying an inequality by x</b> without knowing its sign. Move everything to one side instead.</p>
+<p class="trap"><b>Counting crossings outside the interval</b> the question gives, or forgetting that \(2^x\) and \(e^x\) are never negative.</p>
+<p class="trap"><b>Treating \((x + 3)^2 - (x + 1)^2\) as a quadratic.</b> The squares cancel; there is one answer.</p>
+</section>
+
+<!-- 11 -->
+<section class="part" id="practice">
+<h2><span class="n">11</span>Practice set, by question type</h2>
+<p>Try each on paper first, and try it both ways where you can. Tap to see the solution.</p>
+<h3>Equations and identities</h3>
+<details class="ex"><summary><span><span class="lvl e">Easy</span>If \(x + \frac1x = 4\), find \(x^2 + \frac1{x^2}\).</span></summary><div class="sol"><p>\(4^2 - 2 = \) <b>14</b>.</p></div></details>
+<details class="ex"><summary><span><span class="lvl m">Medium</span>r is a root of \(x^2 - 4x + 1 = 0\). Find \(r^2 + \frac1{r^2}\).</span></summary><div class="sol"><p>Divide the equation by r: \(r - 4 + \frac1r = 0\), so \(r + \frac1r = 4\). Then \(4^2 - 2 = \) <b>14</b>.</p></div></details>
+<h3>Quadratics</h3>
+<details class="ex"><summary><span><span class="lvl m">Medium</span>The roots of \(x^2 - 6x + 4 = 0\) are \(\alpha\) and \(\beta\). Find \(\alpha^2 + \beta^2\).</span></summary><div class="sol"><p>Sum 6, product 4: \(36 - 8 = \) <b>28</b>.</p></div></details>
+<details class="ex"><summary><span><span class="lvl m">Medium</span>How many real x satisfy \(x^2 - 7|x| + 12 = 0\)?</span></summary><div class="sol"><p>\(|x| = 3\) or \(4\) → x = ±3, ±4 → <b>4</b>.</p></div></details>
+<h3>Factor and remainder</h3>
+<details class="ex"><summary><span><span class="lvl e">Easy</span>Remainder when \(x^3 - 2x + 5\) is divided by \(x - 2\).</span></summary><div class="sol"><p>\(f(2) = 8 - 4 + 5 = \) <b>9</b>.</p></div></details>
+<details class="ex"><summary><span><span class="lvl m">Medium</span>Is \(x + 1\) a factor of \(x^7 + 1\)? Of \(x^{20} + 1\)?</span></summary><div class="sol"><p>\(f(-1) = -1 + 1 = 0\) → <b>yes</b>. \((-1)^{20} + 1 = 2\) → <b>no</b>.</p></div></details>
+<h3>Absolute value, max and min</h3>
+<details class="ex"><summary><span><span class="lvl e">Easy</span>Solve \(|x - 4| = 9\).</span></summary><div class="sol"><p>\(x = 4 + 9\) or \(4 - 9\) → <b>13 or −5</b>.</p></div></details>
+<details class="ex"><summary><span><span class="lvl m">Medium</span>Smallest value of \(|x + 3| + |x - 5|\).</span></summary><div class="sol"><p>Distance from −3 to 5 → <b>8</b> (for any x from −3 to 5).</p></div></details>
+<details class="ex"><summary><span><span class="lvl h">Exam</span>max(a, b) = 9 and min(a, b) = 4. Find \(a + b\) and \(|a - b|\).</span></summary><div class="sol"><p>The larger is 9 and the smaller is 4, in some order: <b>a + b = 13</b>, <b>|a − b| = 5</b>. Check: \(\frac{13 + 5}{2} = 9\), \(\frac{13 - 5}{2} = 4\) ✓</p></div></details>
+<h3>Functions</h3>
+<details class="ex"><summary><span><span class="lvl e">Easy</span>A linear f has \(f(0) = 3\) and \(f(2) = 11\). Find \(f(5)\).</span></summary><div class="sol"><p>4 per step → \(3 + 5 \times 4 = \) <b>23</b>.</p></div></details>
+<details class="ex"><summary><span><span class="lvl m">Medium</span>\(f(x) = 3x - 2\), \(g(x) = x^2 + 1\). Find \(f(g(2))\) and \(g(f(2))\).</span></summary><div class="sol"><p>\(g(2) = 5\) → \(f(5) = \) <b>13</b>. \(f(2) = 4\) → \(g(4) = \) <b>17</b>.</p></div></details>
+<h3>Roots and growth</h3>
+<details class="ex"><summary><span><span class="lvl h">Exam</span>How many real roots does \(e^x = 3 - x^2\) have?</span></summary><div class="sol"><p>\(3 - x^2\) is an upside-down parabola with top 3 at x = 0, below 0 outside \(\pm\sqrt3\). \(e^x\) is positive and rising. At x = 0: 1 &lt; 3 (parabola above). At x = 1: 2.72 &gt; 2 (curve above). Near x = −1.7 the parabola is near 0 but \(e^x \approx 0.18\) (curve above). Above, below, above → <b>2</b>.</p></div></details>
+<details class="ex"><summary><span><span class="lvl h">Exam</span>For \(t &gt; 0\), when is \(t^3 &gt; 100t^2\)?</span></summary><div class="sol"><p>Divide by \(t^2\) (positive): <b>t &gt; 100</b>.</p></div></details>
+<h3>Inequalities and whole numbers</h3>
+<details class="ex"><summary><span><span class="lvl m">Medium</span>Solve \(x^2 - x - 12 &gt; 0\).</span></summary><div class="sol"><p>\((x - 4)(x + 3) &gt; 0\) → outside the roots: <b>x &lt; −3 or x &gt; 4</b>.</p></div></details>
+<details class="ex"><summary><span><span class="lvl h">Exam</span>How many pairs of whole numbers (zero allowed) satisfy \(3x + 4y = 48\)?</span></summary><div class="sol"><p>3x and 48 are multiples of 3, so 4y must be too: y = 0, 3, 6, 9, 12 → <b>5</b> pairs.</p></div></details>
+</section>
+
+<!-- 12 -->
+<section class="part" id="wrap">
+<h2><span class="n">12</span>Summary and next steps</h2>
+<ul class="fs">
+  <li>Name the unknown, write one equation, check in the original words.</li>
+  <li>Expression in a root: use the equation (\(r^2 = \dots\)) or the sum and product, never the surds.</li>
+  <li>\(|x - a|\) is a distance; max and min are half the sum ± half the gap.</li>
+  <li>"For all x": put in convenient values. "How many solutions": sketch both sides and count crossings.</li>
+  <li>Exponentials beat powers, powers beat logs, eventually.</li>
+  <li>Quadratic inequality: less than 0 is between the roots, more than 0 is outside.</li>
+</ul>
+<label class="lesson-done"><input type="checkbox"> I've finished this lesson</label>
+<div class="next">
+  <a href="../quant.html#algebra"><small>Quick revision</small>Algebra revision sheet</a>
+  <a href="../quant.html#pnc"><small>Coming next</small>Permutations and combinations</a>
+  <a href="number-system.html"><small>Related lesson</small>Number system</a>
+</div>
+</section>
+
+</main>
+</div>
+<p class="foot">Aptitude Notebook · free to fork and edit · progress is saved in this browser only · <a class="sponsor" href="https://github.com/sponsors/SKM162" target="_blank" rel="noopener">&#9829; Sponsor on GitHub</a> · <a class="feedback" href="https://github.com/SKM162/aptitude-notebook/issues/new" target="_blank" rel="noopener">Send feedback</a></p>
+<script src="../assets/lessons.js"></script>
+<script src="../assets/path.js"></script>
+<script src="../assets/pyq.js"></script>
+<script src="../assets/app.js"></script>
+<script src="../assets/ask.js"></script>
+</body>
+</html>
